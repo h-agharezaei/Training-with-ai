@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس اول مسیر Quant Developer: شناخت نقش، اجزای سیستم و اعتبارسنجی سادهٔ داده با Python.">
+  <title>درس ۱: نقش و نقشهٔ سیستم | Quant Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #64708a;
+      --paper: #f5f7fb;
+      --line: #e2e8f2;
+      --primary: #3659d9;
+      --primary-dark: #2845b5;
+      --mint: #e7f7f1;
+      --mint-ink: #167354;
+      --shadow: 0 14px 40px rgb(34 53 94 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Tahoma, Arial, sans-serif; line-height: 1.85; }
+    button { font: inherit; cursor: pointer; }
+    .page { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    .hero { padding: 42px 0; background: #101b35; color: white; }
+    .eyebrow { color: #b7c5ff; font-size: .9rem; font-weight: 700; }
+    h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.4; }
+    .hero p { max-width: 720px; margin: 0; color: #d3dcf4; }
+    .hero-link { display: inline-block; margin-top: 16px; color: #dbe3ff; font-weight: 700; text-decoration: none; }
+    .hero-link:hover { text-decoration: underline; }
+    main { padding: 30px 0 56px; }
+    section { margin-top: 30px; }
+    h2 { margin: 0 0 10px; font-size: 1.4rem; }
+    h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    p { margin: 8px 0; }
+    .lead { margin-top: 0; color: var(--muted); }
+    .callout { padding: 18px 20px; border: 1px solid #d5e9e1; border-radius: 15px; background: var(--mint); color: var(--mint-ink); }
+    .callout strong { color: #115c44; }
+    .callout p { margin-bottom: 0; }
+    .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .role-card { padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .role-card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+    .pipeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+    .step { position: relative; min-height: 120px; padding: 14px 12px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .step-number { display: block; color: var(--primary); font-size: .8rem; font-weight: 700; }
+    .step strong { display: block; margin-top: 5px; line-height: 1.5; }
+    .step small { display: block; margin-top: 5px; color: var(--muted); line-height: 1.5; }
+    .code-card { overflow: hidden; border: 1px solid #253251; border-radius: 15px; background: #111a2e; box-shadow: var(--shadow); }
+    .code-head { padding: 10px 15px; border-bottom: 1px solid #293652; color: #cad4ee; font-size: .84rem; }
+    pre { overflow-x: auto; margin: 0; padding: 18px; color: #e3eaff; direction: ltr; font: .9rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: left; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .note { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+    .exercise { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .exercise ol { margin: 9px 0 0; padding-right: 22px; }
+    .exercise li { padding-right: 4px; }
+    .quiz { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); }
+    .quiz-label { color: var(--muted); font-size: .86rem; }
+    .question { margin: 8px 0 14px; font-weight: 700; }
+    .choices { display: grid; gap: 8px; }
+    .choice { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-align: right; }
+    .choice:hover:not(:disabled) { border-color: #9baeff; }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice.correct { border-color: #8bcdb1; background: #e9f8f0; }
+    .choice.incorrect { border-color: #efb4b4; background: #fff0f0; }
+    .feedback { min-height: 28px; margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+    .primary-button { margin-top: 4px; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; }
+    .primary-button:hover { background: var(--primary-dark); }
+    .primary-button:disabled { cursor: default; opacity: .5; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+    .links a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    footer { padding: 18px 0 30px; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 850px) { .pipeline { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 620px) {
+      .page { width: min(100% - 24px, 1050px); }
+      .hero { padding: 32px 0; }
+      .role-grid { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .step { min-height: 105px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۱</div>
+      <h1>نقش و نقشهٔ یک سیستم کمی</h1>
+      <p>قبل از یادگیری ابزارها، ببینیم Quant Developer چه مسئله‌ای را حل می‌کند و داده در یک سیستم نمونه از کجا به کجا می‌رود.</p>
+      <a class="hero-link" href="../../README.md">← بازگشت به نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="callout" aria-label="هدف درس">
+      <strong>در پایان این درس می‌توانی:</strong>
+      <p>نقش Quant Developer را از نقش‌های نزدیکش تفکیک کنی، اجزای یک جریان پژوهشی را توضیح بدهی و بفهمی چرا بررسی کیفیت داده باید قبل از محاسبه و آزمون انجام شود.</p>
+    </section>
+
+    <section aria-labelledby="role-title">
+      <h2 id="role-title">Quant Developer چه کاری انجام می‌دهد؟</h2>
+      <p class="lead">تعریف دقیق شغل در هر شرکت فرق می‌کند، اما هستهٔ نقش معمولاً ساخت و نگهداری نرم‌افزارهای قابل‌اعتماد برای پژوهش کمی و پردازش داده‌های مالی است.</p>
+      <div class="role-grid">
+        <article class="role-card">
+          <h3>Quant Researcher</h3>
+          <p>فرضیه‌ها و روش‌های کمی را بررسی می‌کند و می‌سنجد چه چیزی را باید آزمایش کرد.</p>
+        </article>
+        <article class="role-card">
+          <h3>Quant Developer</h3>
+          <p>ابزارها و سیستم‌های نرم‌افزاری را می‌سازد تا داده و روش پژوهشی به‌شکل درست و تکرارپذیر اجرا شوند.</p>
+        </article>
+        <article class="role-card">
+          <h3>مهندس داده / پلتفرم</h3>
+          <p>بسته به ساختار تیم، روی ورود، ذخیره‌سازی و دسترس‌پذیری داده یا زیرساخت مشترک تمرکز می‌کند.</p>
+        </article>
+      </div>
+      <p class="note">این مرزبندی مطلق نیست؛ در تیم‌های مختلف مسئولیت‌ها ممکن است هم‌پوشانی داشته باشند.</p>
+    </section>
+
+    <section aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">یک جریان کاری نمونه</h2>
+      <p class="lead">این نقشه برای فهم اجزا است؛ همهٔ تیم‌ها دقیقاً همین معماری یا ترتیب را ندارند.</p>
+      <div class="pipeline">
+        <article class="step"><span class="step-number">مرحله ۱</span><strong>دریافت داده</strong><small>قیمت‌ها، زمان‌ها و منبع داده</small></article>
+        <article class="step"><span class="step-number">مرحله ۲</span><strong>اعتبارسنجی</strong><small>مقادیر نامعتبر، تکراری یا گمشده</small></article>
+        <article class="step"><span class="step-number">مرحله ۳</span><strong>پژوهش</strong><small>تحلیل و تعریف فرضیهٔ قابل‌آزمون</small></article>
+        <article class="step"><span class="step-number">مرحله ۴</span><strong>بک‌تست</strong><small>آزمون تاریخی با فرض‌های روشن</small></article>
+        <article class="step"><span class="step-number">مرحله ۵</span><strong>کنترل و بازبینی</strong><small>ریسک، صحت پیاده‌سازی و محدودیت‌ها</small></article>
+        <article class="step"><span class="step-number">مرحله ۶</span><strong>اجرا و پایش</strong><small>در صورت نیاز، استقرار و مشاهدهٔ رفتار سیستم</small></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="validation-title">
+      <h2 id="validation-title">چرا اعتبارسنجی داده مقدم است؟</h2>
+      <p>اگر زمان‌ها نامرتب یا قیمت‌ها نامعتبر باشند، محاسبات بعدی ممکن است ظاهراً اجرا شوند اما نتیجه قابل‌اعتماد نباشد. پس قبل از هر تحلیل، قرارداد داده را روشن و ورودی را بررسی می‌کنیم.</p>
+      <div class="code-card">
+        <div class="code-head">مثال آموزشی Python · بررسی ترتیب زمان و قیمت مثبت</div>
+        <pre><code>import math
+
+def validate_bars(bars):
+    if not bars:
+        raise ValueError("No market data")
+
+    previous_timestamp = None
+
+    for bar in bars:
+        timestamp = bar.get("timestamp")
+        close = bar.get("close")
+
+        if timestamp is None:
+            raise ValueError("Missing timestamp")
+
+        if not isinstance(close, (int, float)):
+            raise ValueError("Close must be numeric")
+        if not math.isfinite(close) or close &lt;= 0:
+            raise ValueError("Close must be finite and positive")
+
+        if previous_timestamp is not None and timestamp &lt;= previous_timestamp:
+            raise ValueError("Timestamps must be strictly increasing")
+
+        previous_timestamp = timestamp
+</code></pre>
+      </div>
+      <p class="note">فرض این مثال آن است که timestampها از نوع قابل‌مقایسه (مثلاً datetime) هستند. در پروژهٔ واقعی باید قالب ورودی، منطقهٔ زمانی، دقت داده و خطاهای مورد انتظار را هم مشخص کرد. این تابع داده را بررسی می‌کند؛ قیمت آینده یا تصمیم معاملاتی را پیش‌بینی نمی‌کند.</p>
+    </section>
+
+    <section class="exercise" aria-labelledby="exercise-title">
+      <h2 id="exercise-title">تمرین عملی</h2>
+      <p>برای هر ردیف تصمیم بگیر آیا تابع بالا آن را می‌پذیرد یا خطا می‌دهد:</p>
+      <ol>
+        <li>قیمت پایانی 101.5 و timestamp جدیدتر از ردیف قبلی.</li>
+        <li>قیمت پایانی صفر.</li>
+        <li>timestamp تکراری با ردیف قبلی.</li>
+      </ol>
+      <p><strong>پاسخ:</strong> فقط ردیف اول پذیرفته می‌شود. در ردیف دوم قیمت باید مثبت باشد و در ردیف سوم زمان‌ها باید اکیداً صعودی باشند.</p>
+    </section>
+
+    <section aria-labelledby="quiz-title">
+      <h2 id="quiz-title">مرور کوتاه</h2>
+      <div class="quiz" aria-live="polite">
+        <div class="quiz-label" id="quiz-label"></div>
+        <div class="question" id="quiz-question"></div>
+        <div class="choices" id="quiz-choices"></div>
+        <p class="feedback" id="quiz-feedback"></p>
+        <button class="primary-button" id="next-question" type="button" disabled>سؤال بعدی</button>
+      </div>
+    </section>
+
+    <nav class="links" aria-label="لینک‌های مسیر">
+      <a href="../../../README.md">نقشهٔ کلی آموزش‌ها</a>
+      <a href="../../../english/02-quant-developer/index.html">تمرین انگلیسی برای Quant Developer</a>
+    </nav>
+  </main>
+  <footer class="page">درس آموزشی مهارت‌های فنی است؛ نه توصیهٔ سرمایه‌گذاری یا پیشنهاد معامله.</footer>
+
+  <script>
+    const questions = [
+      {
+        prompt: "کدام گزینه بهتر نقش Quant Developer را توصیف می‌کند؟",
+        choices: [
+          "ساخت و نگهداری نرم‌افزار برای داده و پژوهش کمی",
+          "تضمین سود یک روش معاملاتی",
+          "جایگزین‌کردن همهٔ نقش‌های تیم"
+        ],
+        answer: 0,
+        explanation: "هستهٔ نقش، ساخت نرم‌افزار و ابزار قابل‌اعتماد برای کار کمی است."
+      },
+      {
+        prompt: "در یک جریان پژوهشی نمونه، چه کاری پیش از تحلیل داده انجام می‌شود؟",
+        choices: [
+          "اعتبارسنجی و بررسی کیفیت داده",
+          "فرض‌کردن اینکه همهٔ داده‌ها درست‌اند",
+          "انتخاب نتیجهٔ مورد انتظار"
+        ],
+        answer: 0,
+        explanation: "کیفیت و ترتیب داده باید پیش از محاسبه بررسی شوند."
+      },
+      {
+        prompt: "چرا timestampهای تکراری یا نامرتب مسئله‌سازند؟",
+        choices: [
+          "می‌توانند ترتیب رویدادها و محاسبات بعدی را مخدوش کنند",
+          "همیشه عملکرد را بهتر می‌کنند",
+          "هیچ اثری بر تحلیل ندارند"
+        ],
+        answer: 0,
+        explanation: "ترتیب زمانی بخشی از قرارداد داده است و باید کنترل شود."
+      }
+    ];
+    let questionIndex = 0;
+    let answered = false;
+    const label = document.getElementById("quiz-label");
+    const prompt = document.getElementById("quiz-question");
+    const choicesBox = document.getElementById("quiz-choices");
+    const feedback = document.getElementById("quiz-feedback");
+    const nextButton = document.getElementById("next-question");
+
+    function renderQuestion() {
+      const question = questions[questionIndex];
+      answered = false;
+      label.textContent = `سؤال ${questionIndex + 1} از ${questions.length}`;
+      prompt.textContent = question.prompt;
+      feedback.textContent = "";
+      nextButton.disabled = true;
+      nextButton.textContent = questionIndex === questions.length - 1 ? "مرور را دوباره شروع کن" : "سؤال بعدی";
+      choicesBox.innerHTML = "";
+      question.choices.forEach((choice, index) => {
+        const button = document.createElement("button");
+        button.className = "choice";
+        button.type = "button";
+        button.textContent = choice;
+        button.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          choicesBox.querySelectorAll(".choice").forEach((item) => { item.disabled = true; });
+          if (index === question.answer) {
+            button.classList.add("correct");
+            feedback.textContent = `درست است. ${question.explanation}`;
+          } else {
+            button.classList.add("incorrect");
+            choicesBox.children[question.answer].classList.add("correct");
+            feedback.textContent = `پاسخ درست: ${question.choices[question.answer]} — ${question.explanation}`;
+          }
+          nextButton.disabled = false;
+        });
+        choicesBox.append(button);
+      });
+    }
+
+    nextButton.addEventListener("click", () => {
+      questionIndex = (questionIndex + 1) % questions.length;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

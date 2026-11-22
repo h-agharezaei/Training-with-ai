@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  --ink: #17233b;
+  --muted: #64708a;
+  --paper: #f5f7fb;
+  --line: #e2e8f2;
+  --primary: #3659d9;
+  --mint: #e7f7f1;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Tahoma, Arial, sans-serif; line-height: 1.8; }
+.page { width: min(940px, calc(100% - 32px)); margin: 0 auto; }
+.hero { padding: 38px 0; background: #101b35; color: white; }
+.eyebrow { color: #b7c5ff; font-size: .9rem; font-weight: 700; }
+h1 { margin: 8px 0; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.4; }
+.hero p { max-width: 720px; margin: 0; color: #d3dcf4; }
+.hero a { display: inline-block; margin-top: 15px; color: #dbe3ff; font-weight: 700; text-decoration: none; }
+.hero a:hover, .nav a:hover { text-decoration: underline; }
+main { padding: 28px 0 52px; }
+h2 { margin: 0 0 8px; font-size: 1.35rem; }
+.intro, .dialogue, .practice { margin-bottom: 25px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 15px; background: white; }
+.intro { border-color: #d5e9e1; background: var(--mint); }
+.intro p, .dialogue p { margin: 4px 0; }
+.phrase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 26px; }
+.phrase { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.phrase .en { margin: 0; color: #182b55; direction: ltr; font: 700 1.08rem/1.55 Arial, sans-serif; text-align: left; }
+.pronunciation { margin: 5px 0; color: #73809a; font-size: .85rem; }
+.translation { margin: 7px 0 0; }
+.usage { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+.dialogue-line { padding: 10px 0; border-top: 1px solid var(--line); }
+.dialogue-line:first-of-type { border-top: 0; }
+.speaker { color: var(--primary); font-weight: 700; }
+.dialogue .en { display: block; margin-top: 3px; direction: ltr; font-family: Arial, sans-serif; text-align: left; }
+.practice ol { margin: 8px 0; padding-right: 22px; }
+details { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+summary { color: var(--primary); cursor: pointer; font-weight: 700; }
+.nav { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 18px; }
+.nav a { color: var(--primary); font-weight: 700; text-decoration: none; }
+footer { padding: 16px 0 28px; color: var(--muted); font-size: .84rem; text-align: center; }
+@media (max-width: 650px) {
+  .page { width: min(100% - 24px, 940px); }
+  .hero { padding: 30px 0; }
+  .phrase-grid { grid-template-columns: 1fr; }
+  .intro, .dialogue, .practice { padding: 15px; }
+}

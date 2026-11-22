@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس انگلیسی کاری برای Quant Developer؛ معرفی نقش، واژگان فنی و عبارت‌های کاربردی با تمرین.">
+  <title>انگلیسی کاری برای Quant Developer | مسیر انگلیسی، درس ۲</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #64708a;
+      --paper: #f5f7fb;
+      --line: #e2e8f2;
+      --primary: #3659d9;
+      --primary-dark: #2845b5;
+      --mint: #e7f7f1;
+      --mint-ink: #167354;
+      --shadow: 0 14px 40px rgb(34 53 94 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Tahoma, Arial, sans-serif; line-height: 1.8; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .hero { position: relative; overflow: hidden; padding: 46px 0 42px; background: #101b35; color: white; }
+    .hero::after { position: absolute; top: -110px; left: -60px; width: 340px; height: 340px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; box-shadow: 0 0 0 38px rgb(255 255 255 / 3%), 0 0 0 78px rgb(255 255 255 / 3%); content: ""; pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow { color: #b7c5ff; font-size: .9rem; font-weight: 700; }
+    h1 { max-width: 760px; margin: 10px 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.35; }
+    .hero p { max-width: 720px; margin: 0; color: #d3dcf4; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .pill { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; color: #e6ebff; font-size: .85rem; }
+    main { padding: 30px 0 60px; }
+    h2 { margin: 0; font-size: 1.4rem; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 16px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
+    .intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-bottom: 32px; }
+    .intro-card, .role-card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .intro-card { border-color: #d5e9e1; background: var(--mint); color: var(--mint-ink); }
+    .intro-card strong, .role-card strong { display: block; margin-bottom: 6px; }
+    .intro-card p, .role-card p { margin: 0; }
+    .role-card p { color: var(--muted); }
+    .term-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .term { padding: 4px 10px; border-radius: 999px; background: #edf1ff; color: #354fad; font-size: .83rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .toolbar label { color: var(--muted); font-size: .9rem; }
+    select, .secondary-button { min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); }
+    .secondary-button:hover { border-color: #b7c5ff; }
+    .count { margin-inline-start: auto; color: var(--muted); font-size: .88rem; }
+    .phrase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .phrase-card { display: flex; min-height: 225px; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 4px 14px rgb(34 53 94 / 3%); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .category { padding: 3px 9px; border-radius: 999px; background: #edf1ff; color: #354fad; font-size: .77rem; }
+    .number { color: #9aa4b6; font-size: .82rem; }
+    .english { margin: 15px 0 8px; color: #182b55; direction: ltr; font-family: Arial, sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1.55; text-align: left; }
+    .pronunciation { margin: 0; color: #73809a; direction: ltr; font-size: .85rem; text-align: left; }
+    .translation { margin: 11px 0 0; color: var(--ink); }
+    .usage { margin: 8px 0 0; color: var(--muted); font-size: .87rem; }
+    .card-actions { margin-top: auto; padding-top: 12px; }
+    .reveal-button { padding: 0; border: 0; background: none; color: var(--primary); font-weight: 700; }
+    .reveal-button:hover { color: var(--primary-dark); }
+    [hidden] { display: none !important; }
+    .dialogue { margin-top: 38px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .dialogue-lines { display: grid; gap: 10px; margin-top: 14px; }
+    .dialogue-line { padding: 12px 15px; border-radius: 12px; background: #f6f8ff; }
+    .dialogue-line strong { color: var(--primary-dark); }
+    .dialogue-line p { margin: 4px 0 0; }
+    .dialogue-line .english { display: block; margin: 0; font-size: 1rem; }
+    .practice { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; margin-top: 34px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow); }
+    .practice-intro p { margin: 5px 0 0; color: var(--muted); }
+    .quiz-box { padding: 18px; border-radius: 14px; background: #f6f8ff; }
+    .quiz-label { color: var(--muted); font-size: .86rem; }
+    .question { margin: 8px 0 14px; font-size: 1.08rem; font-weight: 700; }
+    .question .english { display: block; }
+    .choices { display: grid; gap: 8px; }
+    .choice { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-align: right; }
+    .choice:hover:not(:disabled) { border-color: #9baeff; }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice.correct { border-color: #8bcdb1; background: #e9f8f0; }
+    .choice.incorrect { border-color: #efb4b4; background: #fff0f0; }
+    .feedback { min-height: 28px; margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+    .primary-button { padding: 9px 16px; border: 0; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; }
+    .primary-button:hover { background: var(--primary-dark); }
+    .primary-button:disabled { cursor: default; opacity: .5; }
+    .back-link { display: inline-block; margin-top: 28px; color: var(--primary); font-weight: 700; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    footer { padding: 18px 0 30px; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 850px) { .phrase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) {
+      .page { width: min(100% - 24px, 1120px); }
+      .hero { padding: 36px 0; }
+      .intro-grid, .phrase-grid, .practice { grid-template-columns: 1fr; }
+      .practice { padding: 16px; }
+      .phrase-card { min-height: 205px; }
+      .count { width: 100%; margin-inline-start: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="page hero-content">
+      <div class="eyebrow">انگلیسی برای موقعیت‌های واقعی کار</div>
+      <h1>با تیم کوانت، شفاف و حرفه‌ای صحبت کن</h1>
+      <p>درس دوم: معرفی نقش Quant Developer و جمله‌های کاربردی برای گفت‌وگو دربارهٔ داده، بک‌تست، کد و همکاری با تیم.</p>
+      <div class="hero-meta">
+        <span class="pill">سطح: مقدماتی تا متوسط</span>
+        <span class="pill">زمان پیشنهادی: ۲۰ دقیقه</span>
+        <span class="pill">۱۲ جمله + واژگان + تمرین</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro-grid" aria-label="معرفی نقش">
+      <article class="intro-card">
+        <strong>Quant Developer یعنی چه؟</strong>
+        <p>Quant Developer نرم‌افزار و ابزارهایی می‌سازد که به پژوهش کمی، تحلیل داده‌های بازار و اجرای سیستم‌های معاملاتی کمک می‌کنند. این نقش معمولاً با پژوهشگران کوانت، مهندسان و گاهی معامله‌گران همکاری می‌کند.</p>
+      </article>
+      <article class="role-card">
+        <strong>واژگان کلیدی این درس</strong>
+        <p>چند اصطلاح را پیش از تمرین جمله‌ها بشناس:</p>
+        <div class="term-list">
+          <span class="term"><span lang="en">backtest</span> · بک‌تست</span>
+          <span class="term"><span lang="en">market data</span> · دادهٔ بازار</span>
+          <span class="term"><span lang="en">latency</span> · تأخیر</span>
+          <span class="term"><span lang="en">slippage</span> · اختلاف قیمت اجرا</span>
+          <span class="term"><span lang="en">data pipeline</span> · جریان پردازش داده</span>
+          <span class="term"><span lang="en">bottleneck</span> · گلوگاه عملکرد</span>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="phrases-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="phrases-title">جمله‌های کاربردی</h2>
+          <p>برای دیدن معنی و موقعیت استفاده، دکمهٔ هر کارت را بزن.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label for="category-filter">دسته‌بندی:</label>
+        <select id="category-filter">
+          <option value="all">همهٔ جمله‌ها</option>
+          <option value="معرفی نقش">معرفی نقش</option>
+          <option value="داده و بک‌تست">داده و بک‌تست</option>
+          <option value="کدنویسی و عملکرد">کدنویسی و عملکرد</option>
+          <option value="همکاری تیمی">همکاری تیمی</option>
+        </select>
+        <button class="secondary-button" id="toggle-all" type="button">نمایش ترجمه‌ها</button>
+        <span class="count" id="phrase-count" aria-live="polite"></span>
+      </div>
+      <div class="phrase-grid" id="phrase-grid"></div>
+    </section>
+
+    <section class="dialogue" aria-labelledby="dialogue-title">
+      <h2 id="dialogue-title">گفت‌وگوی نمونه: بررسی نتیجهٔ بک‌تست</h2>
+      <div class="dialogue-lines">
+        <div class="dialogue-line">
+          <strong>Researcher</strong>
+          <span class="english" lang="en">The backtest looks promising. Did you include transaction costs?</span>
+          <p>نتیجهٔ بک‌تست امیدوارکننده به نظر می‌رسد. هزینه‌های معامله را هم لحاظ کردی؟</p>
+        </div>
+        <div class="dialogue-line">
+          <strong>Quant Developer</strong>
+          <span class="english" lang="en">Not yet. I'll add them and rerun the tests.</span>
+          <p>هنوز نه. اضافه‌شان می‌کنم و آزمون‌ها را دوباره اجرا می‌کنم.</p>
+        </div>
+        <div class="dialogue-line">
+          <strong>Researcher</strong>
+          <span class="english" lang="en">Great. Please also check for missing market data.</span>
+          <p>عالیه. لطفاً داده‌های بازارِ ازدست‌رفته را هم بررسی کن.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice" aria-labelledby="practice-title">
+      <div class="practice-intro">
+        <h2 id="practice-title">تمرین کوتاه</h2>
+        <p>معنی عبارت انگلیسی را انتخاب کن. پس از پاسخ، نکتهٔ کاربردی را می‌بینی.</p>
+      </div>
+      <div class="quiz-box" aria-live="polite">
+        <div class="quiz-label" id="quiz-label">سؤال ۱ از ۵</div>
+        <div class="question" id="quiz-question"></div>
+        <div class="choices" id="quiz-choices"></div>
+        <p class="feedback" id="quiz-feedback"></p>
+        <button class="primary-button" id="next-question" type="button" disabled>سؤال بعدی</button>
+      </div>
+    </section>
+
+    <a class="back-link" href="../01-workplace-english/index.html">← بازگشت به درس اول: انگلیسی محاوره‌ای در محیط کار</a>
+  </main>
+  <footer class="page">این درس برای تمرین زبان تخصصی محیط کار است و توصیهٔ سرمایه‌گذاری ارائه نمی‌کند.</footer>
+
+  <script>
+    const phrases = [
+      { category: "معرفی نقش", english: "I build software for quantitative research.", pronunciation: "آی بیلد سافت‌وِر فور کوانتیتِیتیو ری‌سِرچ.", translation: "من برای پژوهش کمی نرم‌افزار می‌سازم.", usage: "معرفی سادهٔ بخشی از مسئولیت شغلی." },
+      { category: "معرفی نقش", english: "I work closely with quantitative researchers.", pronunciation: "آی وِرک کلوسلی ویت کوانتیتِیتیو ری‌سِرچِرز.", translation: "من از نزدیک با پژوهشگران کوانت همکاری می‌کنم.", usage: "توضیح همکاری روزمره با اعضای تیم پژوهش." },
+      { category: "معرفی نقش", english: "I help turn research ideas into production code.", pronunciation: "آی هِلپ تِرن ری‌سِرچ آیدیاز اینتو پروداکشن کود.", translation: "کمک می‌کنم ایده‌های پژوهشی به کد آمادهٔ استفاده تبدیل شوند.", usage: "توضیح پل میان پژوهش و نرم‌افزار قابل‌استفاده." },
+      { category: "داده و بک‌تست", english: "The market data has a gap around 10 a.m.", pronunciation: "دِ مارکِت دِیتا هَز اَ گَپ اَراوند تِن اِی‌اِم.", translation: "در داده‌های بازار حوالی ساعت ۱۰ یک فاصله وجود دارد.", usage: "گزارش‌دادن دادهٔ ناقص یا بازهٔ ازدست‌رفته." },
+      { category: "داده و بک‌تست", english: "Let's validate the data before running the backtest.", pronunciation: "لِتس وَلیدِیت دِ دِیتا بیفور رانینگ دِ بَک‌تِست.", translation: "قبل از اجرای بک‌تست، داده‌ها را اعتبارسنجی کنیم.", usage: "پیشنهاد بررسی کیفیت داده پیش از آزمون." },
+      { category: "داده و بک‌تست", english: "Did you account for transaction costs and slippage?", pronunciation: "دید یو اَکاونت فور تِرَنزَکشن کاستس اَند اِسلیپیج؟", translation: "هزینه‌های معامله و اختلاف قیمت اجرا را در نظر گرفتی؟", usage: "پرسش دربارهٔ فرض‌های هزینه‌ای یک بک‌تست." },
+      { category: "داده و بک‌تست", english: "The results change when we use out-of-sample data.", pronunciation: "دِ ریزالتس چِینج وِن وی یوز آوت آو سَمپِل دِیتا.", translation: "وقتی از دادهٔ خارج از نمونه استفاده می‌کنیم، نتایج تغییر می‌کنند.", usage: "بیان تغییر نتیجه با داده‌ای که در ساخت یا تنظیم مدل استفاده نشده." },
+      { category: "کدنویسی و عملکرد", english: "I found a bug in the order-book update logic.", pronunciation: "آی فاوند اَ باگ این دی اُردِر بوک آپدِیت لاجیک.", translation: "یک باگ در منطق به‌روزرسانی دفتر سفارش پیدا کردم.", usage: "گزارش مشخص محل یک خطا در کد." },
+      { category: "کدنویسی و عملکرد", english: "This function is a bottleneck in the data pipeline.", pronunciation: "دیس فانکشن ایز اَ باتِل‌نِک این دِ دِیتا پایپ‌لاین.", translation: "این تابع در جریان پردازش داده گلوگاه عملکرد است.", usage: "توضیح بخشی از برنامه که سرعت کل فرایند را محدود می‌کند." },
+      { category: "کدنویسی و عملکرد", english: "Let's profile the code to find where the time goes.", pronunciation: "لِتس پروفایل دِ کود تو فایند وِر دِ تایم گوز.", translation: "بیایید کد را پروفایل کنیم تا ببینیم زمان کجا صرف می‌شود.", usage: "پیشنهاد اندازه‌گیری عملکرد برای پیدا کردن بخش کند." },
+      { category: "همکاری تیمی", english: "Could you clarify the assumptions behind this model?", pronunciation: "کود یو کِلَریفای دی اَسامپشنز بیهایند دیس مادِل؟", translation: "ممکنه فرض‌های پشت این مدل را روشن کنی؟", usage: "درخواست توضیح دربارهٔ فرض‌های مدل، با لحنی مؤدبانه." },
+      { category: "همکاری تیمی", english: "I'll add tests and open a pull request.", pronunciation: "آیل اَد تِستس اَند اوپِن اَ پول ریکوئِست.", translation: "آزمون‌ها را اضافه می‌کنم و یک درخواست ادغام ثبت می‌کنم.", usage: "گفتن گام‌های بعدی برای آماده‌کردن تغییر کد جهت بازبینی." }
+    ];
+
+    const grid = document.getElementById("phrase-grid");
+    const filter = document.getElementById("category-filter");
+    const count = document.getElementById("phrase-count");
+    const toggleAll = document.getElementById("toggle-all");
+    let allVisible = false;
+
+    function renderPhrases() {
+      const selected = filter.value;
+      const shown = phrases.filter((phrase) => selected === "all" || phrase.category === selected);
+      grid.innerHTML = shown.map((phrase) => {
+        const index = phrases.indexOf(phrase) + 1;
+        return `
+          <article class="phrase-card">
+            <div class="card-top"><span class="category">${phrase.category}</span><span class="number">${String(index).padStart(2, "0")}</span></div>
+            <p class="english" lang="en">${phrase.english}</p>
+            <p class="pronunciation" lang="fa">${phrase.pronunciation}</p>
+            <div class="translation" hidden><strong>معنی:</strong> ${phrase.translation}<p class="usage">${phrase.usage}</p></div>
+            <div class="card-actions"><button class="reveal-button" type="button" aria-expanded="false">نمایش معنی و کاربرد</button></div>
+          </article>`;
+      }).join("");
+      count.textContent = `${shown.length} جمله`;
+      grid.querySelectorAll(".reveal-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const translation = button.closest(".phrase-card").querySelector(".translation");
+          translation.hidden = !translation.hidden;
+          button.setAttribute("aria-expanded", String(!translation.hidden));
+          button.textContent = translation.hidden ? "نمایش معنی و کاربرد" : "پنهان‌کردن معنی";
+        });
+      });
+      syncToggleLabel();
+    }
+
+    function syncToggleLabel() {
+      const translations = [...grid.querySelectorAll(".translation")];
+      allVisible = translations.length > 0 && translations.every((item) => !item.hidden);
+      toggleAll.textContent = allVisible ? "پنهان‌کردن ترجمه‌ها" : "نمایش ترجمه‌ها";
+    }
+
+    filter.addEventListener("change", renderPhrases);
+    toggleAll.addEventListener("click", () => {
+      const reveal = !allVisible;
+      grid.querySelectorAll(".translation").forEach((translation) => {
+        translation.hidden = !reveal;
+        const button = translation.closest(".phrase-card").querySelector(".reveal-button");
+        button.setAttribute("aria-expanded", String(reveal));
+        button.textContent = reveal ? "پنهان‌کردن معنی" : "نمایش معنی و کاربرد";
+      });
+      syncToggleLabel();
+    });
+
+    const quizQuestions = [
+      { phrase: 4, distractors: [1, 7, 10] },
+      { phrase: 8, distractors: [0, 3, 11] },
+      { phrase: 5, distractors: [2, 6, 9] },
+      { phrase: 10, distractors: [1, 4, 7] },
+      { phrase: 11, distractors: [0, 5, 8] }
+    ];
+    let questionIndex = 0;
+    let answered = false;
+    const questionText = document.getElementById("quiz-question");
+    const choicesBox = document.getElementById("quiz-choices");
+    const feedback = document.getElementById("quiz-feedback");
+    const nextButton = document.getElementById("next-question");
+    const quizLabel = document.getElementById("quiz-label");
+
+    function renderQuestion() {
+      const item = quizQuestions[questionIndex];
+      const answer = phrases[item.phrase];
+      const options = [item.phrase, ...item.distractors].sort(() => Math.random() - 0.5);
+      answered = false;
+      quizLabel.textContent = `سؤال ${questionIndex + 1} از ${quizQuestions.length}`;
+      questionText.innerHTML = `معنی این عبارت چیست؟<span class="english" lang="en">${answer.english}</span>`;
+      feedback.textContent = "";
+      nextButton.disabled = true;
+      nextButton.textContent = questionIndex === quizQuestions.length - 1 ? "تمرین را دوباره شروع کن" : "سؤال بعدی";
+      choicesBox.innerHTML = "";
+      options.forEach((optionIndex) => {
+        const button = document.createElement("button");
+        button.className = "choice";
+        button.type = "button";
+        button.textContent = phrases[optionIndex].translation;
+        button.addEventListener("click", () => checkAnswer(button, optionIndex === item.phrase, answer));
+        choicesBox.append(button);
+      });
+    }
+
+    function checkAnswer(selectedButton, isCorrect, answer) {
+      if (answered) return;
+      answered = true;
+      choicesBox.querySelectorAll(".choice").forEach((button) => { button.disabled = true; });
+      if (isCorrect) {
+        selectedButton.classList.add("correct");
+        feedback.textContent = "درسته! " + answer.usage;
+      } else {
+        selectedButton.classList.add("incorrect");
+        const correctButton = [...choicesBox.children].find((button) => button.textContent === answer.translation);
+        correctButton.classList.add("correct");
+        feedback.textContent = `پاسخ درست: ${answer.translation} — ${answer.usage}`;
+      }
+      nextButton.disabled = false;
+    }
+
+    nextButton.addEventListener("click", () => {
+      questionIndex = (questionIndex + 1) % quizQuestions.length;
+      renderQuestion();
+    });
+
+    renderPhrases();
+    renderQuestion();
+  </script>
+</body>
+</html>

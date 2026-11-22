@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درس ۸ انگلیسی کاری | طراحی سیستم و رابط‌ها</title>
+  <link rel="stylesheet" href="../assets/lessons.css">
+</head>
+<body>
+  <header class="hero"><div class="page">
+    <div class="eyebrow">انگلیسی کاری · درس ۸</div>
+    <h1>دربارهٔ اجزای سیستم و قرارداد رابط صحبت کن</h1>
+    <p>مسئولیت ماژول‌ها، قالب داده و رفتار سیستم هنگام دریافت رویداد تکراری را روشن بیان کن.</p>
+    <a href="../07-discussing-risk/index.html">← درس قبل: گفت‌وگو دربارهٔ ریسک</a>
+  </div></header>
+  <main class="page">
+    <section class="intro"><strong>نکته</strong><p>در طراحی سیستم، نام بخش به‌تنهایی کافی نیست؛ ورودی، خروجی و مسئولیت هر بخش را هم مشخص کن.</p></section>
+    <h2>عبارت‌های کلیدی</h2>
+    <div class="phrase-grid">
+      <article class="phrase"><p class="en" lang="en">This module reads normalized market data.</p><p class="pronunciation">دیس ماجول ریدز نورمَلایزد مارکِت دِیتا.</p><p class="translation">این ماژول دادهٔ بازارِ نرمال‌شده را می‌خواند.</p><p class="usage">توضیح مسئولیت یک جزء سیستم.</p></article>
+      <article class="phrase"><p class="en" lang="en">The component publishes events with a timestamp.</p><p class="pronunciation">دِ کَمپونِنت پابلیشِز ایوِنتس ویت اَ تایم‌اِستَمپ.</p><p class="translation">این مؤلفه رویدادها را همراه timestamp منتشر می‌کند.</p><p class="usage">شرح خروجی یک جزء.</p></article>
+      <article class="phrase"><p class="en" lang="en">The interface expects timestamps in UTC.</p><p class="pronunciation">دی اینتِرفِیس اِکسپِکتس تایم‌اِستَمپس این یو‌تی‌سی.</p><p class="translation">رابط، timestampهای UTC را انتظار دارد.</p><p class="usage">گفتن قرارداد رابط.</p></article>
+      <article class="phrase"><p class="en" lang="en">We should separate validation from calculation.</p><p class="pronunciation">وی شود سِپِرِیت وَلیدِیشن فرام کَلکیولِیشن.</p><p class="translation">باید اعتبارسنجی را از محاسبه جدا کنیم.</p><p class="usage">پیشنهاد جداسازی مسئولیت‌ها.</p></article>
+      <article class="phrase"><p class="en" lang="en">What happens if the same event arrives twice?</p><p class="pronunciation">وات هَپِنز ایف دِ سِیم ایوِنت اَرایوز توایس؟</p><p class="translation">اگر یک رویداد دوبار برسد چه اتفاقی می‌افتد؟</p><p class="usage">بررسی رفتار ورودی تکراری.</p></article>
+      <article class="phrase"><p class="en" lang="en">Let's define the boundary between research and execution.</p><p class="pronunciation">لِتس دیفاین دِ باوندِری بِتوین ری‌سِرچ اَند اِکسِکیوشِن.</p><p class="translation">بیایید مرز میان پژوهش و اجرا را تعریف کنیم.</p><p class="usage">شفاف‌کردن مسئولیت اجزای سیستم.</p></article>
+    </div>
+    <section class="dialogue"><h2>گفت‌وگوی نمونه</h2>
+      <div class="dialogue-line"><span class="speaker">Engineer</span><span class="en" lang="en">The reader publishes normalized events in UTC.</span><p>خواننده رویدادهای نرمال‌شده را در UTC منتشر می‌کند.</p></div>
+      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">What happens if the same event arrives twice?</span><p>اگر همان رویداد دوبار برسد چه اتفاقی می‌افتد؟</p></div>
+    </section>
+    <section class="practice"><h2>تمرین</h2><ol><li>مسئولیت یک ماژول ساختگی را در یک جمله تعریف کن.</li><li>برای روشن‌شدن ورودی مورد انتظار یک سؤال بساز.</li></ol><details><summary>پاسخ پیشنهادی</summary><p dir="ltr">This module validates incoming market data.</p><p dir="ltr">What format does the interface expect?</p></details></section>
+    <nav class="nav"><a href="../07-discussing-risk/index.html">← درس قبل</a><a href="../09-testing-and-performance/index.html">درس بعدی: تست و کارایی ←</a></nav>
+  </main>
+  <footer class="page">قرارداد ورودی و خروجی را پیش از اتصال اجزا مستند کن.</footer>
+</body>
+</html>
