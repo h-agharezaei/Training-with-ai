@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --ink: #17191c;
+  --muted: #777b86;
+  --paper: #fafafb;
+  --card: #fff;
+  --line: #e7e7e9;
+  --primary: #17191c;
+  --primary-dark: #37393d;
+  --mint: #fff2e9;
+  --mint-ink: #5d2a1a;
+  --gold: #fbe1d1;
+  --shadow: 0 8px 26px rgb(23 25 28 / 4%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+}
+
+.page { width: min(1080px, calc(100% - 36px)); }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(38px, 7vw, 72px) 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.hero::after {
+  border-color: rgb(93 42 26 / 10%);
+  box-shadow: 0 0 0 38px rgb(251 225 209 / 24%), 0 0 0 78px rgb(251 225 209 / 14%);
+}
+
+.hero-content { position: relative; z-index: 1; }
+.eyebrow { color: var(--mint-ink); }
+h1, h2, h3 { color: var(--ink); }
+h1, h2 { font-family: Georgia, "Vazirmatn", Tahoma, serif; }
+h1 { line-height: 1.35; }
+.hero p { color: var(--muted); }
+.hero a, .hero-link, .nav a, .links a { color: var(--primary); }
+.hero-link { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.hero-link:hover, .nav a:hover, .links a:hover { color: var(--primary-dark); }
+
+.hero-meta { gap: 8px; }
+.pill {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main { padding-top: 36px; }
+section { scroll-margin-top: 20px; }
+
+.intro, .dialogue, .practice, .callout, .intro-card, .role-card,
+.phrase, .phrase-card, .exercise, .quiz, .step, .week-card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.intro, .callout, .intro-card {
+  border-color: #f2d8c8;
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.intro strong, .callout strong, .intro-card strong { color: var(--mint-ink); }
+.phrase-card { box-shadow: var(--shadow); }
+.phrase .en, .english { color: var(--ink); }
+.term, .category { background: var(--paper); color: var(--muted); }
+.dialogue-line { border-color: var(--line); }
+.speaker, .step-number, summary { color: var(--mint-ink); }
+
+.code-card {
+  border-color: #292b2e;
+  border-radius: 22px;
+  background: #202226;
+  box-shadow: var(--shadow);
+}
+.code-head { border-color: #3a3c40; }
+
+.choice {
+  border-color: var(--line);
+  border-radius: 14px;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+.choice:hover:not(:disabled) { border-color: #d7a98f; }
+.choice.correct { border-color: #8db9a0; background: #edf5ef; }
+.choice.incorrect { border-color: #d9a09a; background: #fbefed; }
+
+.primary-button {
+  border-radius: 999px;
+  background: var(--primary);
+}
+.primary-button:hover { background: var(--primary-dark); }
+select, .secondary-button {
+  border-color: var(--line);
+  border-radius: 999px;
+}
+
+a { text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid #bc7757;
+  outline-offset: 3px;
+}
+
+footer { color: var(--muted); }
+
+.plan-hero { padding-block: clamp(44px, 8vw, 84px); }
+.plan-hero h1 { max-width: 760px; font-size: clamp(2.2rem, 6vw, 4rem); }
+.plan-hero p { max-width: 680px; }
+.plan-main { padding-top: 28px; }
+.plan-intro { margin-bottom: 26px; }
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.week-card { height: 100%; padding: 20px; }
+.week-heading { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.week-index { color: var(--muted); font: italic 1rem Georgia, "Vazirmatn", Tahoma, serif; }
+.week-heading h2 { margin: 0; font-size: 1.25rem; }
+.week-card ul { margin: 0; padding-inline-start: 1.3rem; }
+.week-card li { padding-inline-start: 4px; }
+.week-card li + li { margin-top: 7px; }
+.week-card a { color: var(--mint-ink); font-weight: 700; }
+.milestones { margin-top: 28px; padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: #f2f2f3; }
+.milestones h2 { margin: 0 0 12px; font-size: 1.35rem; }
+.milestones ul { margin: 0; padding-inline-start: 1.3rem; }
+.plan-links { margin-top: 22px; }
+
+@media (max-width: 680px) {
+  .page { width: min(100% - 24px, 1080px); }
+  .weeks { grid-template-columns: 1fr; }
+  .week-card { padding: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
