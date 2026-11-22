@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس اول انگلیسی محاوره‌ای برای محیط کار؛ عبارت‌های کاربردی، ترجمه، تلفظ و تمرین.">
+  <title>انگلیسی محاوره‌ای در محیط کار | مسیر انگلیسی، درس ۱</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #64708a;
+      --paper: #f5f7fb;
+      --card: #fff;
+      --line: #e2e8f2;
+      --primary: #3659d9;
+      --primary-dark: #2845b5;
+      --mint: #e7f7f1;
+      --mint-ink: #167354;
+      --gold: #fff3d8;
+      --shadow: 0 14px 40px rgb(34 53 94 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px 0 44px;
+      background: #101b35;
+      color: white;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -110px;
+      left: -60px;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgb(255 255 255 / 3%), 0 0 0 78px rgb(255 255 255 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow { color: #b7c5ff; font-size: .9rem; font-weight: 700; }
+    h1 { max-width: 720px; margin: 10px 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.35; }
+    .hero p { max-width: 680px; margin: 0; color: #d3dcf4; }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .pill { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; color: #e6ebff; font-size: .85rem; }
+
+    main { padding: 32px 0 64px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
+    h2 { margin: 0; font-size: 1.45rem; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
+
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 30px;
+      padding: 17px 20px;
+      border: 1px solid #d5e9e1;
+      border-radius: 16px;
+      background: var(--mint);
+      color: var(--mint-ink);
+    }
+    .callout strong { display: block; color: #115c44; }
+    .callout p { margin: 3px 0 0; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .toolbar label { color: var(--muted); font-size: .9rem; }
+    select, .secondary-button {
+      min-height: 42px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+    }
+    .secondary-button:hover { border-color: #b7c5ff; }
+    .count { margin-inline-start: auto; color: var(--muted); font-size: .88rem; }
+
+    .phrase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .phrase-card {
+      display: flex;
+      min-height: 220px;
+      flex-direction: column;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: 0 4px 14px rgb(34 53 94 / 3%);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .category { padding: 3px 9px; border-radius: 999px; background: #edf1ff; color: #354fad; font-size: .77rem; }
+    .number { color: #9aa4b6; font-size: .82rem; }
+    .english {
+      margin: 15px 0 8px;
+      color: #182b55;
+      direction: ltr;
+      font-family: Arial, sans-serif;
+      font-size: 1.13rem;
+      font-weight: 700;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .pronunciation { margin: 0; color: #73809a; direction: ltr; font-size: .85rem; text-align: left; }
+    .translation { margin: 11px 0 0; color: var(--ink); }
+    .usage { margin: 8px 0 0; color: var(--muted); font-size: .87rem; }
+    .card-actions { margin-top: auto; padding-top: 12px; }
+    .reveal-button { padding: 0; border: 0; background: none; color: var(--primary); font-weight: 700; }
+    .reveal-button:hover { color: var(--primary-dark); }
+    [hidden] { display: none !important; }
+
+    .practice {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      margin-top: 42px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .practice h2 { margin-bottom: 6px; }
+    .practice-intro p { margin: 0; color: var(--muted); }
+    .quiz-box { padding: 18px; border-radius: 14px; background: #f6f8ff; }
+    .quiz-label { color: var(--muted); font-size: .86rem; }
+    .question { margin: 8px 0 14px; font-size: 1.08rem; font-weight: 700; }
+    .choices { display: grid; gap: 8px; }
+    .choice {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      text-align: right;
+    }
+    .choice:hover:not(:disabled) { border-color: #9baeff; }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice.correct { border-color: #8bcdb1; background: #e9f8f0; }
+    .choice.incorrect { border-color: #efb4b4; background: #fff0f0; }
+    .feedback { min-height: 28px; margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+    .primary-button { padding: 9px 16px; border: 0; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; }
+    .primary-button:hover { background: var(--primary-dark); }
+    .primary-button:disabled { cursor: default; opacity: .5; }
+
+    .roadmap { margin-top: 42px; }
+    .roadmap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .roadmap-item { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .roadmap-item span { display: inline-block; margin-bottom: 7px; color: var(--primary); font-size: .82rem; font-weight: 700; }
+    .roadmap-item strong { display: block; }
+    .roadmap-item p { margin: 5px 0 0; color: var(--muted); font-size: .86rem; }
+    .roadmap-item a { display: inline-block; margin-top: 8px; color: var(--primary); font-size: .88rem; font-weight: 700; text-decoration: none; }
+    .roadmap-item a:hover { text-decoration: underline; }
+    footer { padding: 20px 0 32px; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    @media (max-width: 850px) {
+      .phrase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .page { width: min(100% - 24px, 1120px); }
+      .hero { padding: 36px 0; }
+      main { padding-top: 24px; }
+      .section-heading { align-items: flex-start; }
+      .phrase-grid, .practice, .roadmap-grid { grid-template-columns: 1fr; }
+      .practice { padding: 16px; }
+      .phrase-card { min-height: 205px; }
+      .count { width: 100%; margin-inline-start: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="page hero-content">
+      <div class="eyebrow">مجموعهٔ آموزش انگلیسی برای کار</div>
+      <h1>محاورهٔ کاری را ساده و طبیعی شروع کن</h1>
+      <p>درس اول: عبارت‌های کوتاه و پرکاربرد برای شروع گفت‌وگو، جلسه، درخواست کمک و هماهنگی کارها.</p>
+      <div class="hero-meta">
+        <span class="pill">سطح: مقدماتی تا متوسط</span>
+        <span class="pill">زمان پیشنهادی: ۱۵ دقیقه</span>
+        <span class="pill">۱۲ عبارت کاربردی + تمرین</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="callout">
+      <span aria-hidden="true">✦</span>
+      <div>
+        <strong>روش پیشنهادی من</strong>
+        <p>هر بار ۵ تا ۷ جمله یاد بگیر؛ آن‌ها را با صدای بلند تکرار کن و برای هر جمله یک مثال از شغل خودت بساز. هدف، استفادهٔ طبیعی است نه حفظ کردن ترجمهٔ کلمه‌به‌کلمه.</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="phrases-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="phrases-title">عبارت‌های درس اول</h2>
+          <p>ترجمه و موقعیت استفاده را با دکمهٔ هر کارت ببین.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label for="category-filter">دسته‌بندی:</label>
+        <select id="category-filter">
+          <option value="all">همهٔ عبارت‌ها</option>
+          <option value="شروع گفتگو">شروع گفتگو</option>
+          <option value="جلسه">جلسه</option>
+          <option value="درخواست و همکاری">درخواست و همکاری</option>
+          <option value="هماهنگی">هماهنگی</option>
+        </select>
+        <button class="secondary-button" id="toggle-all" type="button">نمایش ترجمه‌ها</button>
+        <span class="count" id="phrase-count" aria-live="polite"></span>
+      </div>
+      <div class="phrase-grid" id="phrase-grid"></div>
+    </section>
+
+    <section class="practice" aria-labelledby="practice-title">
+      <div class="practice-intro">
+        <h2 id="practice-title">تمرین کوتاه</h2>
+        <p>معنی جمله را انتخاب کن. بعد از پاسخ، توضیح را می‌بینی و می‌توانی سؤال بعدی را شروع کنی.</p>
+      </div>
+      <div class="quiz-box" id="quiz-box" aria-live="polite">
+        <div class="quiz-label" id="quiz-label">سؤال ۱ از ۵</div>
+        <div class="question" id="quiz-question"></div>
+        <div class="choices" id="quiz-choices"></div>
+        <p class="feedback" id="quiz-feedback"></p>
+        <button class="primary-button" id="next-question" type="button" disabled>سؤال بعدی</button>
+      </div>
+    </section>
+
+    <section class="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="roadmap-title">پیشنهاد برای ادامهٔ آموزش</h2>
+          <p>درس‌های بعدی بر اساس نیاز کاری شما تنظیم می‌شوند:</p>
+        </div>
+      </div>
+      <div class="roadmap-grid">
+        <article class="roadmap-item"><span>درس ۱ · امروز</span><strong>شروع و هماهنگی</strong><p>سلام‌و‌احوال‌پرسی، جلسه و درخواست‌های ساده.</p></article>
+        <article class="roadmap-item"><span>درس ۲ · موضوع انتخابی شما</span><strong>انگلیسی کاری برای Quant Developer</strong><p>واژگان و گفت‌وگو دربارهٔ دادهٔ بازار، بک‌تست، کدنویسی و همکاری با تیم کوانت.</p><a href="../02-quant-developer/index.html">رفتن به درس دوم ←</a></article>
+        <article class="roadmap-item"><span>درس ۳</span><strong>ایمیل و پیگیری</strong><p>درخواست به‌روزرسانی، یادآوری و تعیین مهلت.</p></article>
+        <article class="roadmap-item"><span>درس ۴</span><strong>مکالمهٔ تلفنی</strong><p>شروع تماس، شفاف‌سازی و جمع‌بندی توافق‌ها.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="page">برای بهترین نتیجه، جمله‌ها را با صدای بلند تمرین کن و در گفت‌وگوی واقعی به کار ببر.</footer>
+
+  <script>
+    const phrases = [
+      { category: "شروع گفتگو", english: "How's your day going?", pronunciation: "هاوز یور دِی گوئینگ؟", translation: "روزت چطور پیش می‌ره؟", usage: "برای شروع یک گفت‌وگوی دوستانه با همکار." },
+      { category: "شروع گفتگو", english: "Good to see you again.", pronunciation: "گود تو سی یو اَگِن.", translation: "خوشحالم دوباره می‌بینمت.", usage: "وقتی همکارت را بعد از مدتی می‌بینی." },
+      { category: "جلسه", english: "Shall we get started?", pronunciation: "شَل وی گِت اِستارتِد؟", translation: "شروع کنیم؟", usage: "برای شروع مؤدبانهٔ جلسه یا بحث." },
+      { category: "جلسه", english: "Could you walk us through it?", pronunciation: "کود یو واک اَس ثرو ایت؟", translation: "ممکنه مرحله‌به‌مرحله توضیحش بدی؟", usage: "وقتی می‌خواهی همکارت موضوع یا روندی را توضیح دهد." },
+      { category: "جلسه", english: "That makes sense to me.", pronunciation: "ذَت مِیکس سِنس تو می.", translation: "برای من منطقیه / متوجه شدم.", usage: "برای نشان‌دادن اینکه توضیح را فهمیده‌ای." },
+      { category: "درخواست و همکاری", english: "Could you give me a hand with this?", pronunciation: "کود یو گیو می اَ هَند ویت دیس؟", translation: "ممکنه توی این کار کمکم کنی؟", usage: "درخواست کمک دوستانه و مؤدبانه." },
+      { category: "درخواست و همکاری", english: "Would you mind taking a look?", pronunciation: "وود یو مایند تِیکینگ اَ لوک؟", translation: "ممکنه یک نگاهی بهش بندازی؟", usage: "برای درخواست بررسی یک فایل، متن یا کار." },
+      { category: "درخواست و همکاری", english: "I'll take care of it.", pronunciation: "آیل تِیک کِر آو ایت.", translation: "من انجامش می‌دم / رسیدگیش با من.", usage: "وقتی مسئولیت انجام کاری را می‌پذیری." },
+      { category: "هماهنگی", english: "Does that work for you?", pronunciation: "داز ذَت وِرک فور یو؟", translation: "این زمان / برنامه برات مناسبه؟", usage: "برای هماهنگ‌کردن زمان یا پیشنهاد یک برنامه." },
+      { category: "هماهنگی", english: "I'll get back to you by tomorrow.", pronunciation: "آیل گِت بَک تو یو بای تومارو.", translation: "تا فردا بهت خبر می‌دم.", usage: "وقتی برای بررسی موضوعی به زمان نیاز داری." },
+      { category: "هماهنگی", english: "Just to clarify, we're meeting at two, right?", pronunciation: "جاست تو کِلَریفای، ویر میتینگ اَت تو، رایت؟", translation: "فقط برای اطمینان، ساعت دو جلسه داریم، درسته؟", usage: "برای مطمئن‌شدن از جزئیات قرار یا توافق." },
+      { category: "هماهنگی", english: "Thanks for the update.", pronunciation: "ثَنکس فور دی آپدِیت.", translation: "ممنون که خبر دادی / به‌روزرسانی را فرستادی.", usage: "پاسخ کوتاه و حرفه‌ای پس از دریافت خبر یا وضعیت کار." }
+    ];
+
+    const grid = document.getElementById("phrase-grid");
+    const filter = document.getElementById("category-filter");
+    const count = document.getElementById("phrase-count");
+    const toggleAll = document.getElementById("toggle-all");
+    let allVisible = false;
+
+    function renderPhrases() {
+      const selected = filter.value;
+      const shown = phrases.filter((phrase) => selected === "all" || phrase.category === selected);
+      grid.innerHTML = shown.map((phrase) => {
+        const index = phrases.indexOf(phrase) + 1;
+        return `
+          <article class="phrase-card">
+            <div class="card-top"><span class="category">${phrase.category}</span><span class="number">${String(index).padStart(2, "0")}</span></div>
+            <p class="english" lang="en">${phrase.english}</p>
+            <p class="pronunciation" lang="fa">${phrase.pronunciation}</p>
+            <div class="translation" hidden><strong>معنی:</strong> ${phrase.translation}<p class="usage">${phrase.usage}</p></div>
+            <div class="card-actions"><button class="reveal-button" type="button" aria-expanded="false">نمایش معنی و کاربرد</button></div>
+          </article>`;
+      }).join("");
+      count.textContent = `${shown.length} عبارت`;
+      grid.querySelectorAll(".reveal-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const card = button.closest(".phrase-card");
+          const translation = card.querySelector(".translation");
+          translation.hidden = !translation.hidden;
+          button.setAttribute("aria-expanded", String(!translation.hidden));
+          button.textContent = translation.hidden ? "نمایش معنی و کاربرد" : "پنهان‌کردن معنی";
+        });
+      });
+      syncToggleLabel();
+    }
+
+    function syncToggleLabel() {
+      const cards = [...grid.querySelectorAll(".translation")];
+      allVisible = cards.length > 0 && cards.every((item) => !item.hidden);
+      toggleAll.textContent = allVisible ? "پنهان‌کردن ترجمه‌ها" : "نمایش ترجمه‌ها";
+    }
+
+    filter.addEventListener("change", renderPhrases);
+    toggleAll.addEventListener("click", () => {
+      const reveal = !allVisible;
+      grid.querySelectorAll(".translation").forEach((translation) => {
+        translation.hidden = !reveal;
+        const button = translation.closest(".phrase-card").querySelector(".reveal-button");
+        button.setAttribute("aria-expanded", String(reveal));
+        button.textContent = reveal ? "پنهان‌کردن معنی" : "نمایش معنی و کاربرد";
+      });
+      syncToggleLabel();
+    });
+
+    const quizQuestions = [
+      { phrase: 2, distractors: [0, 6, 9] },
+      { phrase: 5, distractors: [1, 4, 10] },
+      { phrase: 8, distractors: [3, 7, 11] },
+      { phrase: 3, distractors: [0, 5, 9] },
+      { phrase: 10, distractors: [1, 6, 8] }
+    ];
+    let questionIndex = 0;
+    let answered = false;
+    const questionText = document.getElementById("quiz-question");
+    const choicesBox = document.getElementById("quiz-choices");
+    const feedback = document.getElementById("quiz-feedback");
+    const nextButton = document.getElementById("next-question");
+    const quizLabel = document.getElementById("quiz-label");
+
+    function renderQuestion() {
+      const item = quizQuestions[questionIndex];
+      const answer = phrases[item.phrase];
+      const options = [item.phrase, ...item.distractors].sort(() => Math.random() - 0.5);
+      answered = false;
+      quizLabel.textContent = `سؤال ${questionIndex + 1} از ${quizQuestions.length}`;
+      questionText.innerHTML = `معنی این عبارت چیست؟ <span class="english" lang="en">${answer.english}</span>`;
+      feedback.textContent = "";
+      nextButton.disabled = true;
+      nextButton.textContent = questionIndex === quizQuestions.length - 1 ? "تمرین را دوباره شروع کن" : "سؤال بعدی";
+      choicesBox.innerHTML = "";
+      options.forEach((optionIndex) => {
+        const button = document.createElement("button");
+        button.className = "choice";
+        button.type = "button";
+        button.textContent = phrases[optionIndex].translation;
+        button.addEventListener("click", () => checkAnswer(button, optionIndex === item.phrase, answer));
+        choicesBox.append(button);
+      });
+    }
+
+    function checkAnswer(selectedButton, isCorrect, answer) {
+      if (answered) return;
+      answered = true;
+      choicesBox.querySelectorAll(".choice").forEach((button) => { button.disabled = true; });
+      if (isCorrect) {
+        selectedButton.classList.add("correct");
+        feedback.textContent = "درسته! " + answer.usage;
+      } else {
+        selectedButton.classList.add("incorrect");
+        const correctButton = [...choicesBox.children].find((button) => button.textContent === answer.translation);
+        correctButton.classList.add("correct");
+        feedback.textContent = `پاسخ درست: ${answer.translation} — ${answer.usage}`;
+      }
+      nextButton.disabled = false;
+    }
+
+    nextButton.addEventListener("click", () => {
+      questionIndex = (questionIndex + 1) % quizQuestions.length;
+      renderQuestion();
+    });
+
+    renderPhrases();
+    renderQuestion();
+  </script>
+</body>
+</html>
