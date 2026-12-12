@@ -239,6 +239,61 @@ pre {
 .nav a:hover, .links a:hover { text-decoration: underline; }
 footer { padding: 18px 0 32px; color: var(--color-ink-muted); font-size: .86rem; text-align: center; }
 
+/* ---------- pronunciation buttons (assets/speech.js) ---------- */
+.speak-buttons { display: inline-flex; flex: none; gap: 4px; vertical-align: middle; }
+.speak-buttons:empty { display: none; }
+.speak-button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: .85rem;
+  line-height: 1;
+}
+.speak-button:hover { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.say-row { display: flex; align-items: center; gap: 8px; }
+.say-row .pronunciation { flex: 1; }
+.line-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; direction: ltr; }
+.line-row .en { flex: 1; }
+
+/* ---------- progress (assets/progress.js) ---------- */
+.progress { display: grid; gap: 6px; margin-top: 14px; }
+.progress-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.progress-bar { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: var(--color-surface); }
+.progress-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); transition: width .2s ease; }
+.progress-reset { padding: 0; border: 0; background: none; color: var(--color-ink-muted); font-size: .85rem; text-decoration: underline; }
+.week-progress { margin-inline-start: auto; color: var(--color-ink-muted); font-size: .82rem; white-space: nowrap; }
+.week-card.is-done { border-color: var(--color-success-line); }
+.week-card.is-done .week-progress { color: var(--color-success-ink); font-weight: 700; }
+.week-card .task { list-style: none; margin-inline-start: -1.3rem; }
+.week-card .task label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.week-card .task input { flex: none; width: 18px; height: 18px; margin-top: .45em; accent-color: var(--color-accent); cursor: pointer; }
+.week-card .task.is-checked .task-text { color: var(--color-ink-muted); text-decoration: line-through; text-decoration-color: var(--color-line-strong); }
+
+/* ---------- glossary ---------- */
+.glossary-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+.glossary-search { display: flex; flex: 1 1 260px; align-items: center; gap: 10px; color: var(--color-ink-muted); font-size: .9rem; }
+.glossary-search input { flex: 1; min-height: 42px; padding: 8px 14px; border: 1px solid var(--color-line); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-ink); font: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 5px 12px; border: 1px solid var(--color-line); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-ink); font-size: .85rem; }
+.chip[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+.count { color: var(--color-ink-muted); font-size: .9rem; }
+.glossary-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.glossary-card { padding: 18px 20px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow); scroll-margin-top: 16px; }
+.glossary-card:target { border-color: var(--color-accent); }
+.glossary-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.glossary-head h2 { margin: 0; font: 700 1.15rem var(--font-latin); }
+.glossary-head .category { margin-inline-start: auto; }
+.glossary-fa { margin: 4px 0 0; font-weight: 700; }
+.glossary-def { color: var(--color-ink); }
+.glossary-example { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--color-surface-muted); direction: ltr; font-family: var(--font-latin); }
+.glossary-refs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; color: var(--color-ink-muted); font-size: .86rem; }
+@media (max-width: 760px) { .glossary-list { grid-template-columns: 1fr; } }
+
 /* ---------- study plan ---------- */
 .plan-hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
 .plan-main { padding-top: 28px; }

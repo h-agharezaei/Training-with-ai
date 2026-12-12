@@ -180,6 +180,7 @@ PAGE = """<!doctype html>
     <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
       {prev_link}
       <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../../../glossary.html">واژه‌نامه</a>
       {next_link}
     </nav>
   </main>
