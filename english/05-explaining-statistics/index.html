@@ -3,35 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۵ انگلیسی کاری: توضیح دقیق میانگین، نوسان، اندازهٔ نمونه و محدودیت نتیجه‌های آماری.">
   <title>درس ۵ انگلیسی کاری | توضیح آمار و معیارها</title>
   <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
   <header class="hero"><div class="page">
-    <div class="eyebrow">انگلیسی کاری · درس ۵</div>
+    <div class="eyebrow">انگلیسی کاری · درس ۵ · هفتهٔ ۴</div>
     <h1>نتیجهٔ آماری را با دقت توضیح بده</h1>
-    <p>برای توضیح میانگین، نوسان، اندازهٔ نمونه و محدودیت نتیجه از عبارت‌های روشن استفاده کن.</p>
-    <a href="../04-reporting-data-quality/index.html">← درس قبل: گزارش کیفیت داده</a>
-  </div></header>
-  <main class="page">
-    <section class="intro"><strong>نکتهٔ مهم</strong><p>عدد را همراه با دوره، واحد و اندازهٔ نمونه بگو. یک معیار به‌تنهایی علت یا نتیجهٔ قطعی را اثبات نمی‌کند.</p></section>
-    <h2>عبارت‌های کلیدی</h2>
-    <div class="phrase-grid">
-      <article class="phrase"><p class="en" lang="en">The average return over this period was 0.4%.</p><p class="pronunciation">دی اَوِرِج ریتِرن اووِر دیس پیریِد واز زیرو پوینت فور پِرسِنت.</p><p class="translation">میانگین بازده در این دوره ۰٫۴ درصد بود.</p><p class="usage">همیشه بازهٔ زمانی و واحد را مشخص کن.</p></article>
-      <article class="phrase"><p class="en" lang="en">Volatility increased during this period.</p><p class="pronunciation">والَتیلیتی اینکریست دیورینگ دیس پیریِد.</p><p class="translation">نوسان در این دوره افزایش یافت.</p><p class="usage">توصیف تغییرات پراکندگی، نه جهت حرکت.</p></article>
-      <article class="phrase"><p class="en" lang="en">The sample is too small to draw a firm conclusion.</p><p class="pronunciation">دِ سَمپِل ایز تو اسمال تو درا اَ فِرم کِنکلوژِن.</p><p class="translation">نمونه برای نتیجه‌گیری قطعی خیلی کوچک است.</p><p class="usage">بیان محدودیت اندازهٔ نمونه.</p></article>
-      <article class="phrase"><p class="en" lang="en">Could you explain how this metric is calculated?</p><p class="pronunciation">کود یو اِکسپلِین هاو دیس مِتریک ایز کَلکیولِیتِد؟</p><p class="translation">ممکنه توضیح بدی این معیار چطور محاسبه می‌شود؟</p><p class="usage">پرسش دربارهٔ تعریف یا فرمول معیار.</p></article>
-      <article class="phrase"><p class="en" lang="en">These numbers are estimates, not guarantees.</p><p class="pronunciation">دیز نامبِرز آر اِستیمِتس، نات گَرَنتیز.</p><p class="translation">این اعداد برآورد هستند، نه تضمین.</p><p class="usage">شفاف‌کردن قطعیت محدود محاسبه.</p></article>
-      <article class="phrase"><p class="en" lang="en">Let's compare both results over the same time range.</p><p class="pronunciation">لِتس کِمپِر بوث ریزالتس اووِر دِ سِیم تایم رِینج.</p><p class="translation">بیایید هر دو نتیجه را در بازهٔ زمانی یکسان مقایسه کنیم.</p><p class="usage">پیشنهاد مقایسهٔ منصفانه.</p></article>
+    <p>یاد می‌گیری میانگین، انحراف معیار و نوسان را همراه با دوره، واحد و اندازهٔ نمونه بگویی، روش محاسبه را روشن کنی و محدودیت نتیجه را صادقانه بیان کنی.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۴ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-    <section class="dialogue"><h2>گفت‌وگوی نمونه</h2>
-      <div class="dialogue-line"><span class="speaker">Researcher</span><span class="en" lang="en">Volatility is higher in the second sample.</span><p>نوسان در نمونهٔ دوم بیشتر است.</p></div>
-      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">The sample is also shorter. Should we compare the same time range?</span><p>نمونهٔ دوم کوتاه‌تر هم هست. بازهٔ یکسانی را مقایسه کنیم؟</p></div>
+  </div></header>
+
+  <main class="page">
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>یک عدد آماری را با زمینهٔ کامل بگویی: تناوب داده، دوره، واحد و اندازهٔ نمونه.</li>
+        <li>بپرسی یا توضیح بدهی که یک معیار چطور محاسبه شده است (مثلاً نمونه یا جامعه، سالانه‌شده یا نه).</li>
+        <li>محدودیت نتیجه را بیان کنی و آمار توصیفی را از پیش‌بینی جدا کنی.</li>
+      </ul>
     </section>
-    <section class="practice"><h2>تمرین</h2><ol><li>به انگلیسی بگو نمونه کوچک است و نتیجه قطعی نیست.</li><li>پرسشی برای روشن‌شدن نحوهٔ محاسبهٔ نوسان بساز.</li></ol><details><summary>پاسخ پیشنهادی</summary><p dir="ltr">The sample is too small to draw a firm conclusion.</p><p dir="ltr">Could you explain how volatility is calculated?</p></details></section>
-    <nav class="nav"><a href="../04-reporting-data-quality/index.html">← درس قبل</a><a href="../06-backtest-assumptions/index.html">درس بعدی: فرض‌های بک‌تست ←</a></nav>
+
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
+
+    <nav class="nav">
+      <a href="../04-reporting-data-quality/index.html">→ درس قبل: گزارش کیفیت داده</a>
+      <a href="../06-backtest-assumptions/index.html">درس بعد: فرض‌های بک‌تست ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">در گزارش نتیجه، تعریف معیار و محدودیت نمونه را نیز ذکر کن.</footer>
+  <footer class="page">دفعهٔ بعد که عددی گزارش می‌کنی، کنارش دوره، تناوب، اندازهٔ نمونه و روش محاسبه را هم بگو.</footer>
+
+  <script>
+    window.LESSON = {
+      number: 5,
+      vocabulary: [
+        { en: "mean", fa: "میانگین" },
+        { en: "standard deviation", fa: "انحراف معیار" },
+        { en: "volatility", fa: "نوسان" },
+        { en: "sample size", fa: "اندازهٔ نمونه" },
+        { en: "log return", fa: "بازده لگاریتمی" },
+        { en: "annualized", fa: "سالانه‌شده" },
+        { en: "correlation", fa: "هم‌بستگی" }
+      ],
+      phrases: [
+        { category: "گزارش عدد با زمینه", register: "formal", english: "The mean daily return over this period was 0.04%.", pronunciation: "دِ مین دِیلی ریتِرن اووِر دیس پیریِد واز زیرو پوینت زیرو فور پِرسِنت.", translation: "میانگین بازده روزانه در این دوره ۰٫۰۴ درصد بود.", usage: "عدد را همیشه با تناوب (daily) و دوره بگو؛ بدون این دو، ۰٫۰۴٪ معنای روشنی ندارد." },
+        { category: "گزارش عدد با زمینه", register: "casual", english: "That's based on just 60 trading days.", pronunciation: "دَتس بِیسد آن جاست سیکستی تریدینگ دِیز.", translation: "این فقط بر اساس ۶۰ روز معاملاتی است.", usage: "در گفت‌وگوی غیررسمی، اندازهٔ نمونه را فوراً کنار عدد بگو تا کسی بیش از حد به آن تکیه نکند." },
+        { category: "گزارش عدد با زمینه", register: "written", english: "Returns are log returns, computed from daily closes.", pronunciation: "ریتِرنز آر لاگ ریتِرنز، کِمپیوتِد فرام دِیلی کلوزِز.", translation: "بازده‌ها لگاریتمی‌اند و از قیمت‌های پایانی روزانه محاسبه شده‌اند.", usage: "در گزارش یا README، نوع بازده و قیمت مبنا را صریح بنویس تا عددها با نتیجه‌های دیگر قابل مقایسه باشند." },
+        { category: "پراکندگی و نوسان", register: "formal", english: "The standard deviation of daily returns is about 1.2%.", pronunciation: "دِ اِستَندِرد دیوی‌اِیشن آو دِیلی ریتِرنز ایز اَباوت وان پوینت تو پِرسِنت.", translation: "انحراف معیار بازده‌های روزانه حدود ۱٫۲ درصد است.", usage: "عدد پراکندگی را با تناوب داده بگو؛ about نشان می‌دهد عدد گرد شده است." },
+        { category: "پراکندگی و نوسان", register: "formal", english: "Volatility was higher in March than in the rest of the sample.", pronunciation: "والَتیلیتی واز هایِر این مارچ دَن این دِ رِست آو دِ سَمپِل.", translation: "نوسان در ماه مارس بیشتر از بقیهٔ نمونه بود.", usage: "برای مقایسهٔ دو بازه. یادت باشد نوسان دربارهٔ اندازهٔ تغییرات است، نه جهت آن‌ها." },
+        { category: "پراکندگی و نوسان", register: "casual", english: "The mean hides a couple of big down days.", pronunciation: "دِ مین هایدز اَ کاپِل آو بیگ داون دِیز.", translation: "میانگین چند روز افت شدید را پنهان می‌کند.", usage: "یادآوری غیررسمی اینکه میانگین به‌تنهایی شکل توزیع و زیان‌های شدید را نشان نمی‌دهد." },
+        { category: "پراکندگی و نوسان", register: "formal", english: "This figure isn't annualized.", pronunciation: "دیس فیگیِر ایزِنت اَنیوئِلایزد.", translation: "این عدد سالانه‌سازی نشده است.", usage: "برای جلوگیری از مقایسهٔ اشتباه یک عدد روزانه با عدد سالانهٔ یک گزارش دیگر. figure اینجا یعنی «عدد»، نه «شکل»." },
+        { category: "تعریف و روش محاسبه", register: "formal", english: "Is that the sample or the population standard deviation?", pronunciation: "ایز دَت دِ سَمپِل اُر دِ پاپیولِیشن اِستَندِرد دیوی‌اِیشن؟", translation: "آن انحراف معیار نمونه است یا جامعه؟", usage: "وقتی عدد تو با عدد همکار کمی فرق دارد؛ اغلب تفاوت فقط در مخرج n یا n-1 است." },
+        { category: "تعریف و روش محاسبه", register: "written", english: "I used the sample variance, dividing by n - 1.", pronunciation: "آی یوزد دِ سَمپِل وِریِنس، دیوایدینگ بای اِن ماینِس وان.", translation: "از واریانس نمونه استفاده کردم، یعنی تقسیم بر n منهای ۱.", usage: "در توضیح کد، docstring یا PR، روش محاسبه را یک بار صریح بنویس تا کسی مجبور به حدس نشود." },
+        { category: "تعریف و روش محاسبه", register: "formal", english: "Could you walk me through how this metric is calculated?", pronunciation: "کود یو واک می تِرو هاو دیس مِتریک ایز کَلکیولِیتِد؟", translation: "می‌شود قدم‌به‌قدم توضیح بدهید این معیار چطور محاسبه می‌شود؟", usage: "walk me through مؤدبانه‌ترین راه برای خواستن توضیح گام‌به‌گام است و لحن انتقادی ندارد." },
+        { category: "تعریف و روش محاسبه", register: "casual", english: "Are we comparing the same time range?", pronunciation: "آر وی کِمپِرینگ دِ سِیم تایم رِینج؟", translation: "داریم بازهٔ زمانی یکسانی را مقایسه می‌کنیم؟", usage: "سؤال سریع وقتی دو نتیجه کنار هم گذاشته شده‌اند ولی ممکن است دوره‌هایشان فرق کند." },
+        { category: "محدودیت نتیجه", register: "formal", english: "The sample is too small to draw a firm conclusion.", pronunciation: "دِ سَمپِل ایز تو اِسمال تو درا اَ فِرم کِنکلوژِن.", translation: "نمونه برای یک نتیجه‌گیری قطعی خیلی کوچک است.", usage: "draw a conclusion هم‌آیند ثابت است. وقتی کسی از چند مشاهده نتیجهٔ بزرگ می‌گیرد، با این جمله محتاطش کن." },
+        { category: "محدودیت نتیجه", register: "formal", english: "Correlation alone doesn't tell us what's driving the returns.", pronunciation: "کورِلِیشن اَلون دازِنت تِل اَس واتس درایوینگ دِ ریتِرنز.", translation: "هم‌بستگی به‌تنهایی به ما نمی‌گوید چه چیزی عامل این بازده‌هاست.", usage: "وقتی کسی از هم‌بستگی نتیجهٔ علّی می‌گیرد؛ مؤدبانه ولی دقیق مخالفت می‌کنی." },
+        { category: "محدودیت نتیجه", register: "written", english: "These are descriptive statistics for this period, not a forecast.", pronunciation: "دیز آر دیسکریپتیو اِستَتیستیکس فور دیس پیریِد، نات اَ فورکَست.", translation: "این‌ها آمار توصیفی همین دوره‌اند، نه پیش‌بینی.", usage: "جملهٔ پایانی مناسب برای گزارش؛ توصیف گذشته را از ادعا دربارهٔ آینده جدا می‌کند." }
+      ],
+      mistakes: [
+        { wrong: "The mean return was 0.04 percents.", right: "The mean return was 0.04 percent.", note: "percent بعد از عدد جمع بسته نمی‌شود: 5 percent، نه 5 percents. اسم percentage هم بدون عدد به‌کار می‌رود: a small percentage." },
+        { wrong: "The datas show higher volatility in March.", right: "The data show higher volatility in March.", note: "data در انگلیسی هیچ‌وقت s جمع نمی‌گیرد. در محیط کاری هم The data shows و هم The data show رایج است." },
+        { wrong: "The sample is very small for drawing a conclusion.", right: "The sample is too small to draw a conclusion.", note: "برای «آن‌قدر … که نمی‌شود» از ساختار too + صفت + to + فعل استفاده کن. very small for … ترجمهٔ کلمه‌به‌کلمه از فارسی است." },
+        { wrong: "We can't make a conclusion from 20 days.", right: "We can't draw a conclusion from 20 days.", note: "«نتیجه گرفتن» در انگلیسی draw a conclusion یا reach a conclusion است، نه make یا take." },
+        { wrong: "In compare with March, volatility is lower.", right: "Compared with March, volatility is lower.", note: "compare فعل است و بعد از in نمی‌آید. بگو Compared with/to … یا In comparison with …." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: چرا عددهای ما فرق دارند؟",
+          kind: "meeting",
+          lines: [
+            { speaker: "Researcher", english: "Your volatility number is slightly lower than mine. Did we use the same data?", persian: "عدد نوسان تو کمی از عدد من پایین‌تر است. از دادهٔ یکسانی استفاده کردیم؟" },
+            { speaker: "Developer", english: "Same data, same 60 trading days. Is yours the sample or the population standard deviation?", persian: "دادهٔ یکسان، همان ۶۰ روز معاملاتی. مال تو انحراف معیار نمونه است یا جامعه؟" },
+            { speaker: "Researcher", english: "Sample. I divide by n minus one.", persian: "نمونه. من بر n منهای یک تقسیم می‌کنم." },
+            { speaker: "Developer", english: "That explains it. I used the population formula. I'll switch to the sample version and say so in the docstring.", persian: "پس دلیلش همین است. من از فرمول جامعه استفاده کردم. به نسخهٔ نمونه تغییرش می‌دهم و در docstring هم صریح می‌نویسم." },
+            { speaker: "Researcher", english: "Good. The mean return looks pretty strong, though.", persian: "خوب است. البته میانگین بازده خیلی خوب به نظر می‌رسد." },
+            { speaker: "Developer", english: "It's positive, but the sample is too small to draw a firm conclusion, and the mean hides a couple of big down days. These are descriptive statistics, not a forecast.", persian: "مثبت است، ولی نمونه برای نتیجه‌گیری قطعی خیلی کوچک است و میانگین چند روز افت شدید را پنهان می‌کند. این‌ها آمار توصیفی‌اند، نه پیش‌بینی." }
+          ]
+        },
+        {
+          title: "پیام Slack: خلاصهٔ آماری",
+          kind: "message",
+          lines: [
+            { speaker: "Developer", english: "Hi Ali, here's a summary for the test series: mean daily log return 0.04%, sample standard deviation 1.22%, based on 60 trading days. Neither figure is annualized.", persian: "سلام علی، خلاصهٔ آماری سری آزمایشی: میانگین بازده لگاریتمی روزانه ۰٫۰۴٪، انحراف معیار نمونه ۱٫۲۲٪، بر اساس ۶۰ روز معاملاتی. هیچ‌کدام از این عددها سالانه‌سازی نشده‌اند." },
+            { speaker: "Researcher", english: "Thanks. Can you compare it with last quarter?", persian: "ممنون. می‌توانی با فصل قبل مقایسه‌اش کنی؟" },
+            { speaker: "Developer", english: "Sure. I'll use a window of the same length and the same formula so the numbers are comparable. I'll send it this afternoon.", persian: "حتماً. از پنجره‌ای با همان طول و همان فرمول استفاده می‌کنم تا عددها قابل مقایسه باشند. امروز بعدازظهر می‌فرستم." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [1, 6, 7, 9, 12],
+        fillBlanks: [
+          { sentence: "The sample is too small ___ draw a firm conclusion.", options: ["to", "for", "that"], answer: "to", note: "ساختار ثابت: too + صفت + to + فعل." },
+          { sentence: "We can't ___ a conclusion from 20 days of data.", options: ["draw", "make", "take"], answer: "draw", note: "هم‌آیند درست: draw a conclusion (یا reach a conclusion)." },
+          { sentence: "The mean return was 0.04 ___.", options: ["percent", "percents", "percentage"], answer: "percent", note: "بعد از عدد، percent بدون s می‌آید." },
+          { sentence: "Volatility was higher in March ___ in April.", options: ["than", "from", "to"], answer: "than", note: "بعد از صفت تفضیلی (higher) همیشه than می‌آید، نه from." }
+        ],
+        rewrite: [
+          { prompt: "این ادعا را دقیق و محتاط بازنویسی کن (دوره، نمونه و محدودیت را بگو):", source: "This stock makes 0.04% every day, so it's a good one.", model: "The mean daily return over these 60 trading days was 0.04%. The sample is small, and these are descriptive statistics, not a forecast." },
+          { prompt: "این را مؤدبانه و سازنده کن:", source: "Your number is wrong.", model: "Our numbers are slightly different. Is that the sample or the population standard deviation? Could you walk me through how you calculated it?" }
+        ],
+        translate: [
+          { persian: "این عدد سالانه‌سازی نشده است.", model: "This figure isn't annualized." },
+          { persian: "انحراف معیار نمونه را حساب کردم، یعنی تقسیم بر n منهای ۱.", model: "I calculated the sample standard deviation, dividing by n - 1." },
+          { persian: "هم‌بستگی به‌تنهایی رابطهٔ علّی را ثابت نمی‌کند.", model: "Correlation alone doesn't prove causation." }
+        ],
+        speaking: "فرض کن مدیر تیم که پیش‌زمینهٔ آماری ندارد از تو می‌پرسد «این دارایی چقدر پرنوسان است؟». در ۴۵ تا ۶۰ ثانیه، با صدای بلند، جواب بده: میانگین و انحراف معیار بازده روزانه را همراه با دوره و اندازهٔ نمونه بگو (عددها را خودت فرض کن)، بگو عدد سالانه‌سازی شده یا نه، و دست‌کم یک محدودیت را توضیح بده. با These are descriptive statistics, not a forecast تمام کن.",
+        production: {
+          task: "در تمرین اجرایی این هفته (درس ۴ Quant، فایل week04_statistics.py) تابع describe را با پشتیبانی از ddof=0 و ddof=1 می‌نویسی. یک docstring یا توضیح PR کوتاه به انگلیسی (۳ تا ۴ جمله) بنویس که بگوید تابع چه چیزی برمی‌گرداند، تفاوت ddof=0 و ddof=1 چیست، در چه حالتی خطا می‌دهد، و اینکه خروجی سالانه‌سازی نمی‌شود.",
+          link: "../../quant-developer/lessons/04-statistics-and-returns/README.md",
+          linkLabel: "درس ۴ مسیر Quant: ریاضی و آمار کاربردی",
+          model: "describe() returns the mean and standard deviation of the input values. Use ddof=0 for the population formula (divide by n) and ddof=1 for the sample formula (divide by n - 1). It raises a ValueError if ddof is not 0 or 1, if the input contains NaN, or if it has ddof values or fewer. The result is not annualized, because that depends on the data frequency."
+        }
+      }
+    };
+  </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>

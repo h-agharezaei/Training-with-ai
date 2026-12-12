@@ -3,35 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>درس ۹ انگلیسی کاری | تست و کارایی کد</title>
+  <meta name="description" content="درس ۹ انگلیسی کاری: گزارش باگ قابل‌بازتولید با Expected و Actual، گزارش وضعیت تست‌ها، پوشش موارد مرزی و CI.">
+  <title>درس ۹ انگلیسی کاری | تست و گزارش باگ</title>
   <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
   <header class="hero"><div class="page">
-    <div class="eyebrow">انگلیسی کاری · درس ۹</div>
-    <h1>اشکال را بازتولید و کارایی را اندازه‌گیری کن</h1>
-    <p>برای گزارش وضعیت تست، بازتولید خطا و پیشنهاد profiling، جمله‌های روشن و دقیق به کار ببر.</p>
-    <a href="../08-system-design/index.html">← درس قبل: طراحی سیستم</a>
-  </div></header>
-  <main class="page">
-    <section class="intro"><strong>اصل مهندسی</strong><p>پیش از بهینه‌سازی، مسئله را با ورودی مشخص بازتولید و اندازه‌گیری کن؛ بعد تغییر بده و خروجی را دوباره بررسی کن.</p></section>
-    <h2>عبارت‌های کلیدی</h2>
-    <div class="phrase-grid">
-      <article class="phrase"><p class="en" lang="en">The unit tests pass, but the integration test fails.</p><p class="pronunciation">دِ یونیت تِستس پَس، بَت دی اینتِگریشن تِست فِیلز.</p><p class="translation">تست‌های واحد موفق‌اند، اما تست یکپارچه‌سازی شکست می‌خورد.</p><p class="usage">گزارش تفکیک‌شدهٔ وضعیت تست‌ها.</p></article>
-      <article class="phrase"><p class="en" lang="en">I can reproduce the issue with this input.</p><p class="pronunciation">آی کَن ریپرودیوس دی ایشو ویت دیس اینپوت.</p><p class="translation">می‌توانم مشکل را با این ورودی بازتولید کنم.</p><p class="usage">گفتن اینکه خطا قابل تکرار است.</p></article>
-      <article class="phrase"><p class="en" lang="en">The log points to a missing timestamp.</p><p class="pronunciation">دِ لاگ پوینتس تو اَ میسینگ تایم‌اِستَمپ.</p><p class="translation">گزارش اجرا به یک timestamp مفقود اشاره می‌کند.</p><p class="usage">اشاره به شاهد موجود، نه حدس.</p></article>
-      <article class="phrase"><p class="en" lang="en">Let's profile the function before optimizing it.</p><p class="pronunciation">لِتس پروفایل دِ فانکشن بیفور آپتیمایزینگ ایت.</p><p class="translation">قبل از بهینه‌سازی تابع، عملکردش را اندازه‌گیری کنیم.</p><p class="usage">پیشنهاد سنجش پیش از تغییر.</p></article>
-      <article class="phrase"><p class="en" lang="en">This change reduces runtime on the test dataset.</p><p class="pronunciation">دیس چِینج ریدیوسِز ران‌تایم آن دِ تِست دِیتاسِت.</p><p class="translation">این تغییر زمان اجرا را روی مجموعه‌دادهٔ آزمایشی کم می‌کند.</p><p class="usage">بیان نتیجه همراه با محدودهٔ آزمایش.</p></article>
-      <article class="phrase"><p class="en" lang="en">We should check whether the output has changed.</p><p class="pronunciation">وی شود چِک وِذِر دی آوت‌پوت هَز چِینجد.</p><p class="translation">باید بررسی کنیم آیا خروجی تغییر کرده است یا نه.</p><p class="usage">بررسی حفظ رفتار پس از اصلاح.</p></article>
+    <div class="eyebrow">انگلیسی کاری · درس ۹ · هفتهٔ ۸</div>
+    <h1>باگ را قابل‌بازتولید گزارش کن</h1>
+    <p>یاد می‌گیری مراحل بازتولید، رفتار مورد انتظار و رفتار واقعی را دقیق بنویسی، وضعیت تست‌ها و CI را گزارش کنی و دربارهٔ موارد مرزی و پوشش تست حرف بزنی.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۴ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-    <section class="dialogue"><h2>گفت‌وگوی نمونه</h2>
-      <div class="dialogue-line"><span class="speaker">Reviewer</span><span class="en" lang="en">The function is slow. Can we optimize it?</span><p>تابع کند است. می‌توانیم بهینه‌اش کنیم؟</p></div>
-      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">Let's profile it first and compare the output after the change.</span><p>اول عملکردش را اندازه بگیریم و بعد از تغییر، خروجی را مقایسه کنیم.</p></div>
+  </div></header>
+
+  <main class="page">
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>یک گزارش باگ با مراحل بازتولید و Expected / Actual بنویسی که دیگران بتوانند بدون سؤال اضافه دنبالش کنند.</li>
+        <li>وضعیت تست‌ها و CI را کوتاه و دقیق در stand-up یا Slack گزارش کنی.</li>
+        <li>در review بپرسی کدام موارد مرزی تست نشده‌اند، بدون اینکه لحنت سرزنش‌آمیز باشد.</li>
+      </ul>
     </section>
-    <section class="practice"><h2>تمرین</h2><ol><li>بگو تست واحد موفق شده ولی تست یکپارچه‌سازی نه.</li><li>یک پیشنهاد بده تا پیش از بهینه‌سازی، زمان اجرا اندازه‌گیری شود.</li></ol><details><summary>پاسخ پیشنهادی</summary><p dir="ltr">The unit tests pass, but the integration test fails.</p><p dir="ltr">Let's profile the function before optimizing it.</p></details></section>
-    <nav class="nav"><a href="../08-system-design/index.html">← درس قبل</a><a href="../10-project-presentation/index.html">درس بعدی: ارائهٔ پروژه ←</a></nav>
+
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
+
+    <nav class="nav">
+      <a href="../08-system-design/index.html">→ درس قبل: طراحی سیستم و رابط‌ها</a>
+      <a href="../10-code-review/index.html">درس بعد: Code review و بازخورد ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">بهبود کارایی را با اندازه‌گیری و حفظ صحت خروجی بررسی کن.</footer>
+  <footer class="page">دفعهٔ بعد که باگی پیدا کردی، پیش از نوشتن «کار نمی‌کند»، مراحل بازتولید و Expected / Actual را بنویس.</footer>
+
+  <script>
+    window.LESSON = {
+      number: 9,
+      vocabulary: [
+        { en: "unit test", fa: "تست واحد" },
+        { en: "regression test", fa: "تستی که جلوی بازگشت باگ قبلی را می‌گیرد" },
+        { en: "steps to reproduce", fa: "مراحل بازتولید" },
+        { en: "expected vs. actual behavior", fa: "رفتار مورد انتظار در برابر رفتار واقعی" },
+        { en: "test coverage", fa: "پوشش تست" },
+        { en: "flaky test", fa: "تست ناپایدار" },
+        { en: "CI (continuous integration)", fa: "یکپارچه‌سازی مداوم" }
+      ],
+      phrases: [
+        { category: "گزارش باگ", register: "formal", english: "I can reproduce the issue with this input.", pronunciation: "آی کَن ری‌پرودیوس دی ایشو ویت دیس اینپوت.", translation: "می‌توانم مشکل را با این ورودی بازتولید کنم.", usage: "اولین جملهٔ یک گزارش باگ خوب؛ نشان می‌دهد مشکل اتفاقی نیست و دیگران هم می‌توانند ببینندش." },
+        { category: "گزارش باگ", register: "written", english: "Steps to reproduce: run validate_rows on prices_dirty.csv with the default config.", pronunciation: "اِستِپس تو ری‌پرودیوس: ران وَلیدِیت رُوز آن پرایسِز دِرتی سی‌اِس‌وی ویت دِ دیفالت کانفیگ.", translation: "مراحل بازتولید: validate_rows را با تنظیمات پیش‌فرض روی prices_dirty.csv اجرا کن.", usage: "عنوان استاندارد در issue یا تیکت؛ مراحل را با فعل امری، کوتاه و به‌ترتیب بنویس." },
+        { category: "گزارش باگ", register: "written", english: "Expected: a duplicate_timestamp issue on row 14. Actual: no issues are reported.", pronunciation: "اِکسپِکتِد: اَ دوپلیکِت تایم‌اِستَمپ ایشو آن رُو فورتین. اَکچوال: نو ایشوز آر ریپورتِد.", translation: "مورد انتظار: یک مشکل duplicate_timestamp در ردیف ۱۴. واقعی: هیچ مشکلی گزارش نمی‌شود.", usage: "قالب Expected / Actual قلب گزارش باگ است؛ هر دو را دقیق و قابل‌مقایسه بنویس، نه «درست کار نمی‌کند»." },
+        { category: "گزارش باگ", register: "formal", english: "The log points to a missing timestamp.", pronunciation: "دِ لاگ پوینتس تو اَ میسینگ تایم‌اِستَمپ.", translation: "لاگ به یک timestamp گمشده اشاره می‌کند.", usage: "point to یعنی شواهد به این علت اشاره دارند؛ با آن به شاهد استناد می‌کنی، نه به حدس خودت." },
+        { category: "وضعیت تست‌ها", register: "formal", english: "The unit tests pass, but the integration test fails.", pronunciation: "دِ یونیت تِستس پَس، بَت دی اینتِگریشِن تِست فِیلز.", translation: "تست‌های واحد پاس می‌شوند، اما تست یکپارچه‌سازی شکست می‌خورد.", usage: "گزارش تفکیک‌شده؛ به شنونده می‌گوید مشکل احتمالاً در اتصال اجزاست، نه در یک تابع." },
+        { category: "وضعیت تست‌ها", register: "casual", english: "All green now.", pronunciation: "آل گرین ناو.", translation: "الان همهٔ تست‌ها پاس شده‌اند.", usage: "در Slack یا stand-up؛ green و red به رنگ نتیجهٔ تست‌ها در CI اشاره دارند." },
+        { category: "وضعیت تست‌ها", register: "formal", english: "I added a regression test so this bug can't come back unnoticed.", pronunciation: "آی اَدِد اَ ریگرِشِن تِست سو دیس باگ کَنت کام بَک آن‌نوتیسد.", translation: "یک تست رگرسیون اضافه کردم تا این باگ بی‌سروصدا برنگردد.", usage: "هنگام بستن باگ بگو؛ نشان می‌دهد علاوه بر اصلاح، جلوی تکرارش را هم گرفته‌ای." },
+        { category: "موارد مرزی و پوشش", register: "formal", english: "Have we tested this with an empty input?", pronunciation: "هَو وی تِستِد دیس ویت اَن اِمپتی اینپوت؟", translation: "این را با ورودی خالی تست کرده‌ایم؟", usage: "سؤال مؤدبانه در review؛ با we به‌جای you، لحن همکارانه می‌ماند و سرزنش‌آمیز نمی‌شود." },
+        { category: "موارد مرزی و پوشش", register: "casual", english: "Let's throw in a NaN and see what happens.", pronunciation: "لِتس ثرو این اَ نَن اَند سی وات هَپِنز.", translation: "بیا یک NaN هم بیندازیم وسط و ببینیم چه می‌شود.", usage: "پیشنهاد غیررسمی برای امتحان یک ورودی مرزی؛ throw in یعنی چیزی را به جمع اضافه کردن." },
+        { category: "موارد مرزی و پوشش", register: "written", english: "These tests cover the happy path, but not invalid or out-of-order timestamps.", pronunciation: "دیز تِستس کاوِر دِ هَپی پَث، بَت نات این‌وَلید اُر آوت‌آو‌اوردِر تایم‌اِستَمپس.", translation: "این تست‌ها مسیر عادی را پوشش می‌دهند، اما timestampهای نامعتبر یا نامرتب را نه.", usage: "happy path یعنی حالت بدون خطا؛ در توضیح PR یا review برای نشان‌دادن دقیق شکاف پوشش." },
+        { category: "موارد مرزی و پوشش", register: "formal", english: "Each test should be independent and repeatable.", pronunciation: "ایچ تِست شود بی ایندیپِندِنت اَند ریپیتِبِل.", translation: "هر تست باید مستقل و تکرارپذیر باشد.", usage: "اصل پایهٔ تست‌نویسی؛ وقتی تستی به دادهٔ زنده، سرویس بیرونی یا ترتیب اجرای تست‌های دیگر وابسته شده." },
+        { category: "CI و تست ناپایدار", register: "casual", english: "Works on my machine, but it fails in CI.", pronunciation: "وِرکس آن مای مَشین، بَت ایت فِیلز این سی‌آی.", translation: "روی سیستم خودم کار می‌کند، اما در CI شکست می‌خورد.", usage: "جملهٔ آشنای تیم‌های نرم‌افزاری؛ نقطهٔ شروع بررسی تفاوت محیط‌هاست، نه بهانه برای بستن موضوع." },
+        { category: "CI و تست ناپایدار", register: "written", english: "The build on main has been failing since this morning; I'm looking into it.", pronunciation: "دِ بیلد آن مِین هَز بین فِیلینگ سینس دیس مورنینگ؛ آیم لوکینگ اینتو ایت.", translation: "بیلد شاخهٔ main از امروز صبح شکست می‌خورد؛ دارم بررسی‌اش می‌کنم.", usage: "اطلاع‌رسانی سریع در کانال تیم تا کسی کار تکراری نکند؛ has been + -ing با since برای مشکلی که هنوز ادامه دارد." },
+        { category: "CI و تست ناپایدار", register: "formal", english: "This test is flaky; it fails about one run in ten.", pronunciation: "دیس تِست ایز فلِیکی؛ ایت فِیلز اَباوت وان ران این تِن.", translation: "این تست ناپایدار است؛ تقریباً از هر ده اجرا یک بار شکست می‌خورد.", usage: "flaky را همراه نرخ شکست بگو تا مسئله جدی گرفته شود؛ تست ناپایدار اعتماد به کل CI را کم می‌کند." }
+      ],
+      mistakes: [
+        { wrong: "I couldn't find the reason of the failure.", right: "I couldn't find the reason for the failure.", note: "ترجمهٔ «دلیلِ خطا»؛ reason با for می‌آید. معادل رایج دیگر: the cause of the failure (cause با of درست است)." },
+        { wrong: "Two tests were failed in CI.", right: "Two tests failed in CI.", note: "fail در این معنی فعل ناگذر است و مجهول نمی‌شود؛ ترجمهٔ «تست fail شد» را با was failed نساز. همین برای pass هم صدق می‌کند." },
+        { wrong: "The function gives error when the list is empty.", right: "The function raises an error when the list is empty.", note: "error اسم قابل‌شمارش است و a/an می‌خواهد. در Python فعل دقیق raise است (در زبان‌های دیگر throw)." },
+        { wrong: "Can you reproduce it in your side?", right: "Can you reproduce it on your end?", note: "ترجمهٔ «سمت تو هم پیش می‌آید؟»؛ در انگلیسی on your end یا on your side، نه in your side." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: stand-up و پیگیری یک باگ",
+          kind: "meeting",
+          lines: [
+            { speaker: "Lead", english: "Any update on the validation bug Sara reported?", persian: "خبری از باگ اعتبارسنجی که سارا گزارش داد داری؟" },
+            { speaker: "Developer", english: "Yes. I can reproduce the issue with the dirty sample file. Rows 13 and 14 have the same timestamp, but validate_rows doesn't report anything.", persian: "بله. می‌توانم مشکل را با فایل نمونهٔ کثیف بازتولید کنم. ردیف‌های ۱۳ و ۱۴ timestamp یکسان دارند، اما validate_rows چیزی گزارش نمی‌کند." },
+            { speaker: "Lead", english: "Didn't the unit tests catch it?", persian: "تست‌های واحد آن را نگرفتند؟" },
+            { speaker: "Developer", english: "No. The unit tests pass, but they only cover the happy path. None of them uses a repeated timestamp.", persian: "نه. تست‌های واحد پاس می‌شوند، اما فقط مسیر عادی را پوشش می‌دهند. هیچ‌کدام timestamp تکراری ندارد." },
+            { speaker: "Lead", english: "OK. When can you have a fix?", persian: "باشه. کی می‌توانی اصلاحش کنی؟" },
+            { speaker: "Developer", english: "I'll fix it by tomorrow and add a regression test, so this bug can't come back unnoticed.", persian: "تا فردا اصلاحش می‌کنم و یک تست رگرسیون اضافه می‌کنم تا این باگ بی‌سروصدا برنگردد." }
+          ]
+        },
+        {
+          title: "گزارش باگ در issue tracker",
+          kind: "message",
+          lines: [
+            { speaker: "Developer", english: "Bug: duplicate timestamps are not reported. Steps to reproduce: run validate_rows on data/prices_dirty.csv with the default config. Expected: a duplicate_timestamp issue on row 14. Actual: no issues are reported, and both rows end up in the output.", persian: "باگ: timestampهای تکراری گزارش نمی‌شوند. مراحل بازتولید: validate_rows را با تنظیمات پیش‌فرض روی data/prices_dirty.csv اجرا کن. مورد انتظار: یک مشکل duplicate_timestamp در ردیف ۱۴. واقعی: هیچ مشکلی گزارش نمی‌شود و هر دو ردیف در خروجی می‌مانند." },
+            { speaker: "Sara", english: "Thanks for the clear report. Does it happen in CI too?", persian: "ممنون بابت گزارش روشن. در CI هم اتفاق می‌افتد؟" },
+            { speaker: "Developer", english: "Yes, same result in CI, so it isn't environment-specific. The fix and a regression test are in my PR.", persian: "بله، در CI هم همین نتیجه است، پس به محیط وابسته نیست. اصلاح و یک تست رگرسیون در PR من هستند." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [0, 5, 9, 11, 13],
+        fillBlanks: [
+          { sentence: "The build ___ since this morning.", options: ["has been failing", "is failing", "fails"], answer: "has been failing", note: "با since برای وضعیتی که هنوز ادامه دارد: present perfect continuous." },
+          { sentence: "I couldn't find the reason ___ the failure.", options: ["for", "of", "about"], answer: "for", note: "the reason for something؛ اما the cause of something." },
+          { sentence: "The function raises ___ error when the list is empty.", options: ["an", "a", "-"], answer: "an", note: "error قابل‌شمارش است و بدون حرف تعریف نمی‌آید؛ چون با صدای مصوت شروع می‌شود an می‌گیرد. «raises error» ترجمهٔ مستقیم «خطا می‌دهد» است." },
+          { sentence: "Two of the tests ___ in CI last night.", options: ["failed", "were failed", "was failed"], answer: "failed", note: "fail ناگذر است و مجهول نمی‌شود." }
+        ],
+        rewrite: [
+          { prompt: "این گزارش مبهم را به یک گزارش باگ قابل‌بازتولید تبدیل کن:", source: "Your validator is broken. It doesn't work.", model: "I think I've found a bug in validate_rows. Steps to reproduce: run it on data/prices_dirty.csv. Expected: a duplicate_timestamp issue on row 14. Actual: no issues are reported." },
+          { prompt: "این نظر review را حرفه‌ای‌تر و کمتر سرزنش‌آمیز کن:", source: "You didn't test empty input.", model: "Have we tested this with an empty input? It might be worth adding a test for that edge case." }
+        ],
+        translate: [
+          { persian: "مورد انتظار: یک خطا. واقعی: یک لیست خالی برگردانده می‌شود.", model: "Expected: an error. Actual: an empty list is returned." },
+          { persian: "این تست ناپایدار است؛ گاهی در CI شکست می‌خورد.", model: "This test is flaky; it sometimes fails in CI." },
+          { persian: "یک تست رگرسیون اضافه کردم تا این باگ برنگردد.", model: "I added a regression test so this bug doesn't come back." }
+        ],
+        speaking: "فرض کن در stand-up صبح باید این باگ را گزارش کنی: validate_rows دو ردیف با timestamp یکسان را گزارش نمی‌کند. در ۴۵ تا ۶۰ ثانیه، با صدای بلند بگو: مشکل چیست، چطور بازتولیدش می‌کنی، رفتار مورد انتظار و رفتار واقعی چیست، و تا کی و چطور اصلاحش می‌کنی (با by و regression test).",
+        production: {
+          task: "در تمرین اجرایی این هفته (درس ۸ Quant) سه تست skipشده در فایل tests/test_week08_your_tests.py را با تست واقعی جایگزین می‌کنی. یک توضیح کوتاه برای Pull Request بنویس (۳ تا ۵ جمله): هر تست چه حالتی را پوشش می‌دهد، نتیجهٔ اجرا چه بود، و چه چیزی هنوز پوشش داده نشده است. اگر یکی از تست‌ها باگی پیدا کرد، آن را با قالب Expected / Actual گزارش کن.",
+          link: "../../quant-developer/lessons/08-testing-and-operations/README.md",
+          linkLabel: "درس ۸ مسیر Quant: آزمون‌پذیری و عملیات",
+          model: "This PR replaces the three skipped tests in test_week08_your_tests.py. They cover a valid timestamp with a timezone, a missing timestamp (a missing_field issue on the right row number), and a repeated timestamp (a duplicate_timestamp issue). All three pass locally with python3 -m unittest tests.test_week08_your_tests -v. Not covered yet: timestamps without a timezone; I'll add that in a follow-up."
+        }
+      }
+    };
+  </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>

@@ -3,36 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>درس ۳ انگلیسی کاری | شفاف‌کردن نیازمندی فنی</title>
+  <meta name="description" content="درس ۳ انگلیسی کاری: پرسیدن سؤال دقیق دربارهٔ ورودی، فرض‌ها و رفتار مورد انتظار پیش از شروع کدنویسی.">
+  <title>درس ۳ انگلیسی کاری | روشن‌کردن نیازمندی</title>
   <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
   <header class="hero"><div class="page">
-    <div class="eyebrow">انگلیسی کاری · درس ۳</div>
+    <div class="eyebrow">انگلیسی کاری · درس ۳ · هفتهٔ ۲</div>
     <h1>قبل از کدنویسی، نیازمندی را روشن کن</h1>
-    <p>در این درس یاد می‌گیری دربارهٔ قالب داده، زمان‌ها و رفتار مورد انتظار سؤال دقیق و مؤدبانه بپرسی.</p>
-    <a href="../02-quant-developer/index.html">← مرور درس انگلیسی Quant Developer</a>
-  </div></header>
-  <main class="page">
-    <section class="intro"><strong>هدف درس</strong><p>پیش از شروع پیاده‌سازی، فرض‌ها را روشن کن؛ سؤال پرسیدن دربارهٔ ابهام‌ها بخشی از کار حرفه‌ای است.</p></section>
-    <h2>عبارت‌های کلیدی</h2>
-    <div class="phrase-grid">
-      <article class="phrase"><p class="en" lang="en">Could you clarify the expected input format?</p><p class="pronunciation">کود یو کِلَریفای دی اِکسپِکتِد اینپوت فورمَت؟</p><p class="translation">ممکنه قالب ورودی مورد انتظار را روشن کنی؟</p><p class="usage">برای فهم قالب فایل یا پیام ورودی.</p></article>
-      <article class="phrase"><p class="en" lang="en">Are timestamps in UTC?</p><p class="pronunciation">آر تایم‌اِستَمپس این یو‌تی‌سی؟</p><p class="translation">آیا زمان‌ها بر اساس UTC هستند؟</p><p class="usage">وقتی منطقهٔ زمانی مشخص نیست.</p></article>
-      <article class="phrase"><p class="en" lang="en">What should happen if a value is missing?</p><p class="pronunciation">وات شود هَپِن ایف اَ وَلیو ایز میسینگ؟</p><p class="translation">اگر مقداری وجود نداشته باشد، چه باید اتفاقی بیفتد؟</p><p class="usage">برای توافق دربارهٔ دادهٔ ناقص.</p></article>
-      <article class="phrase"><p class="en" lang="en">Should we reject the record or skip it?</p><p class="pronunciation">شود وی ریجِکت دِ رِکورد اُر اِسکیپ ایت؟</p><p class="translation">رکورد را رد کنیم یا از آن بگذریم؟</p><p class="usage">برای انتخاب رفتار سیستم در برابر ورودی نامعتبر.</p></article>
-      <article class="phrase"><p class="en" lang="en">I want to make sure we're using the same assumptions.</p><p class="pronunciation">آی وانت تو مِیک شور ویر یوزینگ دِ سِیم اَسامپشنز.</p><p class="translation">می‌خواهم مطمئن شوم از فرض‌های یکسانی استفاده می‌کنیم.</p><p class="usage">برای هم‌راستا شدن پیش از تحلیل یا پیاده‌سازی.</p></article>
-      <article class="phrase"><p class="en" lang="en">Can we document this data contract?</p><p class="pronunciation">کَن وی داکیومِنت دیس دِیتا کانترَکت؟</p><p class="translation">می‌توانیم قرارداد این داده را مستند کنیم؟</p><p class="usage">برای ثبت قالب و قواعد توافق‌شدهٔ داده.</p></article>
+    <p>یاد می‌گیری دربارهٔ قالب داده، زمان‌ها، موارد مرزی و معیار پذیرش، سؤال دقیق و مؤدبانه بپرسی و توافق را مکتوب کنی.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: مقدماتی تا متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۴ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-    <section class="dialogue"><h2>گفت‌وگوی نمونه</h2>
-      <div class="dialogue-line"><span class="speaker">Researcher</span><span class="en" lang="en">The file contains one row per minute.</span><p>فایل برای هر دقیقه یک ردیف دارد.</p></div>
-      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">Are timestamps in UTC, and how should we handle missing minutes?</span><p>زمان‌ها UTC هستند و با دقیقه‌های ازدست‌رفته چطور برخورد کنیم؟</p></div>
-      <div class="dialogue-line"><span class="speaker">Researcher</span><span class="en" lang="en">Yes, they're in UTC. Keep the gap and flag it for review.</span><p>بله، UTC هستند. فاصله را حفظ کن و برای بازبینی علامت بزن.</p></div>
+  </div></header>
+
+  <main class="page">
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>دربارهٔ ورودی، خروجی و فرض‌ها سؤال روشن بپرسی.</li>
+        <li>بپرسی در مورد مرزی (دادهٔ ناقص، تکراری، نامعتبر) چه باید اتفاق بیفتد.</li>
+        <li>فهم خودت را خلاصه کنی و تأیید بگیری، در جلسه و در پیام نوشتاری.</li>
+      </ul>
     </section>
-    <section class="practice"><h2>تمرین</h2><ol><li>به انگلیسی بپرس اگر قیمت پایانی خالی بود چه کنیم.</li><li>با عبارت <span dir="ltr">I want to make sure...</span> یک فرض را برای تیم روشن کن.</li></ol><details><summary>پاسخ پیشنهادی</summary><p dir="ltr">What should happen if the closing price is missing?</p><p dir="ltr">I want to make sure we're using UTC timestamps.</p></details></section>
-    <nav class="nav"><a href="../04-reporting-data-quality/index.html">درس بعدی: گزارش کیفیت داده ←</a><a href="../../study-plan.html">برنامهٔ مطالعاتی</a></nav>
+
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
+
+    <nav class="nav">
+      <a href="../02-quant-developer/index.html">→ درس قبل: انگلیسی برای Quant Developer</a>
+      <a href="../04-reporting-data-quality/index.html">درس بعد: گزارش کیفیت داده ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">عبارت‌ها را با صدای بلند تکرار کن و یک سؤال واقعی از پروژهٔ خودت جایگزین کن.</footer>
+  <footer class="page">یک سؤال واقعی از پروژهٔ خودت را با یکی از این الگوها بازنویسی کن و این هفته واقعاً بپرس.</footer>
+
+  <script>
+    window.LESSON = {
+      number: 3,
+      vocabulary: [
+        { en: "requirement", fa: "نیازمندی" },
+        { en: "assumption", fa: "فرض" },
+        { en: "edge case", fa: "مورد مرزی" },
+        { en: "data contract", fa: "قرارداد داده" },
+        { en: "acceptance criteria", fa: "معیار پذیرش" },
+        { en: "scope", fa: "دامنهٔ کار" },
+        { en: "deadline", fa: "مهلت" }
+      ],
+      phrases: [
+        { category: "ورودی و خروجی", register: "casual", english: "Quick question: what does the input look like?", pronunciation: "کوئیک کوئسچِن: وات دَز دی اینپوت لوک لایک؟", translation: "یه سؤال کوتاه: ورودی چه شکلیه؟", usage: "شروع غیررسمی وقتی هنوز نمونه‌ای از داده ندیده‌ای." },
+        { category: "ورودی و خروجی", register: "formal", english: "Could you clarify the expected input format?", pronunciation: "کود یو کِلَریفای دی اِکسپِکتِد اینپوت فورمَت؟", translation: "ممکن است قالب ورودی مورد انتظار را روشن کنید؟", usage: "در جلسه یا با کسی که نمی‌شناسی؛ مؤدبانه و دقیق." },
+        { category: "ورودی و خروجی", register: "formal", english: "What should the output look like?", pronunciation: "وات شود دی آوت‌پوت لوک لایک؟", translation: "خروجی باید چه شکلی باشد؟", usage: "پیش از ساختن گزارش یا API، قالب خروجی را بپرس." },
+        { category: "ورودی و خروجی", register: "casual", english: "Are timestamps in UTC?", pronunciation: "آر تایم‌اِستَمپس این یو‌تی‌سی؟", translation: "زمان‌ها UTC هستند؟", usage: "یکی از مهم‌ترین سؤال‌ها در دادهٔ بازار؛ با in، نه on." },
+        { category: "موارد مرزی", register: "formal", english: "What should happen if a value is missing?", pronunciation: "وات شود هَپِن ایف اَ وَلیو ایز میسینگ؟", translation: "اگر مقداری وجود نداشته باشد، چه باید اتفاق بیفتد؟", usage: "برای توافق دربارهٔ رفتار سیستم با دادهٔ ناقص." },
+        { category: "موارد مرزی", register: "formal", english: "Should we reject the record or skip it?", pronunciation: "شود وی ریجِکت دِ رِکورد اُر اِسکیپ ایت؟", translation: "رکورد را رد کنیم یا از آن بگذریم؟", usage: "وقتی دو گزینهٔ مشخص داری، هر دو را نام ببر تا جواب روشن بگیری." },
+        { category: "موارد مرزی", register: "casual", english: "What about duplicate rows?", pronunciation: "وات اَباوت دوپلیکِت رُوز؟", translation: "ردیف‌های تکراری چی؟", usage: "پرسش کوتاه برای یک مورد مرزی دیگر در ادامهٔ بحث." },
+        { category: "فرض‌ها", register: "formal", english: "I want to make sure we're using the same assumptions.", pronunciation: "آی وانت تو مِیک شور ویر یوزینگ دِ سِیم اَسامپشنز.", translation: "می‌خواهم مطمئن شوم از فرض‌های یکسانی استفاده می‌کنیم.", usage: "مقدمه‌ای مؤدبانه پیش از فهرست‌کردن فرض‌ها؛ کسی احساس بازجویی نمی‌کند." },
+        { category: "فرض‌ها", register: "formal", english: "Just to confirm, the prices are already adjusted for splits?", pronunciation: "جاست تو کِنفِرم، دِ پرایسِز آر آلردی اَجاستِد فور اِسپلیتس؟", translation: "فقط برای اطمینان: قیمت‌ها از قبل برای تقسیم سهام تعدیل شده‌اند؟", usage: "Just to confirm یعنی فکر می‌کنی جواب را می‌دانی ولی می‌خواهی مطمئن شوی." },
+        { category: "فرض‌ها", register: "formal", english: "So, if I understand correctly, we only need daily data?", pronunciation: "سو، ایف آی آندِراِستَند کِرِکتلی، وی اونلی نید دِیلی دِیتا؟", translation: "پس اگر درست فهمیده باشم، فقط دادهٔ روزانه لازم داریم؟", usage: "خلاصه‌کردن فهم خودت؛ بهترین راه برای پیدا کردن سوءتفاهم." },
+        { category: "دامنه و اولویت", register: "formal", english: "Is this in scope for the first version?", pronunciation: "ایز دیس این اِسکوپ فور دِ فِرست وِرژن؟", translation: "این جزو دامنهٔ نسخهٔ اول است؟", usage: "وقتی درخواست بزرگ می‌شود و باید مرز کار را مشخص کنی." },
+        { category: "دامنه و اولویت", register: "formal", english: "How will we know it's done?", pronunciation: "هاو ویل وی نُو ایتس دان؟", translation: "از کجا بفهمیم کار تمام شده است؟", usage: "راهی ساده برای پرسیدن معیار پذیرش (acceptance criteria)." },
+        { category: "مستندسازی", register: "written", english: "Can we document this data contract?", pronunciation: "کَن وی داکیومِنت دیس دِیتا کانترَکت؟", translation: "می‌توانیم قرارداد این داده را مستند کنیم؟", usage: "پیشنهاد ثبت توافق؛ در Slack یا در پایان جلسه." },
+        { category: "مستندسازی", register: "written", english: "I'll write up what we agreed and share it with the team.", pronunciation: "آیل رایت آپ وات وی اَگرید اَند شِر ایت ویت دِ تیم.", translation: "آنچه توافق کردیم را می‌نویسم و با تیم به اشتراک می‌گذارم.", usage: "پایان جلسه؛ write up یعنی خلاصهٔ مکتوب تهیه کردن." }
+      ],
+      mistakes: [
+        { wrong: "Can you explain me the format?", right: "Can you explain the format to me?", note: "explain مفعول شخصی مستقیم نمی‌گیرد: explain something to someone." },
+        { wrong: "Let's discuss about the edge cases.", right: "Let's discuss the edge cases.", note: "discuss خودش یعنی «دربارهٔ … بحث کردن»؛ about اضافه است. اما talk about درست است." },
+        { wrong: "Timestamps are on UTC.", right: "Timestamps are in UTC.", note: "برای منطقهٔ زمانی از in استفاده می‌شود: in UTC, in Tehran time." },
+        { wrong: "I have a question from you.", right: "I have a question for you.", note: "ترجمهٔ «یک سؤال ازت دارم»؛ در انگلیسی سؤال for کسی است." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: شروع یک تسک داده",
+          kind: "meeting",
+          lines: [
+            { speaker: "Researcher", english: "I need a script that loads the minute data and computes returns.", persian: "یک اسکریپت لازم دارم که دادهٔ دقیقه‌ای را بخواند و بازده را حساب کند." },
+            { speaker: "Developer", english: "Sure. Could you clarify the expected input format? Is it one CSV per day?", persian: "حتماً. ممکنه قالب ورودی را روشن کنی؟ برای هر روز یک CSV است؟" },
+            { speaker: "Researcher", english: "Yes, one file per day, one row per minute.", persian: "بله، هر روز یک فایل، هر دقیقه یک ردیف." },
+            { speaker: "Developer", english: "Got it. Are timestamps in UTC? And what should happen if a minute is missing?", persian: "فهمیدم. زمان‌ها UTC هستند؟ و اگر یک دقیقه نبود چه باید بشود؟" },
+            { speaker: "Researcher", english: "They're in UTC. Don't fill the gap. Just flag it.", persian: "UTC هستند. فاصله را پر نکن؛ فقط علامتش بزن." },
+            { speaker: "Developer", english: "So, if I understand correctly, we keep gaps and report them separately. I'll write up what we agreed.", persian: "پس اگر درست فهمیده باشم، فاصله‌ها را نگه می‌داریم و جدا گزارش می‌کنیم. توافقمان را می‌نویسم." }
+          ]
+        },
+        {
+          title: "پیام Slack: تأیید مکتوب",
+          kind: "message",
+          lines: [
+            { speaker: "Developer", english: "Hi Sara, quick follow-up on the minute-data script. Just to confirm: UTC timestamps, one file per day, and gaps are flagged, not filled. Is duplicate handling in scope for the first version?", persian: "سلام سارا، پیگیری کوتاه دربارهٔ اسکریپت دادهٔ دقیقه‌ای. فقط برای اطمینان: زمان‌ها UTC، هر روز یک فایل، و فاصله‌ها علامت زده می‌شوند نه پر. مدیریت ردیف تکراری جزو نسخهٔ اول است؟" },
+            { speaker: "Researcher", english: "All correct. Duplicates: reject the file and tell me which rows.", persian: "همه درست است. تکراری‌ها: فایل را رد کن و بگو کدام ردیف‌ها." },
+            { speaker: "Developer", english: "Thanks! I'll add that to the data contract and share it today.", persian: "ممنون! این را به قرارداد داده اضافه می‌کنم و امروز به اشتراک می‌گذارم." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [1, 4, 8, 11, 13],
+        fillBlanks: [
+          { sentence: "Are the timestamps ___ UTC?", options: ["in", "on", "at"], answer: "in", note: "برای منطقهٔ زمانی: in UTC." },
+          { sentence: "Could you explain the format ___ me?", options: ["to", "for", "-"], answer: "to", note: "explain something to someone." },
+          { sentence: "Let's discuss ___ edge cases before we start.", options: ["the", "about the", "on the"], answer: "the", note: "discuss بدون about." },
+          { sentence: "Is this ___ scope for the first version?", options: ["in", "inside", "on"], answer: "in", note: "عبارت ثابت: in scope / out of scope." }
+        ],
+        rewrite: [
+          { prompt: "این را برای جلسه با مدیر پروژه رسمی‌تر کن:", source: "What's the input?", model: "Could you clarify the expected input format?" },
+          { prompt: "این را مؤدبانه‌تر و دقیق‌تر کن:", source: "You didn't say what to do with missing data.", model: "What should happen if a value is missing? I want to make sure we're using the same assumptions." }
+        ],
+        translate: [
+          { persian: "فقط برای اطمینان: زمان‌ها بر اساس UTC هستند؟", model: "Just to confirm, are the timestamps in UTC?" },
+          { persian: "اگر درست فهمیده باشم، فقط دادهٔ روزانه لازم داریم.", model: "If I understand correctly, we only need daily data." },
+          { persian: "از کجا بفهمیم کار تمام شده؟", model: "How will we know it's done?" }
+        ],
+        speaking: "فرض کن یک پژوهشگر از تو می‌خواهد «بازده روزانه را حساب کن». در ۴۵ ثانیه، با صدای بلند، دست‌کم سه سؤال روشن‌کننده بپرس: یکی دربارهٔ ورودی، یکی دربارهٔ مورد مرزی، و یکی دربارهٔ معیار پذیرش. در پایان فهمت را با So, if I understand correctly... خلاصه کن.",
+        production: {
+          task: "در تمرین فنی این هفته (درس ۲ Quant) تابع simple_returns را می‌نویسی. یک پیام Slack کوتاه (۳ تا ۴ جمله) بنویس که قبل از شروع، دربارهٔ ورودی‌های نامعتبر (صفر، منفی، خالی) سؤال می‌پرسد و پیشنهاد می‌دهد رفتار را مستند کنید.",
+          link: "../../quant-developer/lessons/02-python-basics/README.md",
+          linkLabel: "درس ۲ مسیر Quant: پایه‌های Python",
+          model: "Hi, before I implement simple_returns, I want to make sure we're using the same assumptions. What should happen if a price is zero, negative, or missing? I'd suggest raising an error instead of returning a value. Can we document this in the data contract?"
+        }
+      }
+    };
+  </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>

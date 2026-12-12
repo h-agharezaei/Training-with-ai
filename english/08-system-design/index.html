@@ -3,35 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۸ انگلیسی کاری: توضیح اجزای سیستم، قرارداد ورودی و خروجی، حالت‌های خرابی و بده‌بستان‌های طراحی.">
   <title>درس ۸ انگلیسی کاری | طراحی سیستم و رابط‌ها</title>
   <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
   <header class="hero"><div class="page">
-    <div class="eyebrow">انگلیسی کاری · درس ۸</div>
+    <div class="eyebrow">انگلیسی کاری · درس ۸ · هفتهٔ ۷</div>
     <h1>دربارهٔ اجزای سیستم و قرارداد رابط صحبت کن</h1>
-    <p>مسئولیت ماژول‌ها، قالب داده و رفتار سیستم هنگام دریافت رویداد تکراری را روشن بیان کن.</p>
-    <a href="../07-discussing-risk/index.html">← درس قبل: گفت‌وگو دربارهٔ ریسک</a>
-  </div></header>
-  <main class="page">
-    <section class="intro"><strong>نکته</strong><p>در طراحی سیستم، نام بخش به‌تنهایی کافی نیست؛ ورودی، خروجی و مسئولیت هر بخش را هم مشخص کن.</p></section>
-    <h2>عبارت‌های کلیدی</h2>
-    <div class="phrase-grid">
-      <article class="phrase"><p class="en" lang="en">This module reads normalized market data.</p><p class="pronunciation">دیس ماجول ریدز نورمَلایزد مارکِت دِیتا.</p><p class="translation">این ماژول دادهٔ بازارِ نرمال‌شده را می‌خواند.</p><p class="usage">توضیح مسئولیت یک جزء سیستم.</p></article>
-      <article class="phrase"><p class="en" lang="en">The component publishes events with a timestamp.</p><p class="pronunciation">دِ کَمپونِنت پابلیشِز ایوِنتس ویت اَ تایم‌اِستَمپ.</p><p class="translation">این مؤلفه رویدادها را همراه timestamp منتشر می‌کند.</p><p class="usage">شرح خروجی یک جزء.</p></article>
-      <article class="phrase"><p class="en" lang="en">The interface expects timestamps in UTC.</p><p class="pronunciation">دی اینتِرفِیس اِکسپِکتس تایم‌اِستَمپس این یو‌تی‌سی.</p><p class="translation">رابط، timestampهای UTC را انتظار دارد.</p><p class="usage">گفتن قرارداد رابط.</p></article>
-      <article class="phrase"><p class="en" lang="en">We should separate validation from calculation.</p><p class="pronunciation">وی شود سِپِرِیت وَلیدِیشن فرام کَلکیولِیشن.</p><p class="translation">باید اعتبارسنجی را از محاسبه جدا کنیم.</p><p class="usage">پیشنهاد جداسازی مسئولیت‌ها.</p></article>
-      <article class="phrase"><p class="en" lang="en">What happens if the same event arrives twice?</p><p class="pronunciation">وات هَپِنز ایف دِ سِیم ایوِنت اَرایوز توایس؟</p><p class="translation">اگر یک رویداد دوبار برسد چه اتفاقی می‌افتد؟</p><p class="usage">بررسی رفتار ورودی تکراری.</p></article>
-      <article class="phrase"><p class="en" lang="en">Let's define the boundary between research and execution.</p><p class="pronunciation">لِتس دیفاین دِ باوندِری بِتوین ری‌سِرچ اَند اِکسِکیوشِن.</p><p class="translation">بیایید مرز میان پژوهش و اجرا را تعریف کنیم.</p><p class="usage">شفاف‌کردن مسئولیت اجزای سیستم.</p></article>
+    <p>یاد می‌گیری مسئولیت هر جزء، ورودی و خروجی‌اش، رفتارش هنگام خطا و بده‌بستان‌های طراحی را روشن و دقیق بیان کنی.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۵ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-    <section class="dialogue"><h2>گفت‌وگوی نمونه</h2>
-      <div class="dialogue-line"><span class="speaker">Engineer</span><span class="en" lang="en">The reader publishes normalized events in UTC.</span><p>خواننده رویدادهای نرمال‌شده را در UTC منتشر می‌کند.</p></div>
-      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">What happens if the same event arrives twice?</span><p>اگر همان رویداد دوبار برسد چه اتفاقی می‌افتد؟</p></div>
+  </div></header>
+
+  <main class="page">
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>مسئولیت هر جزء سیستم و مرز آن با اجزای دیگر را در یک جمله تعریف کنی.</li>
+        <li>قرارداد ورودی و خروجی و رفتار سیستم در برابر ورودی نامعتبر یا تکراری را توضیح بدهی.</li>
+        <li>بده‌بستان یک تصمیم طراحی را نام ببری و تغییر در قرارداد را مکتوب به تیم اطلاع بدهی.</li>
+      </ul>
     </section>
-    <section class="practice"><h2>تمرین</h2><ol><li>مسئولیت یک ماژول ساختگی را در یک جمله تعریف کن.</li><li>برای روشن‌شدن ورودی مورد انتظار یک سؤال بساز.</li></ol><details><summary>پاسخ پیشنهادی</summary><p dir="ltr">This module validates incoming market data.</p><p dir="ltr">What format does the interface expect?</p></details></section>
-    <nav class="nav"><a href="../07-discussing-risk/index.html">← درس قبل</a><a href="../09-testing-and-performance/index.html">درس بعدی: تست و کارایی ←</a></nav>
+
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
+
+    <nav class="nav">
+      <a href="../07-discussing-risk/index.html">→ درس قبل: گفت‌وگو دربارهٔ ریسک</a>
+      <a href="../09-testing-and-performance/index.html">درس بعد: تست و گزارش باگ ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">قرارداد ورودی و خروجی را پیش از اتصال اجزا مستند کن.</footer>
+  <footer class="page">پیش از اتصال اجزا، قرارداد ورودی و خروجی هر کدام را با یکی از این الگوها در یک یادداشت کوتاه مستند کن.</footer>
+
+  <script>
+    window.LESSON = {
+      number: 8,
+      vocabulary: [
+        { en: "component", fa: "جزء / مؤلفهٔ سیستم" },
+        { en: "interface", fa: "رابط" },
+        { en: "contract", fa: "قرارداد ورودی و خروجی" },
+        { en: "upstream / downstream", fa: "بالادست / پایین‌دست" },
+        { en: "failure mode", fa: "حالت خرابی" },
+        { en: "idempotent", fa: "بی‌اثر در تکرار (اجرای دوباره نتیجه را عوض نمی‌کند)" },
+        { en: "trade-off", fa: "بده‌بستان" }
+      ],
+      phrases: [
+        { category: "اجزا و مسئولیت‌ها", register: "formal", english: "This component is responsible for validating raw rows.", pronunciation: "دیس کَمپونِنت ایز ریسپانسِبِل فور وَلیدِیتینگ را رُوز.", translation: "این جزء مسئول اعتبارسنجی ردیف‌های خام است.", usage: "الگوی be responsible for + -ing رایج‌ترین راه برای تعریف نقش یک جزء در جلسهٔ طراحی است." },
+        { category: "اجزا و مسئولیت‌ها", register: "casual", english: "So the reader just reads, and nothing else?", pronunciation: "سو دِ ریدِر جاست ریدز، اَند ناثینگ اِلس؟", translation: "یعنی Reader فقط می‌خواند و کار دیگری نمی‌کند؟", usage: "سؤال سریع برای اطمینان از اینکه یک جزء مسئولیت پنهان یا اضافه ندارد." },
+        { category: "اجزا و مسئولیت‌ها", register: "formal", english: "We should separate validation from calculation.", pronunciation: "وی شود سِپِرِیت وَلیدِیشِن فرام کَلکیولِیشِن.", translation: "باید اعتبارسنجی را از محاسبه جدا کنیم.", usage: "پیشنهاد جداسازی مسئولیت‌ها؛ الگوی ثابت separate A from B است." },
+        { category: "اجزا و مسئولیت‌ها", register: "formal", english: "Let's define the boundary between research and execution.", pronunciation: "لِتس دیفاین دِ باوندِری بِتوین ری‌سِرچ اَند اِگزِکیوشِن.", translation: "بیایید مرز میان پژوهش و اجرا را تعریف کنیم.", usage: "وقتی معلوم نیست کار کدام بخش کجا تمام می‌شود؛ تعریف مرز جلوی تکرار کار و خطای مسئولیت را می‌گیرد." },
+        { category: "ورودی، خروجی و قرارداد", register: "formal", english: "The interface expects timestamps in UTC.", pronunciation: "دی اینتِرفِیس اِکسپِکتس تایم‌اِستَمپس این یو‌تی‌سی.", translation: "رابط، timestampها را به وقت UTC انتظار دارد.", usage: "بیان یک بند از قرارداد؛ با expects می‌گویی مسئولیت رعایت قالب با فرستنده است." },
+        { category: "ورودی، خروجی و قرارداد", register: "casual", english: "What does it take in, and what does it give back?", pronunciation: "وات دَز ایت تِیک این، اَند وات دَز ایت گیو بَک؟", translation: "چه چیزی می‌گیرد و چه چیزی برمی‌گرداند؟", usage: "ساده‌ترین راه پرسیدن ورودی و خروجی یک تابع یا سرویس در گفت‌وگوی غیررسمی." },
+        { category: "ورودی، خروجی و قرارداد", register: "written", english: "The validator returns valid rows and a list of issues; it never drops rows silently.", pronunciation: "دِ وَلیدِیتِر ریتِرنز وَلید رُوز اَند اَ لیست آو ایشوز؛ ایت نِوِر دراپس رُوز سایلِنتلی.", translation: "Validator ردیف‌های معتبر و فهرستی از مشکلات را برمی‌گرداند و هیچ ردیفی را بی‌صدا حذف نمی‌کند.", usage: "در سند طراحی، قرارداد را با زمان حال ساده بنویس؛ never … silently رفتار ممنوع را هم صریح می‌کند." },
+        { category: "ورودی، خروجی و قرارداد", register: "formal", english: "If we change this format, downstream consumers will break.", pronunciation: "ایف وی چِینج دیس فورمَت، داون‌اِستریم کِنسیومِرز ویل بریک.", translation: "اگر این قالب را عوض کنیم، مصرف‌کننده‌های پایین‌دست از کار می‌افتند.", usage: "هشدار دربارهٔ تغییر قرارداد؛ consumer یعنی هر جزء یا تیمی که از این خروجی استفاده می‌کند." },
+        { category: "خطا و حالت‌های خرابی", register: "formal", english: "What happens if the same event arrives twice?", pronunciation: "وات هَپِنز ایف دِ سِیم ایوِنت اَرایوز توایس؟", translation: "اگر یک رویداد دو بار برسد چه اتفاقی می‌افتد؟", usage: "سؤال کلاسیک در بررسی طراحی؛ رفتار سیستم در برابر پیام تکراری باید از قبل تعریف شده باشد." },
+        { category: "خطا و حالت‌های خرابی", register: "formal", english: "This step should be idempotent, so a retry doesn't create duplicates.", pronunciation: "دیس اِستِپ شود بی آیدِمپوتِنت، سو اَ ری‌ترای دازِنت کری‌اِیت دوپلیکِتس.", translation: "این مرحله باید idempotent باشد تا تلاش دوباره رکورد تکراری نسازد.", usage: "نیاز به idempotency را همراه دلیلش بگو؛ با so نتیجهٔ عملی را در همان جمله توضیح بده." },
+        { category: "خطا و حالت‌های خرابی", register: "casual", english: "What if the upstream feed goes down?", pronunciation: "وات ایف دی آپ‌اِستریم فید گوز داون؟", translation: "اگر منبع دادهٔ بالادست قطع شود چه؟", usage: "What if …? برای طرح سریع یک حالت خرابی در بحث؛ go down یعنی از دسترس خارج شدن سرویس." },
+        { category: "خطا و حالت‌های خرابی", register: "written", english: "On invalid input, the step fails loudly with the run ID and row number.", pronunciation: "آن این‌وَلید اینپوت، دِ اِستِپ فِیلز لاودلی ویت دِ ران آی‌دی اَند رُو نامبِر.", translation: "در صورت ورودی نامعتبر، این مرحله آشکارا و همراه شناسهٔ اجرا و شمارهٔ ردیف خطا می‌دهد.", usage: "fail loudly در برابر fail silently اصطلاح رایج مهندسی است؛ در سند طراحی رفتار خطا را این‌طور مشخص کن." },
+        { category: "بده‌بستان و تصمیم", register: "formal", english: "The trade-off is simplicity versus flexibility.", pronunciation: "دِ تِرِید‌آف ایز سیمپلیسیتی وِرسِس فلِکسِبیلیتی.", translation: "بده‌بستان اینجا بین سادگی و انعطاف‌پذیری است.", usage: "نام‌بردن صریح از بده‌بستان نشان می‌دهد گزینه‌ها را سنجیده‌ای و بحث را از سلیقه به معیار می‌برد." },
+        { category: "بده‌بستان و تصمیم", register: "casual", english: "Let's keep it as plain functions for now; we can split it into services later.", pronunciation: "لِتس کیپ ایت اَز پلِین فانکشِنز فور ناو؛ وی کَن اِسپلیت ایت اینتو سِرویسِز لِیتِر.", translation: "فعلاً همین تابع‌های ساده بماند؛ بعداً می‌توانیم آن را به چند سرویس تقسیم کنیم.", usage: "پیشنهاد سادگی برای نسخهٔ اول، بدون بستن راه آینده؛ for now نشان می‌دهد تصمیم موقت است." },
+        { category: "بده‌بستان و تصمیم", register: "written", english: "I'd propose storing the run ID and config with every output, so results are reproducible.", pronunciation: "آید پروپوز اِستورینگ دِ ران آی‌دی اَند کانفیگ ویت اِوری آوت‌پوت، سو ریزالتس آر ری‌پرودیوسِبِل.", translation: "پیشنهاد می‌کنم شناسهٔ اجرا و تنظیمات همراه هر خروجی ذخیره شود تا نتایج بازتولیدپذیر باشند.", usage: "I'd propose + -ing لحن مؤدبانه و مکتوب برای پیشنهاد در سند طراحی یا Pull Request است." }
+      ],
+      mistakes: [
+        { wrong: "This module is responsible to validate the data.", right: "This module is responsible for validating the data.", note: "responsible با for می‌آید و بعدش اسم یا فعل -ing: responsible for validation / for validating." },
+        { wrong: "The pipeline consists from four steps.", right: "The pipeline consists of four steps.", note: "ترجمهٔ «تشکیل شده از»؛ در انگلیسی consist of است و from غلط است. is made up of هم درست است." },
+        { wrong: "The function returns back a list of issues.", right: "The function returns a list of issues.", note: "return خودش یعنی «برگرداندن»؛ back اضافه است. اگر می‌خواهی back بگویی، از give back استفاده کن." },
+        { wrong: "The validator doesn't let duplicate rows to get through.", right: "The validator doesn't let duplicate rows get through.", note: "بعد از let + مفعول، فعل بدون to می‌آید (ترجمهٔ «اجازه نمی‌دهد که…» را با to نساز). اگر to می‌خواهی از allow استفاده کن: doesn't allow duplicate rows to get through." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: مرور طراحی pipeline",
+          kind: "meeting",
+          lines: [
+            { speaker: "Lead", english: "Let's walk through the pipeline. What are the main components?", persian: "بیایید pipeline را مرور کنیم. اجزای اصلی چه هستند؟" },
+            { speaker: "Developer", english: "Four steps: a reader, a validator, a calculation step, and a report. The reader just reads raw rows; it doesn't clean anything.", persian: "چهار مرحله: خواننده، اعتبارسنج، مرحلهٔ محاسبه و گزارش. خواننده فقط ردیف‌های خام را می‌خواند و چیزی را پاک‌سازی نمی‌کند." },
+            { speaker: "Lead", english: "And the validator? What does it take in, and what does it give back?", persian: "و اعتبارسنج؟ چه چیزی می‌گیرد و چه چیزی برمی‌گرداند؟" },
+            { speaker: "Developer", english: "It takes raw rows and returns valid candles plus a list of issues. On invalid input, the pipeline fails loudly with the run ID and row number.", persian: "ردیف‌های خام را می‌گیرد و کندل‌های معتبر به‌علاوهٔ فهرستی از مشکلات را برمی‌گرداند. در صورت ورودی نامعتبر، pipeline آشکارا و همراه شناسهٔ اجرا و شمارهٔ ردیف خطا می‌دهد." },
+            { speaker: "Lead", english: "What happens if someone runs it twice on the same file?", persian: "اگر کسی آن را دو بار روی همان فایل اجرا کند چه می‌شود؟" },
+            { speaker: "Developer", english: "Every report stores the input file's hash and the config, so we can tell it's the same input. The trade-off is a bit more metadata in each report.", persian: "هر گزارش hash فایل ورودی و تنظیمات را ذخیره می‌کند، پس می‌فهمیم ورودی یکی است. بده‌بستانش کمی metadata بیشتر در هر گزارش است." },
+            { speaker: "Lead", english: "Fine for now. Let's keep it as plain functions and document the contract.", persian: "فعلاً خوب است. همین تابع‌های ساده بماند و قرارداد را مستند کنیم." }
+          ]
+        },
+        {
+          title: "پیام Slack: اطلاع‌رسانی تغییر قرارداد",
+          kind: "message",
+          lines: [
+            { speaker: "Developer", english: "Hi Mina, quick heads-up on the validator contract: I'd like to change each issue from a plain string to a code plus a message. If we change this format, the report step and its tests will break, so I'll update them in the same PR.", persian: "سلام مینا، یک اطلاع کوتاه دربارهٔ قرارداد validator: می‌خواهم هر issue را از یک رشتهٔ ساده به یک کد به‌علاوهٔ پیام تغییر بدهم. اگر این قالب عوض شود، مرحلهٔ گزارش و تست‌هایش از کار می‌افتند، پس آن‌ها را در همان PR به‌روز می‌کنم." },
+            { speaker: "Mina", english: "Makes sense. Will the codes be a fixed list?", persian: "منطقی است. کدها یک فهرست ثابت خواهند بود؟" },
+            { speaker: "Developer", english: "Yes: missing_field, invalid_timestamp, duplicate_timestamp, and so on. I'll add the full list to the design doc today.", persian: "بله: missing_field، invalid_timestamp، duplicate_timestamp و غیره. فهرست کامل را امروز به سند طراحی اضافه می‌کنم." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [0, 5, 9, 11, 12],
+        fillBlanks: [
+          { sentence: "This component is responsible ___ validating raw rows.", options: ["for", "to", "of"], answer: "for", note: "responsible for + اسم یا فعل -ing." },
+          { sentence: "The pipeline consists ___ four steps.", options: ["of", "from", "in"], answer: "of", note: "consist of؛ ترجمهٔ «تشکیل شده از» با from غلط است." },
+          { sentence: "The validator doesn't let invalid rows ___ through.", options: ["get", "to get", "getting"], answer: "get", note: "let + مفعول + فعل ساده، بدون to." },
+          { sentence: "We should separate validation ___ calculation.", options: ["from", "of", "with"], answer: "from", note: "الگوی ثابت: separate A from B." }
+        ],
+        rewrite: [
+          { prompt: "این نقد تند در جلسهٔ طراحی را سازنده‌تر کن:", source: "This design is bad. Everything is in one function.", model: "I think we could separate validation from calculation. Right now one function does everything, which makes each step hard to test on its own." },
+          { prompt: "این پیام کوتاه را برای کانال تیم دقیق‌تر و حرفه‌ای‌تر کن:", source: "I changed the output. Fix your code.", model: "Heads-up: I've changed the validator's output format, so downstream consumers will need a small update. The new contract is in the design doc, and I'm happy to help with the change." }
+        ],
+        translate: [
+          { persian: "این جزء مسئول خواندن دادهٔ خام است.", model: "This component is responsible for reading raw data." },
+          { persian: "اگر منبع داده قطع شود چه اتفاقی می‌افتد؟", model: "What happens if the data source goes down?" },
+          { persian: "بده‌بستان اینجا بین سرعت و سادگی است.", model: "The trade-off here is speed versus simplicity." }
+        ],
+        speaking: "فرض کن در جلسهٔ طراحی باید pipeline پروژهٔ نهایی (خواندن، اعتبارسنجی، محاسبه، گزارش) را در ۴۵ تا ۶۰ ثانیه توضیح بدهی. با صدای بلند: برای دست‌کم دو جزء بگو مسئول چه هستند و چه می‌گیرند و چه برمی‌گردانند، یک حالت خرابی را نام ببر و بگو سیستم در آن حالت چه می‌کند، و با یک بده‌بستان (The trade-off is …) تمام کن.",
+        production: {
+          task: "در تمرین اجرایی این هفته (درس ۷ Quant) کد جدیدی نمی‌نویسی؛ برای هر گام فایل week10_pipeline.py ورودی، خروجی و خطای ممکن را مشخص می‌کنی. همین را برای گام اعتبارسنجی (validate) به‌صورت یک یادداشت طراحی کوتاه به انگلیسی بنویس (۳ تا ۵ جمله): ورودی، خروجی، رفتار در برابر ورودی نامعتبر و یک بده‌بستان.",
+          link: "../../quant-developer/lessons/07-system-design/README.md",
+          linkLabel: "درس ۷ مسیر Quant: طراحی سیستم‌های پژوهشی و اجرایی",
+          model: "Validate step. Input: raw CSV rows as strings. Output: valid candles plus a list of issues, each with a row number, a code, and a message. On invalid input, the pipeline raises DataValidationError and lists every issue; it never drops rows silently. The trade-off is that one bad row stops the whole run, but no result is ever based on data we haven't checked."
+        }
+      }
+    };
+  </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>
