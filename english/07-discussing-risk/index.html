@@ -3,35 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۷ انگلیسی کاری: گزارش drawdown، exposure و سقف‌های ریسک همراه با تعریف معیار، محدودیت‌ها و عدم‌قطعیت.">
   <title>درس ۷ انگلیسی کاری | گفت‌وگو دربارهٔ ریسک</title>
   <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
   <header class="hero"><div class="page">
-    <div class="eyebrow">انگلیسی کاری · درس ۷</div>
+    <div class="eyebrow">انگلیسی کاری · درس ۷ · هفتهٔ ۶</div>
     <h1>نتیجه و ریسک را با هم گزارش کن</h1>
-    <p>برای توضیح drawdown، exposure و محدودیت معیارها جمله‌های دقیق و متعادل به کار ببر.</p>
-    <a href="../06-backtest-assumptions/index.html">← درس قبل: فرض‌های بک‌تست</a>
-  </div></header>
-  <main class="page">
-    <section class="intro"><strong>یادآوری</strong><p>یک معیار، همهٔ ریسک‌ها را نشان نمی‌دهد. نتیجه را با دوره، تعریف معیار و محدودیت داده همراه کن.</p></section>
-    <h2>عبارت‌های کلیدی</h2>
-    <div class="phrase-grid">
-      <article class="phrase"><p class="en" lang="en">The maximum drawdown was 8% in this sample.</p><p class="pronunciation">دِ مَکسیمَم دراوداون واز اِیت پِرسِنت این دیس سَمپِل.</p><p class="translation">بیشترین افت سرمایه در این نمونه ۸ درصد بود.</p><p class="usage">معیار را همراه نمونه و بازه بیان کن.</p></article>
-      <article class="phrase"><p class="en" lang="en">The portfolio had significant exposure to this sector.</p><p class="pronunciation">دِ پورتفولیو هَد سیگنیفیکَنت اِکسپوژِر تو دیس سِکتِر.</p><p class="translation">سبد به‌طور قابل‌توجهی در معرض این بخش بازار قرار داشت.</p><p class="usage">بیان تمرکز یا میزان مواجهه.</p></article>
-      <article class="phrase"><p class="en" lang="en">This metric doesn't capture every type of risk.</p><p class="pronunciation">دیس مِتریک دازِنت کَپچِر اِوری تایپ آو ریسک.</p><p class="translation">این معیار همهٔ انواع ریسک را پوشش نمی‌دهد.</p><p class="usage">توضیح محدودیت اندازه‌گیری.</p></article>
-      <article class="phrase"><p class="en" lang="en">The results are sensitive to the sample period.</p><p class="pronunciation">دِ ریزالتس آر سِنسیتیو تو دِ سَمپِل پیریِد.</p><p class="translation">نتایج به دورهٔ نمونه حساس هستند.</p><p class="usage">بیان وابستگی نتیجه به بازهٔ داده.</p></article>
-      <article class="phrase"><p class="en" lang="en">Let's compare the baseline with the revised version.</p><p class="pronunciation">لِتس کِمپِر دِ بِیس‌لاین ویت دِ ری‌وایزد وِرژِن.</p><p class="translation">بیایید نسخهٔ پایه را با نسخهٔ اصلاح‌شده مقایسه کنیم.</p><p class="usage">مقایسهٔ منصفانه با یک مبنا.</p></article>
-      <article class="phrase"><p class="en" lang="en">Past performance does not guarantee future results.</p><p class="pronunciation">پَست پِرفورمِنس داز نات گَرَنتی فیوچِر ریزالتس.</p><p class="translation">عملکرد گذشته نتایج آینده را تضمین نمی‌کند.</p><p class="usage">یادآوری محدودیت استنباط از دادهٔ تاریخی.</p></article>
+    <p>یاد می‌گیری drawdown، exposure و سقف‌های ریسک را دقیق گزارش کنی و صریح بگویی یک معیار چه چیزی را نشان نمی‌دهد.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۵ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-    <section class="dialogue"><h2>گفت‌وگوی نمونه</h2>
-      <div class="dialogue-line"><span class="speaker">Reviewer</span><span class="en" lang="en">The drawdown is lower in the revised version.</span><p>افت سرمایه در نسخهٔ اصلاح‌شده کمتر است.</p></div>
-      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">Yes, but the results are sensitive to the sample period.</span><p>بله، اما نتایج به دورهٔ نمونه حساس هستند.</p></div>
+  </div></header>
+
+  <main class="page">
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>یک معیار ریسک را همراه تعریف، بازه و دادهٔ اندازه‌گیری‌اش گزارش کنی.</li>
+        <li>دربارهٔ exposure، تمرکز و سقف‌های ریسک روشن و بی‌طرف حرف بزنی.</li>
+        <li>بگویی یک عدد چه چیزی را نشان نمی‌دهد و عدم‌قطعیت را بدون اغراق بیان کنی.</li>
+      </ul>
     </section>
-    <section class="practice"><h2>تمرین</h2><ol><li>یک معیار را گزارش کن و بگو همهٔ ریسک‌ها را نشان نمی‌دهد.</li><li>از <span dir="ltr">sensitive to</span> برای بیان وابستگی نتیجه به داده استفاده کن.</li></ol><details><summary>پاسخ پیشنهادی</summary><p dir="ltr">The maximum drawdown was 8%, but this metric doesn't capture every type of risk.</p><p dir="ltr">The results are sensitive to the sample period.</p></details></section>
-    <nav class="nav"><a href="../06-backtest-assumptions/index.html">← درس قبل</a><a href="../08-system-design/index.html">درس بعدی: طراحی سیستم ←</a></nav>
+
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
+
+    <nav class="nav">
+      <a href="../06-backtest-assumptions/index.html">→ درس قبل: فرض‌های بک‌تست</a>
+      <a href="../08-system-design/index.html">درس بعد: طراحی سیستم و رابط‌ها ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">این عبارات برای گزارش آموزشی‌اند و توصیهٔ سرمایه‌گذاری نیستند.</footer>
+  <footer class="page">این عبارت‌ها برای گزارش آموزشی و فنی‌اند و توصیهٔ سرمایه‌گذاری نیستند. هر عددی که گزارش می‌کنی را با تعریف و محدودیتش همراه کن.</footer>
+
+  <script>
+    window.LESSON = {
+      number: 7,
+      vocabulary: [
+        { en: "drawdown", fa: "افت از اوج" },
+        { en: "maximum drawdown", fa: "بیشترین افت از اوج تا کف" },
+        { en: "exposure", fa: "میزان در معرض بودن (مواجهه)" },
+        { en: "concentration", fa: "تمرکز" },
+        { en: "risk limit", fa: "سقف ریسک" },
+        { en: "volatility", fa: "نوسان" },
+        { en: "uncertainty", fa: "عدم‌قطعیت" }
+      ],
+      phrases: [
+        { category: "گزارش معیار", register: "formal", english: "The maximum drawdown was 8% over this sample period.", pronunciation: "دِ مَکسیمَم دراوداون واز اِیت پِرسِنت اوور دیس سَمپِل پیریِد.", translation: "بیشترین افت سرمایه در این دورهٔ نمونه ۸ درصد بود.", usage: "عدد ریسک را هیچ‌وقت بدون بازهٔ اندازه‌گیری نگو؛ over this period نشان می‌دهد عدد به کدام داده تعلق دارد." },
+        { category: "گزارش معیار", register: "casual", english: "How deep was the worst drawdown?", pronunciation: "هاو دیپ واز دِ وِرست دراوداون؟", translation: "بدترین افت چقدر عمیق بود؟", usage: "سؤال سریع و غیررسمی در گفت‌وگوی تیمی؛ برای drawdown صفت‌های deep و large هر دو رایج‌اند." },
+        { category: "گزارش معیار", register: "formal", english: "It took about four months to recover from the drawdown.", pronunciation: "ایت توک اَباوت فور مانتس تو ریکاوِر فرام دِ دراوداون.", translation: "حدود چهار ماه طول کشید تا از آن افت بازیابی شود.", usage: "عمق افت فقط نیمی از ماجراست؛ مدت بازیابی (recovery) را هم گزارش کن تا تصویر کامل‌تر شود." },
+        { category: "گزارش معیار", register: "written", english: "Drawdown is measured peak to trough on daily close prices.", pronunciation: "دراوداون ایز مِژِرد پیک تو تراف آن دِیلی کلوز پرایسِز.", translation: "افت از اوج تا کف و روی قیمت‌های پایانی روزانه اندازه‌گیری شده است.", usage: "در گزارش مکتوب، تعریف و فرکانس داده را صریح بنویس؛ بدون آن، عدد با گزارش دیگری قابل‌مقایسه نیست." },
+        { category: "exposure و سقف‌ها", register: "formal", english: "The portfolio had significant exposure to this sector.", pronunciation: "دِ پورتفولیو هَد سیگنیفیکَنت اِکسپوژِر تو دیس سِکتِر.", translation: "سبد به‌طور قابل‌توجهی در معرض این بخش بازار بود.", usage: "برای اشاره به تمرکز در جلسه؛ همیشه exposure to، نه exposure on یا in." },
+        { category: "exposure و سقف‌ها", register: "casual", english: "We're pretty concentrated in two names right now.", pronunciation: "ویر پریتی کانسِنترِیتِد این تو نِیمز رایت ناو.", translation: "الان تمرکزمان روی دو نماد خیلی زیاد است.", usage: "در محاورهٔ تیم‌های مالی names یعنی نمادها یا دارایی‌ها؛ هشداری غیررسمی ولی روشن دربارهٔ تمرکز." },
+        { category: "exposure و سقف‌ها", register: "formal", english: "This change would put us above the position limit.", pronunciation: "دیس چِینج وود پوت اَس اَباو دِ پوزیشِن لیمیت.", translation: "این تغییر ما را از سقف مجاز پوزیشن بالاتر می‌برد.", usage: "وقتی پیشنهادی با قواعد ریسک تعارض دارد؛ با would لحن بی‌طرف می‌ماند و کسی متهم نمی‌شود." },
+        { category: "exposure و سقف‌ها", register: "written", english: "Gross exposure stayed within the 150% limit throughout the test.", pronunciation: "گروس اِکسپوژِر اِستِید ویدین دِ وان‌هاندرِد‌فیفتی پِرسِنت لیمیت ثروآوت دِ تِست.", translation: "exposure ناخالص در سراسر آزمون در محدودهٔ سقف ۱۵۰ درصد ماند.", usage: "در گزارش، رعایت سقف را با stay within و عدد دقیق بنویس؛ throughout یعنی در تمام طول دوره، نه فقط در پایان." },
+        { category: "آنچه معیار نشان نمی‌دهد", register: "formal", english: "This metric doesn't capture every type of risk.", pronunciation: "دیس مِتریک دازِنت کَپچِر اِوری تایپ آو ریسک.", translation: "این معیار همهٔ انواع ریسک را پوشش نمی‌دهد.", usage: "جملهٔ کلیدی بعد از گزارش هر معیار منفرد؛ نشان می‌دهد عدد را بیش از حد تفسیر نمی‌کنی." },
+        { category: "آنچه معیار نشان نمی‌دهد", register: "casual", english: "Max drawdown tells us how bad it got, not how likely it is to happen again.", pronunciation: "مَکس دراوداون تِلز اَس هاو بَد ایت گات، نات هاو لایکلی ایت ایز تو هَپِن اَگِین.", translation: "بیشترین افت می‌گوید وضع چقدر بد شد، نه اینکه احتمال تکرارش چقدر است.", usage: "الگوی X tells us A, not B برای جداکردن آنچه معیار نشان می‌دهد از آنچه نشان نمی‌دهد؛ در بحث تیمی خیلی کاربردی است." },
+        { category: "آنچه معیار نشان نمی‌دهد", register: "written", english: "Note that this figure does not reflect liquidity or transaction costs.", pronunciation: "نوت دَت دیس فیگیِر دازنات ریفلِکت لیکوئیدیتی اُر ترَنزَکشِن کاستس.", translation: "توجه کنید که این عدد نقدشوندگی یا هزینهٔ معامله را منعکس نمی‌کند.", usage: "Note that در گزارش مکتوب برای افزودن محدودیت به کار می‌رود؛ آن را بلافاصله بعد از عدد بیاور، نه در پانویس." },
+        { category: "عدم‌قطعیت و احتیاط", register: "formal", english: "The results are sensitive to the sample period.", pronunciation: "دِ ریزالتس آر سِنسیتیو تو دِ سَمپِل پیریِد.", translation: "نتایج به دورهٔ نمونه حساس‌اند.", usage: "وقتی با تغییر بازهٔ داده نتیجه عوض می‌شود؛ بهتر است بلافاصله مثالی از این حساسیت هم بدهی." },
+        { category: "عدم‌قطعیت و احتیاط", register: "casual", english: "I wouldn't read too much into it yet.", pronunciation: "آی وودِنت رید تو ماچ اینتو ایت یِت.", translation: "فعلاً نباید زیادی از آن نتیجه گرفت.", usage: "وقتی کسی از یک عدد خوب هیجان‌زده شده؛ احتیاط را دوستانه منتقل می‌کند بدون اینکه حرفش را رد کنی." },
+        { category: "عدم‌قطعیت و احتیاط", register: "formal", english: "With only two years of data, there's a lot of uncertainty around this estimate.", pronunciation: "ویت اونلی تو یِرز آو دِیتا، دِرز اَ لات آو آن‌سِرتِنتی اَراوند دیس اِستیمِت.", translation: "با فقط دو سال داده، این برآورد عدم‌قطعیت زیادی دارد.", usage: "uncertainty around an estimate عبارت رایجی است؛ دلیل عدم‌قطعیت (مثلاً کم‌بودن داده) را هم در همان جمله بگو." },
+        { category: "عدم‌قطعیت و احتیاط", register: "written", english: "Past performance does not guarantee future results.", pronunciation: "پَست پِرفورمِنس داز نات گَرَنتی فیوچِر ریزالتس.", translation: "عملکرد گذشته نتایج آینده را تضمین نمی‌کند.", usage: "جملهٔ استاندارد پایان گزارش‌های تاریخی؛ اما جای توضیح محدودیت‌های مشخص را نمی‌گیرد." }
+      ],
+      mistakes: [
+        { wrong: "This change would exceed from the position limit.", right: "This change would exceed the position limit.", note: "ترجمهٔ «از سقف فراتر رفتن»؛ exceed فعل متعدی است و مستقیم مفعول می‌گیرد، بدون from. معادل دیگر: go above the limit." },
+        { wrong: "We have a lot of exposure on the energy sector.", right: "We have a lot of exposure to the energy sector.", note: "exposure همیشه با to می‌آید: exposure to a sector, to a currency, to a risk factor." },
+        { wrong: "The result depends to the sample period.", right: "The result depends on the sample period.", note: "ترجمهٔ «بستگی دارد به»؛ در انگلیسی depend on است، نه depend to یا depend from." },
+        { wrong: "Last quarter the drawdown is 5%.", right: "Last quarter the drawdown was 5%.", note: "دوره‌ای که تمام شده (last quarter, in 2022) زمان گذشتهٔ ساده می‌خواهد؛ فارسی‌زبان‌ها گاهی زمان حال را برای عدد گزارش نگه می‌دارند." },
+        { wrong: "It's not guarantee that the drawdown stays low.", right: "There's no guarantee that the drawdown will stay low.", note: "guarantee اینجا اسم است و حرف تعریف یا no می‌خواهد: There's no guarantee… یا It isn't guaranteed… ؛ ترجمهٔ مستقیم «تضمینی نیست» غلط درمی‌آید." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: بررسی ریسک یک بک‌تست",
+          kind: "meeting",
+          lines: [
+            { speaker: "Lead", english: "The revised version has a lower max drawdown. That looks like a clear improvement.", persian: "نسخهٔ اصلاح‌شده بیشترین افت کمتری دارد. به نظر بهبود روشنی است." },
+            { speaker: "Developer", english: "It's lower, yes: 8% versus 12%, measured on daily closes from 2019 to 2023. But the results are sensitive to the sample period.", persian: "بله، کمتر است: ۸ درصد در برابر ۱۲ درصد، روی قیمت‌های پایانی روزانه از ۲۰۱۹ تا ۲۰۲۳. اما نتایج به دورهٔ نمونه حساس‌اند." },
+            { speaker: "Lead", english: "How sensitive are we talking?", persian: "منظورت چقدر حساس است؟" },
+            { speaker: "Developer", english: "If I drop 2020, the gap almost disappears. And max drawdown tells us how bad it got, not how likely it is to happen again.", persian: "اگر ۲۰۲۰ را کنار بگذارم، اختلاف تقریباً از بین می‌رود. تازه بیشترین افت می‌گوید وضع چقدر بد شد، نه اینکه احتمال تکرارش چقدر است." },
+            { speaker: "Lead", english: "Fair point. What about exposure?", persian: "نکتهٔ درستی است. exposure چطور؟" },
+            { speaker: "Developer", english: "Gross exposure stayed within the limit, but we're pretty concentrated in two sectors. I'd add a concentration table before we draw any conclusions.", persian: "exposure ناخالص در محدودهٔ سقف ماند، ولی تمرکزمان روی دو بخش زیاد است. پیشنهاد می‌کنم قبل از هر نتیجه‌گیری یک جدول تمرکز اضافه کنیم." }
+          ]
+        },
+        {
+          title: "پیام Slack: خلاصهٔ ریسک با محدودیت‌ها",
+          kind: "message",
+          lines: [
+            { speaker: "Developer", english: "Hi Reza, the risk summary for the test run is ready. Max drawdown was 10%, measured peak to trough on the synthetic equity path. Note that this figure does not reflect liquidity or transaction costs.", persian: "سلام رضا، خلاصهٔ ریسک اجرای آزمایشی آماده است. بیشترین افت ۱۰ درصد بود، از اوج تا کف روی مسیر سرمایهٔ ساختگی. توجه کن که این عدد نقدشوندگی یا هزینهٔ معامله را منعکس نمی‌کند." },
+            { speaker: "Reza", english: "Thanks! Can we call it low-risk in the report?", persian: "ممنون! می‌توانیم در گزارش بگوییم کم‌ریسک است؟" },
+            { speaker: "Developer", english: "I'd rather not. It's a short synthetic sample, so there's a lot of uncertainty, and one metric doesn't capture every type of risk. I'll list the limitations in a separate section.", persian: "ترجیح می‌دهم نگوییم. نمونه کوتاه و ساختگی است، پس عدم‌قطعیت زیاد است، و یک معیار همهٔ انواع ریسک را پوشش نمی‌دهد. محدودیت‌ها را در بخش جداگانه‌ای فهرست می‌کنم." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [0, 4, 9, 12, 13],
+        fillBlanks: [
+          { sentence: "We have significant exposure ___ the energy sector.", options: ["to", "on", "at"], answer: "to", note: "همیشه exposure to." },
+          { sentence: "The result depends ___ the sample period.", options: ["on", "to", "from"], answer: "on", note: "depend on؛ ترجمهٔ «بستگی دارد به» با to غلط است." },
+          { sentence: "This change would exceed ___ position limit.", options: ["the", "from the", "over the"], answer: "the", note: "exceed بدون حرف اضافه مفعول می‌گیرد: exceed the limit." },
+          { sentence: "Gross exposure stayed ___ the limit for the whole test.", options: ["within", "between", "among"], answer: "within", note: "عبارت ثابت: stay within a limit یعنی از سقف عبور نکردن." }
+        ],
+        rewrite: [
+          { prompt: "این را برای گزارش به مدیر تیم دقیق‌تر و متعادل‌تر کن:", source: "The new version is safe. Drawdown is only 8%.", model: "The maximum drawdown was 8% over the 2019–2023 sample, lower than the baseline. However, this metric doesn't capture every type of risk, and the results are sensitive to the sample period." },
+          { prompt: "این واکنش تند را در جلسه مؤدبانه‌تر و حرفه‌ای‌تر کن:", source: "No, we can't do that. It breaks the limit.", model: "I'm afraid this change would put us above the position limit. Could we look at a smaller version of it, or check with the risk team first?" }
+        ],
+        translate: [
+          { persian: "بیشترین افت سرمایه در این دورهٔ نمونه ۱۰ درصد بود.", model: "The maximum drawdown was 10% over this sample period." },
+          { persian: "توجه کنید که این عدد هزینهٔ معامله را منعکس نمی‌کند.", model: "Note that this figure does not reflect transaction costs." },
+          { persian: "با فقط دو سال داده، عدم‌قطعیت زیادی وجود دارد.", model: "With only two years of data, there's a lot of uncertainty." }
+        ],
+        speaking: "فرض کن در جلسهٔ هفتگی باید نتیجهٔ max_drawdown روی مسیر نمونهٔ [100, 110, 99, 120] را گزارش کنی. در ۴۵ تا ۶۰ ثانیه، با صدای بلند: (۱) عدد را همراه تعریف و دادهٔ اندازه‌گیری بگو (peak to trough, synthetic path)، (۲) دست‌کم دو چیز را نام ببر که این معیار نشان نمی‌دهد، و (۳) با یک جملهٔ احتیاط‌آمیز مثل I wouldn't read too much into it yet تمام کن.",
+        production: {
+          task: "در تمرین اجرایی این هفته (درس ۶ Quant) توابع drawdown_series و max_drawdown را در فایل week06_risk.py می‌نویسی. بعد از پاس‌شدن تست‌ها، یک خلاصهٔ کوتاه (۳ تا ۴ جمله) برای Slack تیم بنویس: نتیجه را همراه تعریف معیار و دادهٔ آزمون گزارش کن و دست‌کم یک محدودیت آن را صریح بگو.",
+          link: "../../quant-developer/lessons/06-risk-and-evaluation/README.md",
+          linkLabel: "درس ۶ مسیر Quant: معیارهای ریسک و ارزیابی",
+          model: "Hi team, drawdown_series and max_drawdown are done, and all week 6 tests pass. On the sample path [100, 110, 99, 120], max drawdown is 10%, measured peak to trough (110 to 99). Note that this is a synthetic path, so the number says nothing about liquidity, costs, or how likely a similar drop is. Empty and non-positive inputs raise a ValueError."
+        }
+      }
+    };
+  </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>

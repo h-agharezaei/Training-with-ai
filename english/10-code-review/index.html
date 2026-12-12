@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۱۰ انگلیسی کاری: دادن و گرفتن بازخورد در code review به‌شکل مؤدبانه، پرسیدن دلیل، مخالفت محترمانه و نوشتن توضیح PR.">
+  <title>درس ۱۰ انگلیسی کاری | Code review و بازخورد</title>
+  <link rel="stylesheet" href="../assets/lessons.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <header class="hero"><div class="page">
+    <div class="eyebrow">انگلیسی کاری · درس ۱۰ · هفتهٔ ۹</div>
+    <h1>بازخورد کد را روشن و محترمانه بده و بگیر</h1>
+    <p>یاد می‌گیری در code review پیشنهاد را از تغییر الزامی جدا کنی، دلیل بپرسی بی‌آنکه حالت بازجویی پیدا کند، با احترام مخالفت کنی و برای PR توضیح روشن بنویسی.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۵ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
+    </div>
+  </div></header>
+
+  <main class="page">
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>کامنت review بنویسی که روشن بگوید پیشنهاد است، نکتهٔ جزئی (nit) است یا مانع ادغام.</li>
+        <li>دلیل یک تصمیم فنی را بپرسی و به بازخورد، چه موافق چه مخالف، حرفه‌ای جواب بدهی.</li>
+        <li>برای یک PR توضیح کوتاه بنویسی: چه تغییری، چرا، و چطور آزموده شد.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
+
+    <nav class="nav">
+      <a href="../09-testing-and-performance/index.html">→ درس قبل: تست و گزارش باگ</a>
+      <a href="../11-project-presentation/index.html">درس بعد: ارائهٔ پروژه ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
+  </main>
+  <footer class="page">در review بعدی‌ات، دست‌کم یک کامنت را با یکی از این الگوها بنویس و برچسب nit یا blocking را صریح بگذار.</footer>
+
+  <script>
+    window.LESSON = {
+      number: 10,
+      vocabulary: [
+        { en: "pull request (PR)", fa: "درخواست ادغام تغییرات" },
+        { en: "reviewer", fa: "بازبین کد" },
+        { en: "nit (nitpick)", fa: "ایراد جزئی و غیرالزامی" },
+        { en: "blocking", fa: "مانع ادغام؛ الزامی" },
+        { en: "approve", fa: "تأیید کردن" },
+        { en: "merge", fa: "ادغام کردن" },
+        { en: "regression", fa: "پسرفت؛ خرابی رفتاری که قبلاً درست بود" }
+      ],
+      phrases: [
+        { category: "پیشنهاد و درخواست تغییر", register: "formal", english: "Could we extract this into a helper function?", pronunciation: "کود وی اِکستْرَکت دیس اینتو اَ هِلپِر فانکشِن؟", translation: "می‌شود این را در یک تابع کمکی جدا کنیم؟", usage: "به‌جای دستور (Extract this)، با Could we پیشنهاد می‌دهی و «ما» می‌گویی؛ یعنی کد مال تیم است، نه ایراد شخصی نویسنده." },
+        { category: "پیشنهاد و درخواست تغییر", register: "formal", english: "What do you think about using a running sum here?", pronunciation: "وات دو یو تینک اَباوت یوزینگ اَ رانینگ سام هیر؟", translation: "نظرت دربارهٔ استفاده از جمع پیوسته (running sum) در اینجا چیست؟", usage: "نرم‌ترین شکل پیشنهاد؛ وقتی مطمئن نیستی راه تو بهتر است یا می‌خواهی نویسنده خودش تصمیم بگیرد." },
+        { category: "پیشنهاد و درخواست تغییر", register: "formal", english: "I'd suggest adding a test for an empty list.", pronunciation: "آید سَجِست اَدینگ اَ تِست فور اَن اِمپتی لیست.", translation: "پیشنهاد می‌کنم برای فهرست خالی یک تست اضافه کنیم.", usage: "پیشنهاد روشن ولی مؤدبانه؛ I'd suggest قوی‌تر از What do you think است اما هنوز دستور نیست." },
+        { category: "پیشنهاد و درخواست تغییر", register: "written", english: "nit: this variable name could be more descriptive.", pronunciation: "نیت: دیس وِریِبِل نِیم کود بی مور دیسکریپتیو.", translation: "نکتهٔ جزئی: نام این متغیر می‌تواند گویاتر باشد.", usage: "پیشوند nit: یعنی «جزئی و سلیقه‌ای است؛ اگر درستش نکنی هم مانع ادغام نیست». فقط در کامنت نوشتاری." },
+        { category: "پیشنهاد و درخواست تغییر", register: "written", english: "Blocking: the output no longer matches the reference implementation.", pronunciation: "بلاکینگ: دی آوت‌پوت نُو لانگِر مَچِز دِ رِفِرِنس ایمپلِمِنتِیشِن.", translation: "الزامی: خروجی دیگر با پیاده‌سازی مرجع یکسان نیست.", usage: "وقتی تغییر واقعاً لازم است، صریح بگو blocking و دلیل فنی بیاور؛ رک‌بودن دربارهٔ کد اشکالی ندارد، دربارهٔ آدم چرا." },
+        { category: "پرسیدن دلیل", register: "formal", english: "Could you help me understand why we need this check?", pronunciation: "کود یو هِلپ می آندِراِستَند وای وی نید دیس چِک؟", translation: "ممکن است کمکم کنی بفهمم چرا به این بررسی نیاز داریم؟", usage: "به‌جای Why did you do this? که حالت بازجویی دارد؛ مسئولیت نفهمیدن را خودت برمی‌داری." },
+        { category: "پرسیدن دلیل", register: "casual", english: "Is there a reason we're looping over the window twice?", pronunciation: "ایز دِر اَ ریزِن ویر لوپینگ اُوِر دِ ویندو تْوایس؟", translation: "دلیل خاصی دارد که دو بار روی پنجره حلقه می‌زنیم؟", usage: "سؤال واقعی می‌پرسی، نه انتقاد پنهان؛ شاید نویسنده دلیلی داشته که تو نمی‌دانی." },
+        { category: "پرسیدن دلیل", register: "written", english: "Out of curiosity, did you benchmark this on a larger input?", pronunciation: "آوت آو کیوریاسیتی، دید یو بِنچ‌مارک دیس آن اَ لارجِر اینپوت؟", translation: "از سر کنجکاوی، این را روی ورودی بزرگ‌تر هم benchmark کردی؟", usage: "Out of curiosity نشان می‌دهد سؤال مانع ادغام نیست و فقط اطلاعات بیشتر می‌خواهی." },
+        { category: "پاسخ به بازخورد", register: "casual", english: "Good catch, thanks! Fixed in the latest commit.", pronunciation: "گود کَچ، تَنکس! فیکست این دِ لِیتِست کامیت.", translation: "خوب متوجه شدی، ممنون! در آخرین commit درستش کردم.", usage: "Good catch یعنی «خوب پیدایش کردی»؛ تشکر از بازبین و اعلام اینکه کجا اصلاح شد." },
+        { category: "پاسخ به بازخورد", register: "formal", english: "That's a fair point. I'll update it.", pronunciation: "دَتس اَ فِر پوینت. آیل آپدِیت ایت.", translation: "نکتهٔ منصفانه‌ای است. به‌روزش می‌کنم.", usage: "پذیرفتن بازخورد بدون دفاع اضافه؛ نشان می‌دهد نقد را شخصی نگرفته‌ای." },
+        { category: "پاسخ به بازخورد", register: "formal", english: "I see your point, but I'd prefer to keep it as is, because the naive version is our reference.", pronunciation: "آی سی یور پوینت، بات آید پریفِر تو کیپ ایت اَز ایز، بیکاز دِ نایو وِرژن ایز آوِر رِفِرِنس.", translation: "منظورت را می‌فهمم، اما ترجیح می‌دهم همین‌طور بماند، چون نسخهٔ ساده مرجع ماست.", usage: "مخالفت محترمانه: اول دیدگاه طرف را تأیید کن، بعد نظرت را با دلیل فنی بگو." },
+        { category: "پاسخ به بازخورد", register: "casual", english: "Happy to jump on a quick call if that's easier.", pronunciation: "هَپی تو جامپ آن اَ کوئیک کال ایف دَتس ایزیِر.", translation: "اگر راحت‌تر است، با کمال میل یک تماس کوتاه بگیریم.", usage: "وقتی رفت‌وبرگشت کامنت‌ها طولانی شده؛ بحث را از متن به گفت‌وگو می‌برد و تنش را کم می‌کند." },
+        { category: "تأیید و توضیح PR", register: "written", english: "LGTM! Just one minor comment, feel free to merge.", pronunciation: "اِل‌جی‌تی‌اِم! جاست وان ماینِر کامِنت، فیل فری تو مِرج.", translation: "به نظرم خوب است! فقط یک نکتهٔ کوچک دارم؛ می‌توانی ادغامش کنی.", usage: "LGTM مخفف Looks good to me است؛ رایج در تأیید PR. feel free to merge یعنی کامنت باقی‌مانده الزامی نیست." },
+        { category: "تأیید و توضیح PR", register: "written", english: "Approving with a couple of non-blocking suggestions.", pronunciation: "اَپرووینگ ویت اَ کاپِل آو نان‌بلاکینگ سَجِسچِنز.", translation: "تأیید می‌کنم، با چند پیشنهاد غیرالزامی.", usage: "وقتی PR را approve می‌کنی ولی هنوز ایدهٔ بهبود داری؛ نویسنده می‌داند منتظر تو نماند." },
+        { category: "تأیید و توضیح PR", register: "written", english: "This PR replaces the O(n × window) rolling mean with an O(n) version.", pronunciation: "دیس پی‌آر ریپلِیسِز دی اُو اِن تایمز ویندو رولینگ مین ویت اَن اُو اِن وِرژن.", translation: "این PR میانگین متحرک با هزینهٔ O(n × window) را با نسخهٔ O(n) جایگزین می‌کند.", usage: "جملهٔ اول توضیح PR: در یک جمله بگو چه چیزی عوض شد؛ چرا و چطور آزمودی را در خط‌های بعد بیاور." }
+      ],
+      mistakes: [
+        { wrong: "Change this name. It's bad.", right: "nit: could we rename this to something more descriptive, like window_sum?", note: "از نظر دستوری درست است ولی در review نامناسب است: امری خشک و قضاوت «bad» حالت دستور و تحقیر دارد. پیشنهاد بده، دلیل یا جایگزین بیاور و جزئی‌بودنش را با nit مشخص کن." },
+        { wrong: "According to me, this loop is slow.", right: "In my opinion, this loop could be slow for large windows.", note: "according to برای منبع بیرونی است (according to the docs)، نه نظر خودت. برای نظر شخصی: In my opinion / I think." },
+        { wrong: "I am agree with your suggestion.", right: "I agree with your suggestion.", note: "agree فعل است، نه صفت؛ با am نمی‌آید. منفی‌اش هم I don't agree است، نه I am not agree." },
+        { wrong: "I'll push the fix until Friday.", right: "I'll push the fix by Friday.", note: "ترجمهٔ «تا جمعه». by یعنی «حداکثر تا آن زمان» (مهلت)؛ until یعنی کاری که تا آن زمان ادامه دارد: I'll be on leave until Friday." },
+        { wrong: "Why you didn't add a test?", right: "Is there a reason we don't have a test for this case?", note: "دو مشکل: در سؤال، فعل کمکی قبل از فاعل می‌آید (Why didn't you…?)؛ و حتی شکل درستش در review حالت بازخواست دارد. سؤال را دربارهٔ کد بپرس، نه دربارهٔ آدم." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: بررسی PR میانگین متحرک",
+          kind: "meeting",
+          lines: [
+            { speaker: "Reviewer", english: "Thanks for the PR. Overall it looks good. What do you think about using a running sum instead of slicing the list each time?", persian: "ممنون بابت PR. در کل خوب است. نظرت دربارهٔ استفاده از جمع پیوسته به‌جای برش‌زدن فهرست در هر قدم چیست؟" },
+            { speaker: "Developer", english: "Good idea. That would make it O(n). Should I keep the naive version too?", persian: "ایدهٔ خوبی است. این‌طوری O(n) می‌شود. نسخهٔ ساده را هم نگه دارم؟" },
+            { speaker: "Reviewer", english: "Yes, please keep it as the reference. I'd suggest a test that compares both outputs on the same input.", persian: "بله، لطفاً به‌عنوان مرجع نگهش دار. پیشنهاد می‌کنم یک تست بنویسی که خروجی هر دو را روی یک ورودی مقایسه کند." },
+            { speaker: "Developer", english: "Makes sense. Could you help me understand how exact the comparison should be? Floating-point sums can differ slightly.", persian: "منطقی است. ممکن است کمکم کنی بفهمم مقایسه چقدر باید دقیق باشد؟ جمع اعشاری ممکن است کمی فرق کند." },
+            { speaker: "Reviewer", english: "Good point. Compare with a small tolerance, not exact equality.", persian: "نکتهٔ خوبی است. با یک تلورانس کوچک مقایسه کن، نه برابری دقیق." },
+            { speaker: "Developer", english: "Got it. I'll push the changes by tomorrow and add the benchmark results to the PR description.", persian: "فهمیدم. تا فردا تغییرات را push می‌کنم و نتایج benchmark را به توضیح PR اضافه می‌کنم." }
+          ]
+        },
+        {
+          title: "کامنت‌های PR: رفت‌وبرگشت review",
+          kind: "message",
+          lines: [
+            { speaker: "Reviewer", english: "Blocking: for window == len(values), the fast version returns an empty list, but the naive one returns one value. Could you add a test for this case?", persian: "الزامی: وقتی window برابر طول values است، نسخهٔ سریع فهرست خالی برمی‌گرداند ولی نسخهٔ ساده یک مقدار. ممکن است برای این حالت تست اضافه کنی؟" },
+            { speaker: "Developer", english: "Good catch, thanks! It was an off-by-one error in the loop range. Fixed in the latest commit, and I added the test.", persian: "خوب متوجه شدی، ممنون! خطای یکی‌کم‌وزیاد در بازهٔ حلقه بود. در آخرین commit درستش کردم و تست را اضافه کردم." },
+            { speaker: "Reviewer", english: "nit: acc could be window_sum for readability. Not blocking.", persian: "نکتهٔ جزئی: برای خوانایی، acc می‌تواند window_sum باشد. الزامی نیست." },
+            { speaker: "Developer", english: "That's a fair point. Renamed.", persian: "نکتهٔ منصفانه‌ای است. نامش را عوض کردم." },
+            { speaker: "Reviewer", english: "LGTM! Approving. Feel free to merge.", persian: "به نظرم خوب است! تأیید می‌کنم. می‌توانی ادغامش کنی." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [1, 3, 5, 8, 12],
+        fillBlanks: [
+          { sentence: "Good ___, thanks! Fixed in the latest commit.", options: ["catch", "find", "look"], answer: "catch", note: "عبارت ثابت Good catch برای تشکر از کسی که ایرادی را پیدا کرده." },
+          { sentence: "I ___ with your suggestion.", options: ["agree", "am agree", "am agreeing"], answer: "agree", note: "agree فعل است و با am نمی‌آید." },
+          { sentence: "I'll push the fix ___ Friday.", options: ["by", "until", "to"], answer: "by", note: "برای مهلت انجام کار: by Friday." },
+          { sentence: "What do you think ___ using a running sum here?", options: ["about", "on", "to"], answer: "about", note: "What do you think about…? برای پرسیدن نظر دربارهٔ یک پیشنهاد." }
+        ],
+        rewrite: [
+          { prompt: "این کامنت review را محترمانه و سازنده کن:", source: "This is wrong. Fix it.", model: "Blocking: I think this returns a different result for the last window. Could you add a test that compares it with the naive version?" },
+          { prompt: "این پاسخ به بازبین را حرفه‌ای کن و مخالفتت را با دلیل بگو:", source: "No, I won't change it. My way is fine.", model: "I see your point, but I'd prefer to keep it as is, because it matches the reference output and the tests pass. Happy to jump on a quick call if that's easier." }
+        ],
+        translate: [
+          { persian: "نکتهٔ جزئی: می‌شود این را در یک تابع کمکی جدا کنیم؟", model: "nit: could we extract this into a helper function?" },
+          { persian: "ممکن است کمکم کنی بفهمم چرا این بررسی لازم است؟", model: "Could you help me understand why this check is needed?" },
+          { persian: "تأیید می‌کنم، با چند پیشنهاد غیرالزامی.", model: "Approving with a couple of non-blocking suggestions." }
+        ],
+        speaking: "فرض کن در جلسه، PR هم‌تیمی‌ات را بررسی می‌کنی. در ۶۰ ثانیه، با صدای بلند: اول یک نکتهٔ مثبت بگو، بعد یک پیشنهاد با What do you think about… بده، یک تغییر الزامی را با دلیل فنی توضیح بده، و یک سؤال با Could you help me understand… بپرس. سپس نقش را عوض کن و به همین بازخورد یک بار موافق (That's a fair point) و یک بار مخالف ولی محترمانه (I see your point, but…) جواب بده.",
+        production: {
+          task: "در تمرین فنی این هفته (درس ۹ Quant) تابع rolling_mean_fast را می‌نویسی. یک توضیح PR کوتاه (۴ تا ۶ جمله) بنویس: چه چیزی عوض شد، چرا، چطور درستی آن را آزمودی و benchmark روی چه ورودی‌ای و چه دستگاهی اجرا شد. سپس یک کامنت review برای همین PR بنویس که یک پیشنهاد غیرالزامی (nit) دارد.",
+          link: "../../quant-developer/lessons/09-performance/README.md",
+          linkLabel: "درس ۹ مسیر Quant: کارایی و مقیاس‌پذیری",
+          model: "This PR adds rolling_mean_fast, an O(n) version of the rolling mean that uses a running sum instead of re-summing each window. The naive version is unchanged and stays as the reference. Tests compare both outputs with a small tolerance, including the cases window == len(values) and invalid windows. I ran python3 -m exercises.week09_performance (size=20,000, window=50) on my laptop; the output is pasted below, and timings will vary by machine. Review comment: nit: could we rename acc to window_sum for readability? Not blocking. LGTM otherwise."
+        }
+      }
+    };
+  </script>
+  <script src="../assets/lesson.js"></script>
+</body>
+</html>

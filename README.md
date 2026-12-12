@@ -8,7 +8,7 @@
 
 ### ۱. انگلیسی کاری
 
-- [فهرست ۱۰ درس انگلیسی کاری](./english/README.md) — از مکالمهٔ روزمره تا گزارش فنی و ارائهٔ پروژه.
+- [فهرست ۱۱ درس انگلیسی کاری](./english/README.md) — از مکالمهٔ روزمره تا گزارش فنی و ارائهٔ پروژه.
 - [درس ۱: انگلیسی محاوره‌ای در محیط کار](./english/01-workplace-english/index.html)
 - [درس ۲: انگلیسی کاری برای Quant Developer](./english/02-quant-developer/index.html)
 
@@ -28,7 +28,7 @@ Training with AI/
 │   ├── assets/
 │   ├── 01-workplace-english/
 │   ├── 02-quant-developer/
-│   └── 03 ... 10/
+│   └── 03 ... 11/
 └── quant-developer/
     ├── README.md
     └── lessons/

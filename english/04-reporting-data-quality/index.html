@@ -3,36 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۴ انگلیسی کاری: گزارش دقیق مشکل‌های کیفیت داده (فاصله، تکراری، مقدار نامعتبر، منطقهٔ زمانی) بدون حدس‌زدن دربارهٔ علت.">
   <title>درس ۴ انگلیسی کاری | گزارش کیفیت داده</title>
   <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
   <header class="hero"><div class="page">
-    <div class="eyebrow">انگلیسی کاری · درس ۴</div>
+    <div class="eyebrow">انگلیسی کاری · درس ۴ · هفتهٔ ۳</div>
     <h1>مشکل داده را دقیق گزارش کن</h1>
-    <p>تمرین گزارش‌دادن دادهٔ گمشده، تکراری یا نامرتب، بدون حدس‌زدن دربارهٔ علت.</p>
-    <a href="../03-clarifying-requirements/index.html">← درس قبل: شفاف‌کردن نیازمندی</a>
-  </div></header>
-  <main class="page">
-    <section class="intro"><strong>الگوی گزارش</strong><p>چه چیزی پیدا شد؟ کجا و چه زمانی؟ چه اثری دارد؟ گام بعدی چیست؟ تا وقتی علت را تأیید نکرده‌ای، آن را به‌عنوان واقعیت بیان نکن.</p></section>
-    <h2>عبارت‌های کلیدی</h2>
-    <div class="phrase-grid">
-      <article class="phrase"><p class="en" lang="en">We found duplicate timestamps in the feed.</p><p class="pronunciation">وی فاوند دوپلیکِیت تایم‌اِستَمپس این دِ فید.</p><p class="translation">در جریان داده timestamp تکراری پیدا کردیم.</p><p class="usage">گزارش یک مشاهدهٔ مشخص.</p></article>
-      <article class="phrase"><p class="en" lang="en">There is a gap between 10:00 and 10:05.</p><p class="pronunciation">ذِر ایز اَ گَپ بِتوین تِن اَند تِن زیرو فایو.</p><p class="translation">بین ۱۰:۰۰ و ۱۰:۰۵ یک فاصله در داده هست.</p><p class="usage">بیان بازهٔ زمانی دقیق مشکل.</p></article>
-      <article class="phrase"><p class="en" lang="en">Some records are missing the closing price.</p><p class="pronunciation">سام رِکوردز آر میسینگ دِ کلوزینگ پرایس.</p><p class="translation">قیمت پایانی در بعضی رکوردها وجود ندارد.</p><p class="usage">توصیف فیلد ناقص.</p></article>
-      <article class="phrase"><p class="en" lang="en">The timestamps are out of order.</p><p class="pronunciation">دِ تایم‌اِستَمپس آر آوت آو اُردِر.</p><p class="translation">ترتیب timestampها به‌هم‌ریخته است.</p><p class="usage">گزارش نقض ترتیب زمانی.</p></article>
-      <article class="phrase"><p class="en" lang="en">I've added a validation check for this case.</p><p class="pronunciation">آیو اَدِد اَ وَلیدِیشن چِک فور دیس کِیس.</p><p class="translation">برای این حالت یک بررسی اعتبارسنجی اضافه کرده‌ام.</p><p class="usage">گفتن اقدام فنی انجام‌شده.</p></article>
-      <article class="phrase"><p class="en" lang="en">The issue affects only one data source.</p><p class="pronunciation">دی ایشو اَفِکتس اونلی وان دِیتا سورس.</p><p class="translation">این مشکل فقط روی یک منبع داده اثر می‌گذارد.</p><p class="usage">محدودکردن دامنهٔ اثر با شواهد.</p></article>
+    <p>یاد می‌گیری فاصلهٔ زمانی، ردیف تکراری، مقدار نامعتبر و منطقهٔ زمانی نامشخص را با شمارهٔ ردیف و دامنهٔ اثر گزارش کنی، بدون اینکه دربارهٔ علت حدس بزنی.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: مقدماتی تا متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۵ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-    <section class="dialogue"><h2>گفت‌وگوی نمونه</h2>
-      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">We found duplicate timestamps in one feed.</span><p>در یکی از جریان‌های داده timestamp تکراری پیدا کردیم.</p></div>
-      <div class="dialogue-line"><span class="speaker">Researcher</span><span class="en" lang="en">Does it affect the full dataset?</span><p>روی کل مجموعه‌داده اثر دارد؟</p></div>
-      <div class="dialogue-line"><span class="speaker">Developer</span><span class="en" lang="en">So far, it affects only the records from Monday.</span><p>تا اینجا، فقط روی رکوردهای روز دوشنبه اثر داشته است.</p></div>
+  </div></header>
+
+  <main class="page">
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>مشکل داده را مشخص گزارش کنی: چه چیزی، کجا (ردیف یا بازهٔ زمانی) و از چه زمانی.</li>
+        <li>دامنهٔ اثر را بدون اغراق بگویی و علتی را که هنوز تأیید نشده، به‌عنوان واقعیت بیان نکنی.</li>
+        <li>گزارش را با گام بعدی روشن تمام کنی، هم در جلسه و هم در پیام Slack.</li>
+      </ul>
     </section>
-    <section class="practice"><h2>تمرین</h2><ol><li>یک گزارش دو جمله‌ای بساز: یک فاصلهٔ ۵ دقیقه‌ای پیدا شده و هنوز علت مشخص نیست.</li><li>از <span dir="ltr">so far</span> برای نشان‌دادن محدودبودن نتیجهٔ فعلی استفاده کن.</li></ol><details><summary>پاسخ پیشنهادی</summary><p dir="ltr">There is a five-minute gap in the feed. We haven't confirmed the cause yet.</p><p dir="ltr">So far, the issue affects one source.</p></details></section>
-    <nav class="nav"><a href="../03-clarifying-requirements/index.html">← درس قبل</a><a href="../05-explaining-statistics/index.html">درس بعدی: توضیح آمار و معیارها ←</a></nav>
+
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
+
+    <nav class="nav">
+      <a href="../03-clarifying-requirements/index.html">→ درس قبل: روشن‌کردن نیازمندی</a>
+      <a href="../05-explaining-statistics/index.html">درس بعد: توضیح آمار و معیارها ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">گزارش دقیق از مشاهده‌ها؛ علت را فقط پس از بررسی تأیید کن.</footer>
+  <footer class="page">یک مشکل واقعی از خروجی اعتبارسنج خودت را با الگوی «چه، کجا، چه اثری، گام بعدی» گزارش کن؛ علت را فقط بعد از بررسی بگو.</footer>
+
+  <script>
+    window.LESSON = {
+      number: 4,
+      vocabulary: [
+        { en: "gap", fa: "فاصلهٔ زمانی در داده" },
+        { en: "duplicate", fa: "رکورد تکراری" },
+        { en: "missing value", fa: "مقدار گمشده" },
+        { en: "outlier", fa: "دادهٔ پرت" },
+        { en: "timezone offset", fa: "اختلاف منطقهٔ زمانی (مثل +03:30)" },
+        { en: "root cause", fa: "علت اصلی" },
+        { en: "data validation", fa: "اعتبارسنجی داده" }
+      ],
+      phrases: [
+        { category: "گزارش مشاهده", register: "casual", english: "Heads-up: I'm seeing duplicate timestamps in the feed.", pronunciation: "هِدز‌آپ: آیم سیینگ دوپلیکِت تایم‌اِستَمپس این دِ فید.", translation: "یک خبر کوتاه: در جریان داده timestamp تکراری می‌بینم.", usage: "Heads-up برای خبردادن سریع در Slack یا stand-up است، وقتی هنوز همه‌چیز را بررسی نکرده‌ای؛ غیررسمی ولی حرفه‌ای." },
+        { category: "گزارش مشاهده", register: "formal", english: "There's a five-minute gap between 10:00 and 10:05 UTC.", pronunciation: "ذِرز اَ فایو‌مینِت گَپ بِتوین تِن اُکلاک اَند تِن اُ فایو یو‌تی‌سی.", translation: "بین ساعت ۱۰:۰۰ و ۱۰:۰۵ به وقت UTC یک فاصلهٔ پنج‌دقیقه‌ای هست.", usage: "بازهٔ دقیق و منطقهٔ زمانی را بگو تا کسی مجبور به حدس نشود. five-minute صفت است، پس s نمی‌گیرد." },
+        { category: "گزارش مشاهده", register: "formal", english: "Row 12 is missing the closing price.", pronunciation: "رُو توِلو ایز میسینگ دِ کلوزینگ پرایس.", translation: "ردیف ۱۲ قیمت پایانی ندارد.", usage: "با شمارهٔ ردیف، دیگران می‌توانند مشکل را بازتولید کنند. ساختار X is missing Y یعنی «X فاقد Y است»." },
+        { category: "گزارش مشاهده", register: "casual", english: "The volume on row 8 is negative, which shouldn't be possible.", pronunciation: "دِ وال‌یوم آن رُو اِیت ایز نِگِتیو، ویچ شودِنت بی پاسِبِل.", translation: "حجم در ردیف ۸ منفی است، که اصلاً نباید ممکن باشد.", usage: "وقتی مقداری قاعدهٔ قرارداد داده را نقض می‌کند. فقط مشاهده را می‌گویی، نه اینکه چه کسی مقصر است." },
+        { category: "گزارش مشاهده", register: "formal", english: "On row 10, the high is below the low, so the bar is inconsistent.", pronunciation: "آن رُو تِن، دِ های ایز بیلُو دِ لُو، سو دِ بار ایز اینکِنسیستِنت.", translation: "در ردیف ۱۰، high پایین‌تر از low است، پس این کندل ناسازگار است.", usage: "توصیف نقض قاعدهٔ OHLC. در تیم‌های Quant به هر کندل معمولاً bar می‌گویند." },
+        { category: "گزارش مشاهده", register: "written", english: "The timestamp on row 4 has no timezone offset, so I can't convert it to UTC reliably.", pronunciation: "دِ تایم‌اِستَمپ آن رُو فور هَز نُو تایم‌زون آفسِت، سو آی کَنت کِنوِرت ایت تو یو‌تی‌سی ریلایِبلی.", translation: "timestamp ردیف ۴ اختلاف منطقهٔ زمانی ندارد، پس نمی‌توانم آن را با اطمینان به UTC تبدیل کنم.", usage: "در گزارش نوشتاری، هم مشکل و هم پیامدش را بنویس؛ reliably نشان می‌دهد چرا حدس‌زدن منطقهٔ زمانی خطرناک است." },
+        { category: "دامنهٔ اثر", register: "formal", english: "So far, it only affects one source.", pronunciation: "سو فار، ایت اونلی اَفِکتس وان سورس.", translation: "تا اینجا فقط روی یک منبع اثر گذاشته است.", usage: "So far نشان می‌دهد بررسی هنوز کامل نیست؛ دامنه را محدود می‌کنی بی‌آنکه ادعای قطعی کنی." },
+        { category: "دامنهٔ اثر", register: "written", english: "About 3% of the rows are affected (52 out of 1,740).", pronunciation: "اَباوت تری پِرسِنت آو دِ رُوز آر اَفِکتِد، فیفتی‌تو آوت آو وان ثاوزِند سِوِن هاندرِد فورتی.", translation: "حدود ۳٪ از ردیف‌ها درگیرند (۵۲ از ۱۷۴۰).", usage: "در گزارش نوشتاری هم درصد و هم عدد خام را بده تا خواننده اندازهٔ واقعی مشکل را بفهمد." },
+        { category: "دامنهٔ اثر", register: "formal", english: "This could affect the daily returns for that week.", pronunciation: "دیس کود اَفِکت دِ دِیلی ریتِرنز فور دَت ویک.", translation: "این ممکن است روی بازده روزانهٔ آن هفته اثر بگذارد.", usage: "اثر احتمالی روی محاسبه‌های بعدی را بگو؛ could یعنی احتمال، نه قطعیت." },
+        { category: "علت را حدس نزن", register: "formal", english: "We haven't confirmed the cause yet.", pronunciation: "وی هَوِنت کِنفِرمد دِ کاز یِت.", translation: "هنوز علت را تأیید نکرده‌ایم.", usage: "جملهٔ کلیدی این درس: وقتی کسی می‌پرسد «چرا؟» و هنوز شواهد کافی نداری." },
+        { category: "علت را حدس نزن", register: "formal", english: "It might be a market holiday, but I need to check.", pronunciation: "ایت مایت بی اَ مارکِت هالِدِی، بات آی نید تو چِک.", translation: "شاید تعطیلی بازار باشد، ولی باید بررسی کنم.", usage: "اگر فرضیه‌ای داری، آن را با might بگو و بلافاصله نشان بده که هنوز تأیید نشده است." },
+        { category: "علت را حدس نزن", register: "casual", english: "I don't want to guess. Let me dig into it first.", pronunciation: "آی دونت وانت تو گِس. لِت می دیگ اینتو ایت فِرست.", translation: "نمی‌خواهم حدس بزنم؛ بگذار اول دقیق بررسی‌اش کنم.", usage: "dig into یعنی عمیق بررسی‌کردن. وقتی در جلسه برای جواب فوری تحت فشار هستی، این جمله زمان می‌خرد." },
+        { category: "گام بعدی", register: "formal", english: "I've flagged the affected rows instead of dropping them.", pronunciation: "آیو فِلَگد دی اَفِکتِد رُوز اینستِد آو دراپینگ دِم.", translation: "ردیف‌های درگیر را علامت زده‌ام، به‌جای اینکه حذفشان کنم.", usage: "نشان می‌دهی دادهٔ خام را بی‌صدا تغییر نداده‌ای. flag یعنی علامت‌گذاری برای بررسی، drop یعنی حذف." },
+        { category: "گام بعدی", register: "written", english: "Next steps: confirm the source's duplicate policy and rerun the validation.", pronunciation: "نِکست اِستِپس: کِنفِرم دِ سورسِز دوپلیکِت پالِسی اَند ری‌ران دِ وَلیدِیشن.", translation: "گام‌های بعدی: سیاست منبع دربارهٔ رکوردهای تکراری را تأیید کنیم و اعتبارسنجی را دوباره اجرا کنیم.", usage: "پایان هر گزارش نوشتاری؛ خواننده باید بداند قدم بعدی چیست و کار کجا متوقف است." },
+        { category: "گام بعدی", register: "written", english: "I'll post an update once I know more.", pronunciation: "آیل پوست اَن آپدِیت وانس آی نُو مور.", translation: "هر وقت اطلاعات بیشتری داشتم، به‌روزرسانی می‌فرستم.", usage: "پایان پیام Slack وقتی بررسی ادامه دارد. once اینجا یعنی «به محض اینکه»." }
+      ],
+      mistakes: [
+        { wrong: "Some rows are missed.", right: "Some rows are missing.", note: "missed یعنی «از دست رفته» (مثل قطار یا جلسه) یا «دلتنگ‌شده». برای چیزی که در داده وجود ندارد، missing را به‌کار ببر." },
+        { wrong: "The data has problem.", right: "There's a problem with the data.", note: "problem قابل‌شمارش است و حرف تعریف می‌خواهد (a problem). برای مشکلِ چیزی، معمولاً a problem with something گفته می‌شود." },
+        { wrong: "There is a gap between 10:00 until 10:05.", right: "There is a gap between 10:00 and 10:05.", note: "«از … تا» در فارسی دو ساختار جدا در انگلیسی دارد: between … and یا from … to (until). آن‌ها را با هم قاطی نکن." },
+        { wrong: "This affects on the returns.", right: "This affects the returns.", note: "affect فعل متعدی است و حرف اضافه نمی‌گیرد. «روی … اثر می‌گذارد» اگر با اسم گفته شود: has an effect on the returns." },
+        { wrong: "The feed has gaps since Monday.", right: "The feed has had gaps since Monday.", note: "وقتی وضعیتی از گذشته شروع شده و هنوز ادامه دارد و با since می‌آید، از present perfect استفاده کن، نه present simple." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: گزارش نتیجهٔ اعتبارسنجی",
+          kind: "meeting",
+          lines: [
+            { speaker: "Developer", english: "Heads-up before we start: the validator found some problems in the price file.", persian: "یک خبر کوتاه قبل از شروع: اعتبارسنج چند مشکل در فایل قیمت پیدا کرده است." },
+            { speaker: "Researcher", english: "How bad is it? Can we still use the data?", persian: "چقدر جدی است؟ هنوز می‌توانیم از داده استفاده کنیم؟" },
+            { speaker: "Developer", english: "Seven of the 17 rows have at least one issue: a missing closing price, a negative volume, a duplicate timestamp, and a row that's out of order, among others.", persian: "هفت ردیف از ۱۷ ردیف دست‌کم یک مشکل دارند: از جمله یک قیمت پایانی گمشده، یک حجم منفی، یک timestamp تکراری و یک ردیف خارج از ترتیب." },
+            { speaker: "Researcher", english: "Is it the vendor? Maybe their feed was down.", persian: "مشکل از فروشندهٔ داده است؟ شاید جریان دادهٔ آن‌ها قطع بوده." },
+            { speaker: "Developer", english: "It might be, but we haven't confirmed the cause yet, and I don't want to guess. For now, I've flagged the affected rows instead of dropping them.", persian: "ممکن است، ولی هنوز علت را تأیید نکرده‌ایم و نمی‌خواهم حدس بزنم. فعلاً ردیف‌های درگیر را علامت زده‌ام، به‌جای اینکه حذفشان کنم." },
+            { speaker: "Researcher", english: "Fine. Just check with me before you fill any gaps.", persian: "باشه. فقط قبل از اینکه فاصله‌ای را پر کنی، با من هماهنگ کن." },
+            { speaker: "Developer", english: "Will do. I'll post an update once I've heard back from the data provider.", persian: "حتماً. به محض اینکه از تأمین‌کنندهٔ داده جواب گرفتم، به‌روزرسانی می‌فرستم." }
+          ]
+        },
+        {
+          title: "پیام Slack: گزارش مکتوب کیفیت داده",
+          kind: "message",
+          lines: [
+            { speaker: "Developer", english: "Hi team, data-quality update on prices_dirty.csv: row 4 has no timezone offset, row 8 has a negative volume, and row 14 duplicates the timestamp on row 13. We haven't confirmed the cause yet. The affected rows are flagged, not dropped.", persian: "سلام به همه، گزارش کیفیت داده دربارهٔ prices_dirty.csv: ردیف ۴ اختلاف منطقهٔ زمانی ندارد، ردیف ۸ حجم منفی دارد، و timestamp ردیف ۱۴ تکرار ردیف ۱۳ است. هنوز علت را تأیید نکرده‌ایم. ردیف‌های درگیر علامت خورده‌اند، نه حذف شده‌اند." },
+            { speaker: "Researcher", english: "Thanks. Does this affect the weekly returns?", persian: "ممنون. این روی بازده هفتگی اثر دارد؟" },
+            { speaker: "Developer", english: "It could affect the week of January 8 to 14. Next steps: confirm the source's duplicate policy and rerun the validation. I'll post an update by tomorrow.", persian: "ممکن است روی هفتهٔ ۸ تا ۱۴ ژانویه اثر بگذارد. گام‌های بعدی: سیاست منبع دربارهٔ رکوردهای تکراری را تأیید کنیم و اعتبارسنجی را دوباره اجرا کنیم. تا فردا به‌روزرسانی می‌فرستم." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [1, 6, 9, 11, 12],
+        fillBlanks: [
+          { sentence: "Some rows are ___ the closing price.", options: ["missing", "missed", "lost"], answer: "missing", note: "برای چیزی که در داده نیست: missing. missed یعنی از دست رفته (فرصت، قطار، جلسه)." },
+          { sentence: "There is a gap between 10:00 ___ 10:05.", options: ["and", "until", "to"], answer: "and", note: "ساختار ثابت: between … and. اگر until یا to می‌خواهی، از from شروع کن." },
+          { sentence: "This issue could ___ the daily returns.", options: ["affect", "affect on", "effect on"], answer: "affect", note: "affect فعل متعدی است و on نمی‌گیرد؛ effect معمولاً اسم است: an effect on." },
+          { sentence: "The feed ___ gaps since Monday.", options: ["has had", "has", "had"], answer: "has had", note: "با since و وضعیتی که هنوز ادامه دارد، present perfect لازم است." }
+        ],
+        rewrite: [
+          { prompt: "این پیام را برای کانال تیم حرفه‌ای‌تر کن و علت را حدس نزن:", source: "The vendor broke the data again. Lots of rows are garbage.", model: "We've found issues in today's vendor file: 52 rows have missing or invalid values. We haven't confirmed the cause yet. I've flagged the affected rows and I'll post an update once I know more." },
+          { prompt: "این جمله را دقیق کن: زمان، دامنهٔ اثر و گام بعدی را اضافه کن:", source: "Data is missing somewhere.", model: "There's a five-minute gap between 10:00 and 10:05 UTC. So far, it only affects one source. I'll check whether there was a trading halt before we fill anything." }
+        ],
+        translate: [
+          { persian: "هنوز علت را تأیید نکرده‌ایم، ولی ردیف‌های درگیر را علامت زده‌ام.", model: "We haven't confirmed the cause yet, but I've flagged the affected rows." },
+          { persian: "تا اینجا فقط ردیف‌های روز دوشنبه درگیرند.", model: "So far, only Monday's rows are affected." },
+          { persian: "timestamp ردیف ۴ منطقهٔ زمانی ندارد.", model: "The timestamp on row 4 has no timezone." }
+        ],
+        speaking: "فرض کن در stand-up روزانه هستی و اعتبارسنج تو در فایل قیمت یک timestamp تکراری و یک فاصلهٔ دوروزه پیدا کرده است. در ۴۵ تا ۶۰ ثانیه، با صدای بلند، گزارش بده: چه چیزی پیدا شد، کجا (شمارهٔ ردیف یا بازهٔ زمانی)، چه اثری روی محاسبه‌ها دارد، و گام بعدی چیست. دست‌کم یک بار از We haven't confirmed the cause yet و یک بار از So far استفاده کن و علت را حدس نزن.",
+        production: {
+          task: "در تمرین اجرایی این هفته (درس ۳ Quant) اعتبارسنجی می‌نویسی که مشکل‌های فایل prices_dirty.csv را با شمارهٔ ردیف گزارش می‌کند. خروجی اعتبارسنج خودت را به یک پیام Slack کوتاه (۴ تا ۵ جمله) برای پژوهشگر تیم تبدیل کن: دست‌کم سه مشکل را با شمارهٔ ردیف بگو، دامنهٔ اثر را مشخص کن، علت را حدس نزن، و گام بعدی را بنویس.",
+          link: "../../quant-developer/lessons/03-market-data/README.md",
+          linkLabel: "درس ۳ مسیر Quant: دادهٔ بازار و سری زمانی",
+          model: "Hi Sara, the validator found issues in 7 of the 17 rows in prices_dirty.csv. Row 4 has no timezone offset, row 8 has a negative volume, row 12 is missing the closing price, and row 14 duplicates the timestamp on row 13. We haven't confirmed the cause yet, so I've flagged these rows instead of dropping them. Next step: agree on a policy for duplicates and missing values before we compute returns."
+        }
+      }
+    };
+  </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>
