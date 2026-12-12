@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۳: دادهٔ بازار و سری زمانی — timestamp، دادهٔ گمشده، ترتیب و کیفیت داده.">
+  <title>درس ۳: دادهٔ بازار و سری زمانی | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۳ · هفتهٔ ۳</div>
+      <h1>دادهٔ بازار و سری زمانی</h1>
+      <p>timestamp، دادهٔ گمشده، ترتیب و کیفیت داده.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف‌ها</h2>
+<ul><li>تعریف قرارداد روشن برای هر ردیف داده</li><li>تشخیص زمان نامرتب یا تکراری، مقدار غیرمعتبر و منطقهٔ زمانی نامشخص</li><li>فهمیدن اینکه پرکردن خودکار فاصله‌ها می‌تواند اطلاعات تازه‌ای بسازد</li></ul>
+</section>
+<section>
+<h2>قرارداد داده</h2>
+<p>برای یک ردیف کندل نمونه، قرارداد می‌تواند شامل این موارد باشد:</p>
+<ul><li><code>timestamp</code>: زمان شروع یا پایان بازه؛ قرارداد باید یکی را مشخص کند.</li><li><code>open</code>, <code>high</code>, <code>low</code>, <code>close</code>: عددهای متناهی و مثبت.</li><li><code>volume</code>: عدد متناهی و نامنفی.</li><li>منطقهٔ زمانی: ترجیحاً مشخص و نرمال‌شده به UTC.</li></ul>
+<p>قواعد سازگاری کندل: <code>low &lt;= open &lt;= high</code>، <code>low &lt;= close &lt;= high</code> و <code>low &lt;= high</code>. دادهٔ خام را قبل از تغییر حفظ کن تا تبدیل‌ها قابل ردیابی باشند.</p>
+</section>
+<section>
+<h2>زمان و ترتیب</h2>
+<ul><li>timestamp تکراری را بی‌صدا حذف نکن؛ ابتدا منبع و سیاست حل تعارض را مشخص کن.</li><li>فاصلهٔ زمانی می‌تواند تعطیلی بازار یا دادهٔ ازدست‌رفته باشد؛ علت را از روی فاصله به‌تنهایی حدس نزن.</li><li>forward-fill قیمت ممکن است برای بعضی تحلیل‌ها مجاز و برای بعضی دیگر گمراه‌کننده باشد. سیاست باید وابسته به مسئله و مستند باشد.</li><li>برای سهام، رویدادهایی مانند تقسیم سهم می‌توانند مقایسهٔ قیمت خام را مخدوش کنند؛ تعدیل داده باید منبع و روش مشخص داشته باشد.</li></ul>
+</section>
+<section>
+<h2>مثال: بررسی ردیف‌های مرتب</h2>
+<p>این مثال ورودی‌ای را فرض می‌کند که هر عضو آن dict است و timestamp آن از نوع <code>datetime</code> قابل‌مقایسه است:</p>
+<pre><code class="language-python">from datetime import datetime
+import math
+
+def validate_rows(rows):
+    previous_timestamp = None
+
+    for row in rows:
+        timestamp = row.get("timestamp")
+        close = row.get("close")
+
+        if not isinstance(timestamp, datetime):
+            raise ValueError("Timestamp must be a datetime")
+        if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+            raise ValueError("Timestamp must include a timezone")
+        if not isinstance(close, (int, float)):
+            raise ValueError("Close must be numeric")
+        if not math.isfinite(close) or close &lt;= 0:
+            raise ValueError("Close must be finite and positive")
+        if previous_timestamp is not None and timestamp &lt;= previous_timestamp:
+            raise ValueError("Timestamps must be strictly increasing")
+
+        previous_timestamp = timestamp</code></pre>
+<p>این تابع ترتیب را بررسی می‌کند؛ تبدیل منطقهٔ زمانی به UTC باید سیاست جداگانه و روشن داشته باشد.</p>
+</section>
+<section>
+<h2>تمرین</h2>
+<ol><li>چه تفاوتی بین «دادهٔ گمشده» و «قیمت بدون تغییر» وجود دارد؟</li><li>دو timestamp یکسان دریافت کردی. چه اطلاعاتی لازم است تا تصمیم بگیری کدام رکورد را نگه داری؟</li><li>شرط بررسی <code>volume &gt;= 0</code> را به اعتبارسنج اضافه کن.</li></ol>
+<details><summary>پاسخ و بررسی</summary>
+<ul><li>قیمت بدون تغییر یک مشاهدهٔ معتبر است؛ مقدار گمشده یعنی مشاهده در دسترس نیست. این دو را یکی فرض نکن.</li><li>منبع، زمان دریافت، تعریف رکورد و قاعدهٔ تقدم باید روشن شود؛ حذف تصادفی می‌تواند داده را تغییر دهد.</li><li>ابتدا <code>volume</code> را عدد متناهی بررسی کن، سپس منفی‌نبودنش را کنترل کن.</li></ul>
+</details>
+</section>
+<section>
+<h2>خروجی مورد انتظار</h2>
+<p>یک قرارداد دادهٔ یک‌صفحه‌ای بنویس: نام فیلدها، نوع و واحد، تعریف timestamp، منطقهٔ زمانی، قواعد اعتبار و سیاست برخورد با نقص‌ها.</p>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p>اعتبارسنجی را بنویس که همهٔ مشکل‌های <code>data/prices_dirty.csv</code> را با شمارهٔ ردیف گزارش کند، از جمله حجم منفی، زمان تکراری و ترتیب نامعتبر.</p>
+<ul><li>فایل تمرین: <code>exercises/week03_market_data.py</code></li><li>اجرای تست از پوشهٔ <code>quant-developer/code</code>: <code>python3 -m unittest tests.test_week03_market_data -v</code></li><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../02-python-basics/index.html">→ درس قبل: پایه‌های Python برای کار کمی</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../04-statistics-and-returns/index.html">درس بعد: ریاضی و آمار کاربردی ←</a>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

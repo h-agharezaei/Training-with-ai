@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۷: طراحی سیستم‌های پژوهشی و اجرایی — اجزای pipeline و قرارداد رابط‌ها.">
+  <title>درس ۷: طراحی سیستم‌های پژوهشی و اجرایی | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۷ · هفتهٔ ۷</div>
+      <h1>طراحی سیستم‌های پژوهشی و اجرایی</h1>
+      <p>اجزای pipeline و قرارداد رابط‌ها.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف‌ها</h2>
+<ul><li>شکستن جریان کار به اجزای دارای مسئولیت روشن</li><li>تعریف قرارداد ورودی و خروجی</li><li>تشخیص تکرار رویداد، خطا و نیاز به بازتولیدپذیری</li></ul>
+</section>
+<section>
+<h2>اجزای نمونه</h2>
+<ol><li><strong>Reader:</strong> دریافت داده از فایل یا منبع قراردادی.</li><li><strong>Validator:</strong> کنترل نوع، ترتیب، منطقهٔ زمانی و قواعد کیفیت.</li><li><strong>Transformer:</strong> تبدیل داده به نمایش استاندارد و ثبت نسخهٔ تبدیل.</li><li><strong>Research/Calculation:</strong> اجرای محاسبهٔ مشخص روی دادهٔ معتبر.</li><li><strong>Evaluation:</strong> سنجش تاریخی با ورودی، فرض و هزینهٔ مستند.</li><li><strong>Reporting/Monitoring:</strong> ثبت تنظیمات، هشدار خطا و تولید خروجی قابل‌بررسی.</li></ol>
+<p>مرز دقیق این اجزا به اندازهٔ سیستم وابسته است. در نمونهٔ آموزشی می‌توان آن‌ها را تابع‌های کوچک نگه داشت؛ در سیستم بزرگ‌تر ممکن است فرایندها یا سرویس‌های جدا باشند.</p>
+</section>
+<section>
+<h2>قراردادهای مهم</h2>
+<ul><li>نوع، واحد، منطقهٔ زمانی و ترتیب داده</li><li>شناسهٔ نسخه یا منبع داده</li><li>رفتار در برابر پیام تکراری و ورودی نامعتبر</li><li>قالب خطا و اینکه چه کسی مسئول رسیدگی است</li><li>شناسهٔ اجرا، تنظیمات و نسخهٔ کد برای بازتولید</li></ul>
+</section>
+<section>
+<h2>ایدهٔ idempotency</h2>
+<p>اگر یک رویداد دوبار برسد، سیستم باید رفتار تعریف‌شده داشته باشد. برای نمونه، شناسهٔ یکتای رویداد می‌تواند کمک کند تکرار شناسایی شود؛ اما سیاست حذف یا ثبت آن را باید متناسب با سامانه تعیین کرد.</p>
+</section>
+<section>
+<h2>مثال مفهومی</h2>
+<pre><code class="language-python">def run_batch(raw_rows, validate, transform, calculate):
+    valid_rows = validate(raw_rows)
+    normalized_rows = transform(valid_rows)
+    return calculate(normalized_rows)</code></pre>
+<p>این تابع فقط ترتیب مسئولیت‌ها را نشان می‌دهد. در کد واقعی، قرارداد هر تابع، نوع خطاها، لاگ و اطلاعات نسخه باید مستند و آزموده شود.</p>
+</section>
+<section>
+<h2>تمرین</h2>
+<ol><li>برای یک جزء به نام <code>Validator</code> ورودی، خروجی و دو خطای مورد انتظار را بنویس.</li><li>اگر یک رویداد دوبار رسید، چه اطلاعاتی برای تشخیص تکرار لازم است؟</li><li>چرا ثبت شناسهٔ اجرا برای مقایسهٔ نتایج مفید است؟</li></ol>
+<details><summary>پاسخ پیشنهادی</summary>
+<ol><li>ورودی: ردیف‌های خام؛ خروجی: ردیف‌های معتبر؛ خطاها: timestamp نامعتبر و قیمت غیرمثبت.</li><li>دست‌کم شناسهٔ پایدار رویداد یا قاعدهٔ یکتایی مستند لازم است.</li><li>نسخهٔ داده، تنظیمات و کد را به نتیجه پیوند می‌دهد و بازتولید را آسان می‌کند.</li></ol>
+</details>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p>این هفته کد جدیدی نمی‌نویسی. فایل <code>exercises/week10_pipeline.py</code> را باز کن و برای هر گام آن (خواندن، اعتبارسنجی، محاسبه، گزارش) ورودی، خروجی و خطای ممکن را بنویس. همین طراحی را در هفتهٔ ۱۰ پیاده می‌کنی.</p>
+<ul><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../06-risk-and-evaluation/index.html">→ درس قبل: معیارهای ریسک و ارزیابی</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../08-testing-and-operations/index.html">درس بعد: آزمون‌پذیری و عملیات ←</a>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

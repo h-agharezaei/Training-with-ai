@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۱۰: پروژهٔ پایانی آموزشی — pipeline نمونه برای اعتبارسنجی و تحلیل تاریخی.">
+  <title>درس ۱۰: پروژهٔ پایانی آموزشی | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۱۰ · هفتهٔ ۱۰</div>
+      <h1>پروژهٔ پایانی آموزشی</h1>
+      <p>pipeline نمونه برای اعتبارسنجی و تحلیل تاریخی.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف پروژه</h2>
+<p>یک pipeline کوچک و قابل‌بازتولید برای خواندن، اعتبارسنجی و خلاصه‌کردن دادهٔ ساختگی بساز. پروژه قرار نیست سیگنال معاملاتی یا توصیهٔ سرمایه‌گذاری تولید کند.</p>
+</section>
+<section>
+<h2>ورودی نمونه</h2>
+<p>برای هر ردیف یک timestamp آگاه از منطقهٔ زمانی، قیمت پایانی مثبت و شناسهٔ منبع داشته باش. می‌توانی چند ده ردیف ساختگی بسازی؛ از دادهٔ شخصی یا منبع زنده لازم نیست.</p>
+</section>
+<section>
+<h2>نیازمندی‌ها</h2>
+<ol><li>قرارداد ورودی و منطقهٔ زمانی را مستند کن.</li><li>ردیف‌های ناقص، قیمت نامعتبر، زمان تکراری و ترتیب نامعتبر را تشخیص بده.</li><li>خطای داده را صریح گزارش کن؛ مقدار نامعتبر را بی‌صدا حذف نکن.</li><li>بازده سادهٔ پیاپی و میانگین/انحراف معیار توصیفی را محاسبه کن.</li><li>روش و محدودیت محاسبه را در README پروژه توضیح بده.</li><li>آزمون‌های واحد برای مسیر معتبر و ورودی‌های مرزی بنویس.</li><li>شناسهٔ اجرا و تنظیمات را در گزارش ثبت کن تا خروجی قابل بازتولید باشد.</li><li>یک benchmark کوچک بگیر، فقط اگر دادهٔ کافی برای معنی‌دار بودنش داری.</li></ol>
+</section>
+<section>
+<h2>ساختار پیشنهادی</h2>
+<pre><code class="language-text">sample-pipeline/
+├── README.md
+├── src/
+│   ├── validation.py
+│   ├── returns.py
+│   └── reporting.py
+└── tests/
+    ├── test_validation.py
+    └── test_returns.py</code></pre>
+<p>این فقط یک پیشنهاد برای جداکردن مسئولیت‌هاست؛ برای پروژهٔ کوچک، تعداد فایل‌های کمتر هم قابل‌قبول است.</p>
+</section>
+<section>
+<h2>چک‌لیست تحویل</h2>
+<ul class="checklist"><li>قرارداد داده و واحدها نوشته شده‌اند.</li><li>دادهٔ خالی، نامرتب، تکراری و قیمت نامعتبر آزموده شده‌اند.</li><li>فرمول‌ها و مخرج آماری مستند شده‌اند.</li><li>تست‌ها بدون دسترسی به شبکه اجرا می‌شوند.</li><li>خطاها قابل‌فهم و بدون success-shaped fallback هستند.</li><li>نتیجه همراه با تنظیمات و محدودیت‌ها ارائه می‌شود.</li><li>ادعای عملکرد آینده یا سودآوری مطرح نشده است.</li></ul>
+</section>
+<section>
+<h2>خودارزیابی</h2>
+<p>برای هر مورد از ۰ تا ۲ امتیاز بده: قرارداد داده، صحت محاسبه، آزمون‌ها، بازتولید، توضیح محدودیت. صفر یعنی انجام نشده، یک یعنی ناقص و دو یعنی مستند و آزموده. اگر در یک مورد صفر گرفتی، پیش از افزودن ویژگی جدید همان بخش را تکمیل کن.</p>
+</section>
+<section>
+<h2>ارائهٔ نهایی</h2>
+<p>در دو دقیقه توضیح بده: مسئله چیست، داده چگونه بررسی می‌شود، چه محاسبه‌ای انجام می‌شود، چه تستی نوشته‌ای، محدودیت پروژه چیست و گام بعدی چه خواهد بود. برای تمرین انگلیسی از <a href="../../../english/11-project-presentation/index.html">درس ارائهٔ پروژه</a> استفاده کن.</p>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p>pipeline پایانی را با کنار هم گذاشتن کد هفته‌های ۲ تا ۶ کامل کن و روی هر دو فایل داده اجرا کن.</p>
+<ul><li>فایل تمرین: <code>exercises/week10_pipeline.py</code></li><li>اجرای تست از پوشهٔ <code>quant-developer/code</code>: <code>python3 -m unittest tests.test_week10_pipeline -v</code></li><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../09-performance/index.html">→ درس قبل: کارایی و مقیاس‌پذیری</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

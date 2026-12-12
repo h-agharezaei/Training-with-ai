@@ -5,82 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="درس اول مسیر Quant Developer: شناخت نقش، اجزای سیستم و اعتبارسنجی سادهٔ داده با Python.">
   <title>درس ۱: نقش و نقشهٔ سیستم | Quant Developer</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #17233b;
-      --muted: #64708a;
-      --paper: #f5f7fb;
-      --line: #e2e8f2;
-      --primary: #3659d9;
-      --primary-dark: #2845b5;
-      --mint: #e7f7f1;
-      --mint-ink: #167354;
-      --shadow: 0 14px 40px rgb(34 53 94 / 8%);
-    }
-
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Tahoma, Arial, sans-serif; line-height: 1.85; }
-    button { font: inherit; cursor: pointer; }
-    .page { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
-    .hero { padding: 42px 0; background: #101b35; color: white; }
-    .eyebrow { color: #b7c5ff; font-size: .9rem; font-weight: 700; }
-    h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.4; }
-    .hero p { max-width: 720px; margin: 0; color: #d3dcf4; }
-    .hero-link { display: inline-block; margin-top: 16px; color: #dbe3ff; font-weight: 700; text-decoration: none; }
-    .hero-link:hover { text-decoration: underline; }
-    main { padding: 30px 0 56px; }
-    section { margin-top: 30px; }
-    h2 { margin: 0 0 10px; font-size: 1.4rem; }
-    h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    p { margin: 8px 0; }
-    .lead { margin-top: 0; color: var(--muted); }
-    .callout { padding: 18px 20px; border: 1px solid #d5e9e1; border-radius: 15px; background: var(--mint); color: var(--mint-ink); }
-    .callout strong { color: #115c44; }
-    .callout p { margin-bottom: 0; }
-    .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .role-card { padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: white; }
-    .role-card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
-    .pipeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
-    .step { position: relative; min-height: 120px; padding: 14px 12px; border: 1px solid var(--line); border-radius: 13px; background: white; }
-    .step-number { display: block; color: var(--primary); font-size: .8rem; font-weight: 700; }
-    .step strong { display: block; margin-top: 5px; line-height: 1.5; }
-    .step small { display: block; margin-top: 5px; color: var(--muted); line-height: 1.5; }
-    .code-card { overflow: hidden; border: 1px solid #253251; border-radius: 15px; background: #111a2e; box-shadow: var(--shadow); }
-    .code-head { padding: 10px 15px; border-bottom: 1px solid #293652; color: #cad4ee; font-size: .84rem; }
-    pre { overflow-x: auto; margin: 0; padding: 18px; color: #e3eaff; direction: ltr; font: .9rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: left; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .note { margin-top: 10px; color: var(--muted); font-size: .9rem; }
-    .exercise { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
-    .exercise ol { margin: 9px 0 0; padding-right: 22px; }
-    .exercise li { padding-right: 4px; }
-    .quiz { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); }
-    .quiz-label { color: var(--muted); font-size: .86rem; }
-    .question { margin: 8px 0 14px; font-weight: 700; }
-    .choices { display: grid; gap: 8px; }
-    .choice { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-align: right; }
-    .choice:hover:not(:disabled) { border-color: #9baeff; }
-    .choice:disabled { cursor: default; opacity: 1; }
-    .choice.correct { border-color: #8bcdb1; background: #e9f8f0; }
-    .choice.incorrect { border-color: #efb4b4; background: #fff0f0; }
-    .feedback { min-height: 28px; margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
-    .primary-button { margin-top: 4px; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; }
-    .primary-button:hover { background: var(--primary-dark); }
-    .primary-button:disabled { cursor: default; opacity: .5; }
-    .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
-    .links a { color: var(--primary); font-weight: 700; text-decoration: none; }
-    .links a:hover { text-decoration: underline; }
-    footer { padding: 18px 0 30px; color: var(--muted); font-size: .85rem; text-align: center; }
-    @media (max-width: 850px) { .pipeline { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 620px) {
-      .page { width: min(100% - 24px, 1050px); }
-      .hero { padding: 32px 0; }
-      .role-grid { grid-template-columns: 1fr; }
-      .pipeline { grid-template-columns: repeat(2, 1fr); }
-      .step { min-height: 105px; }
-    }
-  </style>
   <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
 </head>
 <body>
   <header class="hero">
@@ -188,6 +114,7 @@ def validate_bars(bars):
     </section>
 
     <nav class="links" aria-label="لینک‌های مسیر">
+      <a href="../02-python-basics/index.html">درس بعد: پایه‌های Python برای کار کمی ←</a>
       <a href="../../../README.md">نقشهٔ کلی آموزش‌ها</a>
       <a href="../../../english/02-quant-developer/index.html">تمرین انگلیسی برای Quant Developer</a>
     </nav>

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="درس ۹ انگلیسی کاری: گزارش باگ قابل‌بازتولید با Expected و Actual، گزارش وضعیت تست‌ها، پوشش موارد مرزی و CI.">
   <title>درس ۹ انگلیسی کاری | تست و گزارش باگ</title>
-  <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
 </head>
 <body>
   <header class="hero"><div class="page">
@@ -121,7 +121,7 @@
         speaking: "فرض کن در stand-up صبح باید این باگ را گزارش کنی: validate_rows دو ردیف با timestamp یکسان را گزارش نمی‌کند. در ۴۵ تا ۶۰ ثانیه، با صدای بلند بگو: مشکل چیست، چطور بازتولیدش می‌کنی، رفتار مورد انتظار و رفتار واقعی چیست، و تا کی و چطور اصلاحش می‌کنی (با by و regression test).",
         production: {
           task: "در تمرین اجرایی این هفته (درس ۸ Quant) سه تست skipشده در فایل tests/test_week08_your_tests.py را با تست واقعی جایگزین می‌کنی. یک توضیح کوتاه برای Pull Request بنویس (۳ تا ۵ جمله): هر تست چه حالتی را پوشش می‌دهد، نتیجهٔ اجرا چه بود، و چه چیزی هنوز پوشش داده نشده است. اگر یکی از تست‌ها باگی پیدا کرد، آن را با قالب Expected / Actual گزارش کن.",
-          link: "../../quant-developer/lessons/08-testing-and-operations/README.md",
+          link: "../../quant-developer/lessons/08-testing-and-operations/index.html",
           linkLabel: "درس ۸ مسیر Quant: آزمون‌پذیری و عملیات",
           model: "This PR replaces the three skipped tests in test_week08_your_tests.py. They cover a valid timestamp with a timezone, a missing timestamp (a missing_field issue on the right row number), and a repeated timestamp (a duplicate_timestamp issue). All three pass locally with python3 -m unittest tests.test_week08_your_tests -v. Not covered yet: timestamps without a timezone; I'll add that in a follow-up."
         }

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۴: ریاضی و آمار کاربردی — بازده، میانگین، واریانس و نوسان.">
+  <title>درس ۴: ریاضی و آمار کاربردی | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۴ · هفتهٔ ۴</div>
+      <h1>ریاضی و آمار کاربردی</h1>
+      <p>بازده، میانگین، واریانس و نوسان.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف‌ها</h2>
+<ul><li>محاسبه و تفسیر بازده ساده و لگاریتمی</li><li>تشخیص میانگین، واریانس و انحراف معیار</li><li>جداکردن توصیف آماری از ادعای پیش‌بینی</li></ul>
+</section>
+<section>
+<h2>بازده‌ها</h2>
+<p>برای قیمت‌های مثبت <code>P(t-1)</code> و <code>P(t)</code>:</p>
+<ul><li>بازده ساده: <code>r = P(t) / P(t-1) - 1</code></li><li>بازده لگاریتمی: <code>g = ln(P(t) / P(t-1))</code></li></ul>
+<p>بازده ساده برای محاسبهٔ تغییر درصدی مستقیم است. بازده لگاریتمی برای بعضی تحلیل‌ها مناسب است و در طول زمان جمع‌پذیر است؛ اما باید انتخاب را با هدف تحلیل هماهنگ کرد.</p>
+</section>
+<section>
+<h2>میانگین و پراکندگی</h2>
+<p>میانگین نمونه‌ایِ مقادیر <code>x</code> برابر مجموع تقسیم بر تعداد است. واریانس جمع فاصله‌های مربعی از میانگین را اندازه می‌گیرد و انحراف معیار جذر واریانس است. فرمول جامعه و نمونه مخرج‌های متفاوت (<code>n</code> در برابر <code>n-1</code>) دارند؛ مشخص کن کدام را استفاده می‌کنی.</p>
+<pre><code class="language-python">import math
+
+def describe(values):
+    if not values:
+        raise ValueError("At least one value is required")
+    mean = sum(values) / len(values)
+    population_variance = sum((x - mean) ** 2 for x in values) / len(values)
+    return mean, math.sqrt(population_variance)
+
+print(describe([0.01, -0.02, 0.03]))
+# (0.006666..., 0.020548...)</code></pre>
+<p>اینجا انحراف معیار توصیفیِ جامعهٔ دادهٔ ورودی است. آن را خودکار به نوسان سالانه تبدیل نکن. سالانه‌سازی به تناوب داده و فرض‌های آماری وابسته است.</p>
+</section>
+<section>
+<h2>دام‌های تفسیر</h2>
+<ul><li>میانگین به‌تنهایی شکل توزیع، دنباله‌های سنگین یا زیان‌های شدید را نشان نمی‌دهد.</li><li>نتیجهٔ یک نمونهٔ کوچک ناپایدار است.</li><li>بازده‌های دارای فرکانس یا واحد متفاوت را مستقیم مقایسه نکن.</li><li>هم‌بستگی به‌تنهایی رابطهٔ علت و معلولی را اثبات نمی‌کند.</li></ul>
+</section>
+<section>
+<h2>تمرین</h2>
+<ol><li>بازده سادهٔ قیمت‌های <code>100</code> و <code>105</code> را حساب کن.</li><li>میانگین <code>[0.01, -0.02, 0.03]</code> را پیدا کن.</li><li>یک جمله بنویس که محدودیت تفسیر این سه مشاهده را توضیح دهد.</li></ol>
+<details><summary>پاسخ</summary>
+<ol><li><code>105 / 100 - 1 = 0.05</code>، یعنی ۵٪.</li><li><code>(0.01 - 0.02 + 0.03) / 3 = 0.00667</code>، حدود ۰٫۶۷٪.</li><li>نمونه بسیار کوچک است؛ این میانگین توصیفی است و دربارهٔ نتیجهٔ آینده تضمینی نمی‌دهد.</li></ol>
+</details>
+</section>
+<section>
+<h2>تمرین کدنویسی</h2>
+<p>برای تابع <code>describe</code> ورودی خالی را رد کن و دو تست بنویس: یک مورد با پاسخ شناخته‌شده و یک مورد خالی. در نام متغیرها مشخص کن که واریانس محاسبه‌شده از نوع جامعه است.</p>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p><code>log_returns</code> و <code>describe</code> را با پشتیبانی از مخرج جامعه (<code>ddof=0</code>) و نمونه (<code>ddof=1</code>) بنویس.</p>
+<ul><li>فایل تمرین: <code>exercises/week04_statistics.py</code></li><li>اجرای تست از پوشهٔ <code>quant-developer/code</code>: <code>python3 -m unittest tests.test_week04_statistics -v</code></li><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../03-market-data/index.html">→ درس قبل: دادهٔ بازار و سری زمانی</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../05-backtesting/index.html">درس بعد: طراحی بک‌تست قابل‌اعتماد ←</a>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

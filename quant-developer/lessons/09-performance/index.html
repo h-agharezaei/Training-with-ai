@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۹: کارایی و مقیاس‌پذیری — profiling، bottleneck و بهینه‌سازی سنجیده.">
+  <title>درس ۹: کارایی و مقیاس‌پذیری | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۹ · هفتهٔ ۹</div>
+      <h1>کارایی و مقیاس‌پذیری</h1>
+      <p>profiling، bottleneck و بهینه‌سازی سنجیده.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف‌ها</h2>
+<ul><li>اندازه‌گیری پیش از بهینه‌سازی</li><li>تشخیص تفاوت هزینهٔ خطی و مربعی در حلقه‌ها</li><li>بررسی معاملهٔ میان زمان، حافظه و خوانایی</li></ul>
+</section>
+<section>
+<h2>اول اندازه‌گیری</h2>
+<ol><li>یک ورودی نماینده و خروجی مرجع انتخاب کن.</li><li>زمان اجرا و مصرف حافظه را روی همان محیط ثبت کن.</li><li>profiling را برای پیدا کردن بخش پرهزینه اجرا کن.</li><li>یک تغییر کوچک انجام بده.</li><li>تست‌های صحت و benchmark را دوباره اجرا کن.</li></ol>
+<p>زمان یک اجرای منفرد معیار قابل‌اتکایی نیست؛ سیستم‌عامل، cache، بار دستگاه و اندازهٔ داده نتیجه را تغییر می‌دهند. چند بار اندازه بگیر و روش را مستند کن.</p>
+</section>
+<section>
+<h2>پیچیدگی و اندازهٔ ورودی</h2>
+<p>حلقهٔ تکی معمولاً با تعداد داده رشد خطی دارد (<code>O(n)</code>). اگر برای هر عضو، کل فهرست دوباره پیمایش شود، هزینه می‌تواند مربعی شود (<code>O(n²)</code>). این فقط نشانهٔ اولیه است؛ اندازه‌گیری واقعی و دسترسی حافظه نیز مهم‌اند.</p>
+</section>
+<section>
+<h2>بهینه‌سازی با حفظ رفتار</h2>
+<ul><li>الگوریتم بهتر را پیش از دست‌کاری جزئیات بررسی کن.</li><li>برای محاسبات جدولی، vectorization ممکن است کمک کند؛ اما مصرف حافظه را هم بسنج.</li><li>cache، موازی‌سازی یا انتقال به C++ پیچیدگی عملیاتی دارند؛ فقط با شواهد نیاز اضافه‌شان کن.</li><li>بعد از هر تغییر، خروجی را با روش مرجع مقایسه کن تا سرعت بیشتر به قیمت تغییر ناخواستهٔ نتیجه تمام نشود.</li></ul>
+</section>
+<section>
+<h2>مثال benchmark کوچک</h2>
+<pre><code class="language-python">from timeit import timeit
+
+values = list(range(100_000))
+
+elapsed = timeit(
+    "sum(values)",
+    globals={"values": values},
+    number=100,
+)
+print(f"100 runs: {elapsed:.3f} seconds")</code></pre>
+<p>این فقط نمونهٔ روش سنجش است. عددها بین دستگاه‌ها قابل مقایسه نیستند مگر محیط و روش یکسان باشد.</p>
+</section>
+<section>
+<h2>تمرین</h2>
+<ol><li>تابعی را انتخاب کن که دو بار داده را پیمایش می‌کند. آیا هر دو پیمایش ضروری‌اند؟</li><li>قبل و بعد از تغییر، همان تست صحت و همان دادهٔ benchmark را اجرا کن.</li><li>در گزارش، بنویس چه چیزی تغییر کرد و روی چه ورودی‌ای اندازه‌گیری شد.</li></ol>
+<details><summary>معیار قبولی</summary>
+<p>بهینه‌سازی فقط زمانی پذیرفته است که تست‌ها بگذرند، خروجی مرجع حفظ شود و سنجش تکرارپذیر بهبود را نشان دهد.</p>
+</details>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p><code>rolling_mean_fast</code> را طوری بنویس که خروجی‌اش با نسخهٔ ساده یکسان و سرعتش بیشتر باشد. بعد با <code>python3 -m exercises.week09_performance</code> اندازه بگیر.</p>
+<ul><li>فایل تمرین: <code>exercises/week09_performance.py</code></li><li>اجرای تست از پوشهٔ <code>quant-developer/code</code>: <code>python3 -m unittest tests.test_week09_performance -v</code></li><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../08-testing-and-operations/index.html">→ درس قبل: آزمون‌پذیری و عملیات</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../10-capstone/index.html">درس بعد: پروژهٔ پایانی آموزشی ←</a>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

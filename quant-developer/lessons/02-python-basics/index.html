@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۲: پایه‌های Python برای کار کمی — توابع، ساختار داده، خطا و آزمون.">
+  <title>درس ۲: پایه‌های Python برای کار کمی | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۲ · هفتهٔ ۲</div>
+      <h1>پایه‌های Python برای کار کمی</h1>
+      <p>توابع، ساختار داده، خطا و آزمون.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف‌ها</h2>
+<ul><li>خواندن و نوشتن تابع‌های کوچک و قابل‌آزمون</li><li>استفاده از list برای سری قیمت و کنترل ورودی نامعتبر</li><li>گزارش خطا به‌جای برگرداندن نتیجهٔ گمراه‌کننده</li></ul>
+</section>
+<section>
+<h2>مفهوم‌های اصلی</h2>
+<ul><li><strong>متغیر</strong> نامی برای داده است؛ نام‌هایی مثل <code>prices</code> از <code>x</code> گویا‌ترند.</li><li><strong>list</strong> برای نگهداری ترتیب‌دار چند مقدار مناسب است؛ <strong>dict</strong> مقدارها را با کلید نام‌دار می‌کند.</li><li><strong>تابع</strong> یک کار مشخص را انجام می‌دهد و بهتر است ورودی، خروجی و خطاهایش روشن باشند.</li><li><strong>استثنا</strong> مثل <code>ValueError</code> خطا را صریح می‌کند. در این درس خطا را پنهان نمی‌کنیم و مقدار ساختگی برنمی‌گردانیم.</li><li><strong>آزمون</strong> رفتار مورد انتظار را با ورودی نمونه بررسی می‌کند.</li></ul>
+</section>
+<section>
+<h2>مثال: بازده سادهٔ پی‌درپی</h2>
+<p>برای دو قیمت مثبت، بازده ساده برابر است با:</p>
+<p><code>قیمت جدید / قیمت قبلی - 1</code></p>
+<pre><code class="language-python">import math
+
+def simple_returns(prices):
+    if len(prices) &lt; 2:
+        raise ValueError("At least two prices are required")
+
+    for price in prices:
+        if not isinstance(price, (int, float)):
+            raise ValueError("Prices must be numeric")
+        if not math.isfinite(price) or price &lt;= 0:
+            raise ValueError("Prices must be finite and positive")
+
+    return [
+        current / previous - 1
+        for previous, current in zip(prices, prices[1:])
+    ]
+
+print(simple_returns([100, 110, 99]))
+# approximately [0.1, -0.1]</code></pre>
+<p>فهرست خروجی یک مقدار کمتر از فهرست قیمت دارد، چون بازده به یک جفت قیمت نیاز دارد. اعداد نمونه فقط برای یادگیری فرمول هستند.</p>
+</section>
+<section>
+<h2>آزمون‌های کوچک</h2>
+<pre><code class="language-python">import unittest
+
+class SimpleReturnsTests(unittest.TestCase):
+    def test_calculates_consecutive_returns(self):
+        result = simple_returns([100, 110, 99])
+        self.assertAlmostEqual(result[0], 0.1)
+        self.assertAlmostEqual(result[1], -0.1)
+
+    def test_rejects_non_positive_price(self):
+        with self.assertRaises(ValueError):
+            simple_returns([100, 0])</code></pre>
+<p>در برنامهٔ واقعی، مقایسهٔ عددهای اعشاری معمولاً با تلورانس انجام می‌شود (<code>assertAlmostEqual</code>)؛ نمایش اعشاری همیشه دقیق نیست.</p>
+</section>
+<section>
+<h2>تمرین</h2>
+<ol><li>تابع را طوری تغییر بده که فهرست خالی یا یک‌قیمتی را رد کند.</li><li>ورودی‌هایی شامل رشته، صفر و <code>float("nan")</code> را آزمایش کن.</li><li>یک تست برای قیمت‌های <code>[50, 55]</code> بنویس. انتظار: بازده <code>0.1</code>.</li></ol>
+<details><summary>پاسخ و بررسی</summary>
+<ul><li>شرط <code>len(prices) &lt; 2</code> هر دو حالت خالی و یک‌قیمتی را می‌گیرد.</li><li>حلقهٔ اعتبارسنجی رشته، صفر و مقدار غیرمتناهی را رد می‌کند.</li><li>از آنجا که محاسبهٔ اعشاری است، برای تست سوم از <code>assertAlmostEqual(result[0], 0.1)</code> استفاده کن.</li></ul>
+</details>
+</section>
+<section>
+<h2>نکتهٔ طراحی</h2>
+<p>هر تابع را تا حد امکان به یک مسئولیت محدود کن. مثلاً اعتبارسنجی، محاسبه و چاپ گزارش را در سه گام جدا نگه دار؛ این کار عیب‌یابی و آزمون را آسان‌تر می‌کند.</p>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p><code>simple_returns</code> و <code>cumulative_return</code> را با اعتبارسنجی کامل بنویس.</p>
+<ul><li>فایل تمرین: <code>exercises/week02_returns.py</code></li><li>اجرای تست از پوشهٔ <code>quant-developer/code</code>: <code>python3 -m unittest tests.test_week02_returns -v</code></li><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../01-role-and-workflow/index.html">→ درس قبل: نقش و نقشهٔ یک سیستم کمی</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../03-market-data/index.html">درس بعد: دادهٔ بازار و سری زمانی ←</a>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

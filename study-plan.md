@@ -28,62 +28,62 @@
 
 - [ ] انگلیسی: [درس ۲، انگلیسی برای Quant Developer](./english/02-quant-developer/index.html).
 - [ ] انگلیسی: [درس ۳، روشن‌کردن نیازمندی](./english/03-clarifying-requirements/index.html)؛ سؤال‌پرسیدن دربارهٔ ورودی و فرض‌ها را تمرین کن.
-- [ ] فنی: [درس ۲، پایه‌های Python](./quant-developer/lessons/02-python-basics/README.md)؛ تابع بازده و تست‌هایش را اجرا یا بازنویسی کن.
+- [ ] فنی: [درس ۲، پایه‌های Python](./quant-developer/lessons/02-python-basics/index.html)؛ تابع بازده و تست‌هایش را اجرا یا بازنویسی کن.
 - [ ] مرور: یک تابع، ورودی معتبر و دو ورودی نامعتبر را توضیح بده.
 
 ### هفتهٔ ۳ — دادهٔ بازار و سری زمانی
 
 - [ ] انگلیسی: [درس ۴، گزارش کیفیت داده](./english/04-reporting-data-quality/index.html).
-- [ ] فنی: [درس ۳، دادهٔ بازار و سری زمانی](./quant-developer/lessons/03-market-data/README.md).
+- [ ] فنی: [درس ۳، دادهٔ بازار و سری زمانی](./quant-developer/lessons/03-market-data/index.html).
 - [ ] تمرین: قرارداد یک ردیف داده بنویس و زمان تکراری یا نامرتب را تشخیص بده.
 - [ ] مرور: مشکل داده را در سه جملهٔ انگلیسی گزارش کن، بدون حدس‌زدن علت.
 
 ### هفتهٔ ۴ — آمار و بازده
 
 - [ ] انگلیسی: [درس ۵، توضیح آمار و معیارها](./english/05-explaining-statistics/index.html).
-- [ ] فنی: [درس ۴، ریاضی و آمار کاربردی](./quant-developer/lessons/04-statistics-and-returns/README.md).
+- [ ] فنی: [درس ۴، ریاضی و آمار کاربردی](./quant-developer/lessons/04-statistics-and-returns/index.html).
 - [ ] تمرین: بازده ساده و میانگین یک مجموعهٔ ساختگی را دستی و با Python حساب کن.
 - [ ] مرور: یک نتیجه را همراه با بازه و محدودیت نمونه بیان کن.
 
 ### هفتهٔ ۵ — بک‌تست قابل‌اعتماد
 
 - [ ] انگلیسی: [درس ۶، فرض‌های بک‌تست](./english/06-backtest-assumptions/index.html).
-- [ ] فنی: [درس ۵، طراحی بک‌تست](./quant-developer/lessons/05-backtesting/README.md).
+- [ ] فنی: [درس ۵، طراحی بک‌تست](./quant-developer/lessons/05-backtesting/index.html).
 - [ ] تمرین: برای یک آزمون فرضی، ترتیب زمانی، تقسیم داده و هزینه‌ها را مستند کن.
 - [ ] مرور: با مثال، look-ahead bias و survivorship bias را توضیح بده.
 
 ### هفتهٔ ۶ — ارزیابی و ریسک
 
 - [ ] انگلیسی: [درس ۷، گفت‌وگو دربارهٔ ریسک](./english/07-discussing-risk/index.html).
-- [ ] فنی: [درس ۶، معیارهای ریسک و ارزیابی](./quant-developer/lessons/06-risk-and-evaluation/README.md).
+- [ ] فنی: [درس ۶، معیارهای ریسک و ارزیابی](./quant-developer/lessons/06-risk-and-evaluation/index.html).
 - [ ] تمرین: maximum drawdown دادهٔ نمونه را حساب کن و محدودیتش را بنویس.
 - [ ] مرور: نتیجه را به انگلیسی گزارش کن و روشن بگو چه چیزی از آن قابل نتیجه‌گیری نیست.
 
 ### هفتهٔ ۷ — طراحی سیستم
 
 - [ ] انگلیسی: [درس ۸، طراحی سیستم و رابط‌ها](./english/08-system-design/index.html).
-- [ ] فنی: [درس ۷، طراحی سیستم‌های پژوهشی و اجرایی](./quant-developer/lessons/07-system-design/README.md).
+- [ ] فنی: [درس ۷، طراحی سیستم‌های پژوهشی و اجرایی](./quant-developer/lessons/07-system-design/index.html).
 - [ ] تمرین: برای سه جزء یک pipeline، ورودی، خروجی و مسئولیت بنویس.
 - [ ] مرور: یک قرارداد رابط را شفاهی به انگلیسی توضیح بده.
 
 ### هفتهٔ ۸ — تست و عملیات
 
 - [ ] انگلیسی: [درس ۹، تست و گزارش باگ](./english/09-testing-and-performance/index.html).
-- [ ] فنی: [درس ۸، آزمون‌پذیری و عملیات](./quant-developer/lessons/08-testing-and-operations/README.md).
+- [ ] فنی: [درس ۸، آزمون‌پذیری و عملیات](./quant-developer/lessons/08-testing-and-operations/index.html).
 - [ ] تمرین: یک تست عادی و دو تست مرزی برای اعتبارسنجی داده بنویس.
 - [ ] مرور: یک خطا را با ورودی بازتولیدپذیر و اثرش گزارش کن.
 
 ### هفتهٔ ۹ — کارایی
 
 - [ ] انگلیسی: [درس ۱۰، Code review و بازخورد](./english/10-code-review/index.html)؛ برای تغییر بهینه‌سازی این هفته یک توضیح PR بنویس.
-- [ ] فنی: [درس ۹، کارایی و مقیاس‌پذیری](./quant-developer/lessons/09-performance/README.md).
+- [ ] فنی: [درس ۹، کارایی و مقیاس‌پذیری](./quant-developer/lessons/09-performance/index.html).
 - [ ] تمرین: یک تابع را قبل و بعد از تغییر روی ورودی یکسان اندازه بگیر.
 - [ ] مرور: توضیح بده چه چیزی بهبود یافت و چطور مطمئن شدی خروجی عوض نشده است.
 
 ### هفتهٔ ۱۰ — پروژه و ارائه
 
 - [ ] انگلیسی: [درس ۱۱، ارائهٔ پروژه](./english/11-project-presentation/index.html).
-- [ ] فنی: [درس ۱۰، پروژهٔ پایانی آموزشی](./quant-developer/lessons/10-capstone/README.md).
+- [ ] فنی: [درس ۱۰، پروژهٔ پایانی آموزشی](./quant-developer/lessons/10-capstone/index.html).
 - [ ] تمرین: pipeline آموزشی را بساز، تست کن و محدودیت‌هایش را مستند کن.
 - [ ] مرور: پروژه را در دو دقیقه به انگلیسی معرفی کن.
 
