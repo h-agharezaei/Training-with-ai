@@ -56,3 +56,10 @@ class ReturnsTests(unittest.TestCase):
 1. زمان معتبر، timestamp گمشده، و timestamp تکراری یا نامرتب.
 2. نمونه: `run_id=... row_number=... validation_failed=missing_timestamp`.
 3. تست را مستقل، سریع و قابل‌تکرار می‌کند و رفتار جزء خودمان را می‌سنجد.
+
+## تمرین اجرایی
+
+این هفته خودِ تست را می‌نویسی: سه تست `skip`شده در `tests/test_week08_your_tests.py` را با تست واقعی جایگزین کن.
+
+- اجرای تست از پوشهٔ `quant-developer/code`: `python3 -m unittest tests.test_week08_your_tests -v`
+- راهنمای کامل: [پوشهٔ کد](../../code/README.md)
