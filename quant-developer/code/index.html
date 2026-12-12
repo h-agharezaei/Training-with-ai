@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کد اجرایی مسیر Quant Developer | آموزش Quant Developer</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by tools/build_site.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی · کد اجرایی</div>
+      <h1>کد اجرایی مسیر Quant Developer</h1>
+      <a class="hero-link" href="../../index.html">← صفحهٔ اصلی</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section>
+<p>این پوشه تمرین‌های کدنویسی درس‌های ۲ تا ۱۰ را قابل‌اجرا می‌کند. فقط Python 3.10 یا جدیدتر لازم است و هیچ کتابخانهٔ بیرونی‌ای نصب نمی‌شود. تست‌ها با <code>unittest</code> خودِ Python اجرا می‌شوند و به اینترنت نیاز ندارند.</p>
+<blockquote class="callout">همهٔ داده‌ها ساختگی‌اند. خروجی‌ها آموزشی‌اند و سیگنال یا توصیهٔ معاملاتی نیستند.</blockquote>
+</section>
+<section>
+<h2>ساختار</h2>
+<pre><code class="language-text">code/
+├── data/          دادهٔ نمونه: یک فایل سالم و یک فایل با خطاهای عمدی
+├── exercises/     کد تو — تابع‌ها خالی‌اند و باید کاملشان کنی
+├── solutions/     پاسخ مرجع — اول خودت تلاش کن، بعد مقایسه کن
+└── tests/         تست‌های هر هفته؛ هم روی exercises و هم روی solutions اجرا می‌شوند</code></pre>
+</section>
+<section>
+<h2>اجرا</h2>
+<p>همهٔ دستورها را از داخل همین پوشه (<code>quant-developer/code</code>) اجرا کن.</p>
+<pre><code class="language-bash"># تست‌های یک هفته روی کد خودت (در ابتدا شکست می‌خورند — طبیعی است)
+python3 -m unittest tests.test_week02_returns -v
+
+# همهٔ تست‌ها روی کد خودت
+python3 -m unittest
+
+# همهٔ تست‌ها روی پاسخ مرجع (باید سبز باشند)
+QUANT_TARGET=solutions python3 -m unittest</code></pre>
+<p>هدف هر هفته این است که تست‌های همان هفته روی <code>exercises/</code> سبز شوند. پیام <code>NotImplementedError: week N: ...</code> یعنی هنوز آن تابع را ننوشته‌ای.</p>
+</section>
+<section>
+<h2>برنامهٔ هفتگی</h2>
+<div class="table-wrap"><table><thead><tr><th>هفته</th><th>درس</th><th>فایل تمرین</th><th>تست</th></tr></thead><tbody><tr><td>۲</td><td><a href="../lessons/02-python-basics/index.html">پایه‌های Python</a></td><td><code>exercises/week02_returns.py</code></td><td><code>tests.test_week02_returns</code></td></tr><tr><td>۳</td><td><a href="../lessons/03-market-data/index.html">دادهٔ بازار</a></td><td><code>exercises/week03_market_data.py</code></td><td><code>tests.test_week03_market_data</code></td></tr><tr><td>۴</td><td><a href="../lessons/04-statistics-and-returns/index.html">آمار و بازده</a></td><td><code>exercises/week04_statistics.py</code></td><td><code>tests.test_week04_statistics</code></td></tr><tr><td>۵</td><td><a href="../lessons/05-backtesting/index.html">بک‌تست</a></td><td><code>exercises/week05_backtest.py</code></td><td><code>tests.test_week05_backtest</code></td></tr><tr><td>۶</td><td><a href="../lessons/06-risk-and-evaluation/index.html">ریسک</a></td><td><code>exercises/week06_risk.py</code></td><td><code>tests.test_week06_risk</code></td></tr><tr><td>۷</td><td><a href="../lessons/07-system-design/index.html">طراحی سیستم</a></td><td>تمرین کتبی؛ ساختار pipeline هفتهٔ ۱۰ را از پیش طراحی کن</td><td>—</td></tr><tr><td>۸</td><td><a href="../lessons/08-testing-and-operations/index.html">آزمون‌پذیری</a></td><td><code>tests/test_week08_your_tests.py</code> — این بار خودِ تست را می‌نویسی</td><td><code>tests.test_week08_your_tests</code></td></tr><tr><td>۹</td><td><a href="../lessons/09-performance/index.html">کارایی</a></td><td><code>exercises/week09_performance.py</code></td><td><code>tests.test_week09_performance</code></td></tr><tr><td>۱۰</td><td><a href="../lessons/10-capstone/index.html">پروژهٔ پایانی</a></td><td><code>exercises/week10_pipeline.py</code></td><td><code>tests.test_week10_pipeline</code></td></tr></tbody></table></div>
+<p>هفته‌های ۴ و ۵ از تابع‌های هفتهٔ ۲ استفاده می‌کنند و هفتهٔ ۱۰ از همهٔ هفته‌ها. پس به‌ترتیب جلو برو.</p>
+</section>
+<section>
+<h2>دستورهای اضافه</h2>
+<pre><code class="language-bash"># مقایسهٔ سرعت نسخهٔ ساده و سریع میانگین متحرک (هفتهٔ ۹)
+python3 -m exercises.week09_performance
+
+# اجرای pipeline پایانی روی دادهٔ سالم و دادهٔ خراب (هفتهٔ ۱۰)
+python3 -m exercises.week10_pipeline data/prices_clean.csv
+python3 -m exercises.week10_pipeline data/prices_dirty.csv</code></pre>
+<p>اجرای دوم باید با خطا تمام شود و همهٔ مشکل‌های داده را با شمارهٔ ردیف نشان دهد. pipeline هیچ ردیفی را بی‌صدا حذف نمی‌کند.</p>
+</section>
+<section>
+<h2>روش کار پیشنهادی</h2>
+<ol><li>درس هفته را بخوان.</li><li>تست‌های همان هفته را باز کن و بخوان؛ تست‌ها دقیق‌ترین تعریف رفتار مورد انتظارند.</li><li>تابع‌ها را در <code>exercises/</code> بنویس تا تست‌ها سبز شوند.</li><li>بعد فایل هم‌نام در <code>solutions/</code> را با کد خودت مقایسه کن و تفاوت‌ها را یادداشت کن.</li></ol>
+</section>
+    <nav class="nav">
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../../glossary.html">واژه‌نامه</a>
+      <a href="../../index.html">صفحهٔ اصلی</a>
+    </nav>
+  </main>
+  <footer class="page">این صفحه از README.md همین پوشه ساخته شده است.</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دادهٔ نمونه | آموزش Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by tools/build_site.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی · دادهٔ نمونه</div>
+      <h1>دادهٔ نمونه</h1>
+      <a class="hero-link" href="../../../index.html">← صفحهٔ اصلی</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section>
+<p>هر دو فایل ساختگی‌اند و با seed ثابت ساخته شده‌اند تا نتیجه‌ها قابل‌تکرار باشند.</p>
+</section>
+<section>
+<h2>قرارداد هر ردیف</h2>
+<div class="table-wrap"><table><thead><tr><th>فیلد</th><th>نوع</th><th>قاعده</th></tr></thead><tbody><tr><td><code>timestamp</code></td><td>ISO-8601</td><td>باید منطقهٔ زمانی داشته باشد؛ به UTC نرمال می‌شود. زمانِ شروعِ کندلِ روزانه است.</td></tr><tr><td><code>open</code>, <code>high</code>, <code>low</code>, <code>close</code></td><td>عدد</td><td>متناهی و مثبت؛ <code>low &lt;= open, close &lt;= high</code></td></tr><tr><td><code>volume</code></td><td>عدد</td><td>متناهی و نامنفی</td></tr><tr><td><code>source</code></td><td>متن</td><td>خالی نباشد</td></tr></tbody></table></div>
+<p>شمارهٔ ردیف از ۱ و بدون احتساب سطر عنوان شمرده می‌شود.</p>
+</section>
+<section>
+<h2>فایل‌ها</h2>
+<ul><li><code>prices_clean.csv</code> — ۳۰ کندل روزانهٔ سالم از ۱ تا ۳۰ ژانویهٔ ۲۰۲۴.</li><li><code>prices_dirty.csv</code> — ۱۷ ردیف که چند خطای عمدی در آن‌ها گذاشته شده است: زمان بدون منطقهٔ زمانی، قیمت غیرمثبت، حجم منفی، کندل ناسازگار، فیلد خالی، زمان تکراری و ترتیب نامعتبر. یک ردیف هم با منطقهٔ زمانی تهران (<code>+03:30</code>) نوشته شده و معتبر است.</li></ul>
+<p>پیش از اجرای تست هفتهٔ ۳، سعی کن مشکل‌ها را خودت در فایل پیدا کنی.</p>
+</section>
+    <nav class="nav">
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../../../glossary.html">واژه‌نامه</a>
+      <a href="../../../index.html">صفحهٔ اصلی</a>
+    </nav>
+  </main>
+  <footer class="page">این صفحه از README.md همین پوشه ساخته شده است.</footer>
+</body>
+</html>

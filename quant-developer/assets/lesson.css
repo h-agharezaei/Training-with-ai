@@ -30,21 +30,10 @@ main > section + section { margin-top: 32px; }
 .quiz .question { margin: 8px 0 14px; font-weight: 700; }
 .choices { display: grid; gap: 8px; }
 
-/* generated lessons (Markdown → HTML) */
-.prose > section { padding: 22px 24px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow); }
-.prose > section + section { margin-top: 18px; }
+/* generated lessons: track-specific highlights (generic .prose styles live in assets/site.css) */
 .prose > section.goals { border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-line)); background: var(--color-accent-soft); color: var(--color-accent-ink); }
 .prose > section.goals h2 { color: var(--color-accent-ink); }
 .prose > section.hands-on { border-style: dashed; border-color: var(--color-accent); }
-.prose h2 { margin-bottom: 8px; }
-.prose h3 { margin-top: 18px; }
-.prose ul, .prose ol { margin: 8px 0; padding-inline-start: 1.4rem; }
-.prose li + li { margin-top: 4px; }
-.prose pre { margin: 12px 0; }
-.prose .checklist { padding-inline-start: 0; list-style: none; }
-.prose .checklist li::before { content: "☐"; margin-inline-end: 8px; color: var(--color-ink-muted); }
-.prose details { margin-top: 16px; }
-.prose details > :not(summary):first-of-type { margin-top: 10px; }
 
 .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--color-line); }
 .lesson-nav a { font-weight: 700; text-decoration: none; }
@@ -56,5 +45,4 @@ main > section + section { margin-top: 32px; }
   .role-grid { grid-template-columns: 1fr; }
   .pipeline { grid-template-columns: repeat(2, 1fr); }
   .step { min-height: 105px; }
-  .prose > section { padding: 17px; }
 }
