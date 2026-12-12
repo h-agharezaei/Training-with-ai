@@ -25,7 +25,7 @@
       else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
       else node.setAttribute(key, value === true ? "" : value);
     }
-    for (const child of children.flat()) {
+    for (const child of children.flat(Infinity)) {
       if (child === null || child === undefined || child === false) continue;
       node.append(child instanceof Node ? child : document.createTextNode(String(child)));
     }
@@ -33,6 +33,8 @@
   }
 
   const en = (text, tag = "p", cls = "en") => el(tag, { class: cls, lang: "en", dir: "ltr", text });
+  // 🔊/🐢 buttons from ../../assets/speech.js (absent if the browser cannot speak English)
+  const say = (text) => (window.Speech && window.Speech.supported ? window.Speech.buttons(text) : null);
 
   function sectionHeading(title, hint) {
     return el("div", { class: "section-heading" }, el("h2", { text: title }), hint ? el("p", { text: hint }) : null);
@@ -71,7 +73,7 @@
           el("span", { class: "number", text: String(index + 1).padStart(2, "0") })),
         el("span", { class: "category", text: phrase.category }),
         en(phrase.english, "p", "en english"),
-        el("p", { class: "pronunciation", text: phrase.pronunciation }),
+        el("div", { class: "say-row" }, say(phrase.english), el("p", { class: "pronunciation", text: phrase.pronunciation })),
         details,
         el("div", { class: "card-actions" }, reveal));
       return card;
@@ -130,7 +132,7 @@
       el("div", { class: "mistake-list" }, data.mistakes.map((item) =>
         el("article", { class: "mistake" },
           el("p", { class: "wrong" }, el("span", { class: "mark", "aria-label": "نادرست", text: "✗" }), en(item.wrong, "span")),
-          el("p", { class: "right" }, el("span", { class: "mark", "aria-label": "درست", text: "✓" }), en(item.right, "span")),
+          el("p", { class: "right" }, say(item.right), el("span", { class: "mark", "aria-label": "درست", text: "✓" }), en(item.right, "span")),
           el("p", { class: "note", text: item.note })))));
   }
 
@@ -140,7 +142,7 @@
     data.dialogues.forEach((dialogue) => {
       const lines = dialogue.lines.map((line) => el("div", { class: "dialogue-line" },
         el("span", { class: "speaker", lang: "en", dir: "ltr", text: line.speaker }),
-        en(line.english, "span"),
+        el("div", { class: "line-row" }, en(line.english, "span"), say(line.english)),
         el("p", { class: "dialogue-fa", hidden: true, text: line.persian })));
       const toggle = el("button", { class: "reveal-button", type: "button", text: "نمایش ترجمه" });
       toggle.addEventListener("click", () => {
@@ -187,7 +189,7 @@
       const others = shuffle(data.phrases.map((_, i) => i).filter((i) => i !== phraseIndex), n * 7 + phraseIndex).slice(0, 3);
       const options = shuffle([phraseIndex, ...others], n + 3);
       list.append(el("li", {},
-        el("p", { class: "question" }, en(answer.english, "span", "en english")),
+        el("p", { class: "question" }, en(answer.english, "span", "en english"), say(answer.english)),
         ...choiceGroup(options, phraseIndex,
           (ok) => (ok ? "درسته! " : `پاسخ درست: ${answer.translation} — `) + answer.usage,
           (i) => data.phrases[i].translation)));
@@ -215,7 +217,7 @@
   function writeAndCompare(prompt, source, model, label) {
     const input = el("textarea", { rows: "2", dir: "ltr", lang: "en", placeholder: "Write your answer here…", "aria-label": label });
     const answer = el("div", { class: "model-answer", hidden: true },
-      el("strong", { text: "یک پاسخ خوب: " }), en(model, "span"));
+      el("strong", { text: "یک پاسخ خوب: " }), say(model), en(model, "span"));
     const button = el("button", { class: "secondary-button", type: "button", text: "مقایسه با پاسخ نمونه" });
     button.addEventListener("click", () => {
       answer.hidden = !answer.hidden;
