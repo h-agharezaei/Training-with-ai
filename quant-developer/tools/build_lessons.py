@@ -6,9 +6,8 @@ index.html next to it is generated. Run from anywhere:
     python3 quant-developer/tools/build_lessons.py          # write index.html files
     python3 quant-developer/tools/build_lessons.py --check  # fail if any is out of date
 
-Only the Markdown subset used by these lessons is supported: #/##/### headings,
-paragraphs, flat - and 1. lists, "- [ ]" checklists, fenced code blocks, and
-inline **bold**, `code` and [links](url). Anything else is rendered as text.
+Markdown is converted by the shared tools/mdlite.py (see its docstring for the
+supported subset).
 """
 
 from __future__ import annotations
@@ -22,127 +21,9 @@ QUANT = Path(__file__).resolve().parent.parent
 LESSONS = QUANT / "lessons"
 PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
-INLINE = re.compile(r"`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)")
-ANSWER_HEADING = re.compile(r"^(پاسخ|معیار قبولی)")
-
-
-def rewrite_link(url: str) -> str:
-    """Point links at sibling lessons' README.md to their generated index.html."""
-    return re.sub(r"(lessons/\d\d-[\w-]+|\.\./\d\d-[\w-]+)/README\.md$", r"\1/index.html", url)
-
-
-def inline(text: str) -> str:
-    out, pos = [], 0
-    for match in INLINE.finditer(text):
-        out.append(html.escape(text[pos:match.start()], quote=False))
-        code, bold, label, url = match.groups()
-        if code is not None:
-            out.append(f"<code>{html.escape(code, quote=False)}</code>")
-        elif bold is not None:
-            out.append(f"<strong>{inline(bold)}</strong>")
-        else:
-            out.append(f'<a href="{html.escape(rewrite_link(url))}">{inline(label)}</a>')
-        pos = match.end()
-    out.append(html.escape(text[pos:], quote=False))
-    return "".join(out)
-
-
-def blocks(markdown: str):
-    """Yield (kind, payload) blocks from the supported Markdown subset."""
-    lines = markdown.splitlines()
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if not line.strip():
-            i += 1
-            continue
-        if line.startswith("```"):
-            lang = line[3:].strip()
-            body = []
-            i += 1
-            while i < len(lines) and not lines[i].startswith("```"):
-                body.append(lines[i])
-                i += 1
-            yield "code", (lang, "\n".join(body))
-            i += 1
-            continue
-        heading = re.match(r"^(#{1,3})\s+(.*)$", line)
-        if heading:
-            yield f"h{len(heading.group(1))}", heading.group(2).strip()
-            i += 1
-            continue
-        if re.match(r"^- ", line) or re.match(r"^\d+\. ", line):
-            ordered = bool(re.match(r"^\d+\. ", line))
-            pattern = r"^\d+\. " if ordered else r"^- "
-            items = []
-            while i < len(lines) and re.match(pattern, lines[i]):
-                items.append(re.sub(pattern, "", lines[i], count=1))
-                i += 1
-            yield ("ol" if ordered else "ul"), items
-            continue
-        para = []
-        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,3}\s|```|- |\d+\. )", lines[i]):
-            para.append(lines[i].strip())
-            i += 1
-        yield "p", " ".join(para)
-
-
-def render_body(markdown: str) -> tuple[str, str]:
-    """Return (lesson title, HTML for <main>)."""
-    title = ""
-    sections: list[list[str]] = []
-    current: list[str] | None = None
-    in_details = False
-
-    def close_details():
-        nonlocal in_details
-        if in_details and current is not None:
-            current.append("</details>")
-        in_details = False
-
-    for kind, payload in blocks(markdown):
-        if kind == "h1":
-            title = payload
-            continue
-        if kind == "h2":
-            close_details()
-            classes = []
-            if payload.startswith("هدف"):
-                classes.append("goals")
-            if payload == "تمرین اجرایی":
-                classes.append("hands-on")
-            attr = f' class="{" ".join(classes)}"' if classes else ""
-            current = [f"<section{attr}>", f"<h2>{inline(payload)}</h2>"]
-            sections.append(current)
-            continue
-        if current is None:
-            current = ["<section>"]
-            sections.append(current)
-        if kind == "h3":
-            close_details()
-            if ANSWER_HEADING.match(payload):
-                current.append(f"<details><summary>{inline(payload)}</summary>")
-                in_details = True
-            else:
-                current.append(f"<h3>{inline(payload)}</h3>")
-        elif kind == "p":
-            current.append(f"<p>{inline(payload)}</p>")
-        elif kind in ("ul", "ol"):
-            items = payload
-            if kind == "ul" and all(item.startswith("[ ] ") for item in items):
-                lis = "".join(f"<li>{inline(item[4:])}</li>" for item in items)
-                current.append(f'<ul class="checklist">{lis}</ul>')
-            else:
-                lis = "".join(f"<li>{inline(item)}</li>" for item in items)
-                current.append(f"<{kind}>{lis}</{kind}>")
-        elif kind == "code":
-            lang, body = payload
-            css = f' class="language-{html.escape(lang)}"' if lang else ""
-            current.append(f"<pre><code{css}>{html.escape(body, quote=False)}</code></pre>")
-    close_details()
-    for section in sections:
-        section.append("</section>")
-    return title, "\n".join("\n".join(section) for section in sections)
+REPO = QUANT.parent
+sys.path.insert(0, str(REPO / "tools"))
+from mdlite import render_sections as render_body  # noqa: E402
 
 
 def roadmap_summaries() -> dict[str, str]:
@@ -171,7 +52,7 @@ PAGE = """<!doctype html>
       <div class="eyebrow">مسیر فنی Quant Developer · درس {number_fa} · هفتهٔ {number_fa}</div>
       <h1>{heading}</h1>
       <p>{summary}</p>
-      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+      <a class="hero-link" href="../../index.html">← نقشهٔ راه Quant Developer</a>
     </div>
   </header>
 
