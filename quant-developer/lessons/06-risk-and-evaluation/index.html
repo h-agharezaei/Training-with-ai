@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۶: معیارهای ریسک و ارزیابی — drawdown، exposure و محدودیت معیارها.">
+  <title>درس ۶: معیارهای ریسک و ارزیابی | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۶ · هفتهٔ ۶</div>
+      <h1>معیارهای ریسک و ارزیابی</h1>
+      <p>drawdown، exposure و محدودیت معیارها.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف‌ها</h2>
+<ul><li>محاسبهٔ drawdown از یک مسیر ارزش نمونه</li><li>فهم exposure و محدودیت معیارهای منفرد</li><li>گزارش نتیجه همراه با تعریف و بازهٔ اندازه‌گیری</li></ul>
+</section>
+<section>
+<h2>Drawdown</h2>
+<p>اگر <code>peak(t)</code> بالاترین مقدار ثبت‌شده تا زمان <code>t</code> باشد:</p>
+<p><code>drawdown(t) = equity(t) / peak(t) - 1</code></p>
+<p>این مقدار صفر یا منفی است. Maximum drawdown بزرگ‌ترین افت از اوج تا کف بعدی در بازهٔ بررسی است. نقطهٔ شروع، فرکانس نمونه‌برداری و تعریف equity را مستند کن.</p>
+<pre><code class="language-python">def max_drawdown(equity):
+    if not equity:
+        raise ValueError("Equity series cannot be empty")
+    if any(value &lt;= 0 for value in equity):
+        raise ValueError("Equity values must be positive")
+
+    peak = equity[0]
+    largest_drop = 0.0
+    for value in equity:
+        peak = max(peak, value)
+        drawdown = value / peak - 1
+        largest_drop = min(largest_drop, drawdown)
+    return abs(largest_drop)
+
+print(max_drawdown([100, 110, 99, 120]))
+# 0.1</code></pre>
+<p>مثال، افت ۱۰٪ را در همان مسیر نمونه پیدا می‌کند. این معیار اطلاعاتی دربارهٔ علت افت یا احتمال تکرار آن نمی‌دهد.</p>
+</section>
+<section>
+<h2>Exposure و معیارهای مکمل</h2>
+<p>Exposure توصیف می‌کند چه مقدار از سرمایه یا ریسک در معرض یک دارایی، عامل یا بخش است؛ تعریف دقیقش به سیستم وابسته است. کنار آن، تمرکز، نقدشوندگی، گردش معاملات، هزینه و رفتار در دوره‌های متفاوت را بررسی کن. یک نسبت خلاصه نمی‌تواند همهٔ ریسک‌ها را پوشش دهد.</p>
+</section>
+<section>
+<h2>گزارش متعادل</h2>
+<p>یک گزارش خوب مشخص می‌کند:</p>
+<ul><li>نام و فرمول معیار</li><li>بازه و فرکانس داده</li><li>نمونه و فرض‌های اجرای ارزیابی</li><li>عدم‌قطعیت و محدودیت‌هایی که باقی مانده‌اند</li></ul>
+</section>
+<section>
+<h2>تمرین</h2>
+<ol><li>برای <code>[100, 110, 99, 120]</code> افت از اوج تا کف را پیدا کن.</li><li>بگو چرا maximum drawdown به‌تنهایی برای توصیف ریسک کافی نیست.</li><li>خروجی را در یک جمله گزارش کن و بازهٔ فرضی را نام ببر.</li></ol>
+<details><summary>پاسخ</summary>
+<ol><li>بعد از اوج ۱۱۰، مقدار ۹۹ است؛ <code>(99 / 110) - 1 = -0.10</code>، پس افت بیشینه ۱۰٪ است.</li><li>معیار مسیر، احتمال، نقدشوندگی، تمرکز یا علت زیان را به‌تنهایی نشان نمی‌دهد.</li><li>نمونه: «در مسیر ساختگی این آزمون، maximum drawdown برابر ۱۰٪ بود؛ این معیار همهٔ ریسک‌ها را پوشش نمی‌دهد.»</li></ol>
+</details>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p><code>drawdown_series</code> و <code>max_drawdown</code> را بنویس.</p>
+<ul><li>فایل تمرین: <code>exercises/week06_risk.py</code></li><li>اجرای تست از پوشهٔ <code>quant-developer/code</code>: <code>python3 -m unittest tests.test_week06_risk -v</code></li><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../05-backtesting/index.html">→ درس قبل: طراحی بک‌تست قابل‌اعتماد</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../07-system-design/index.html">درس بعد: طراحی سیستم‌های پژوهشی و اجرایی ←</a>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

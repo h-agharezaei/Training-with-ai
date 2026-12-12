@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="درس ۱۰ انگلیسی کاری: دادن و گرفتن بازخورد در code review به‌شکل مؤدبانه، پرسیدن دلیل، مخالفت محترمانه و نوشتن توضیح PR.">
   <title>درس ۱۰ انگلیسی کاری | Code review و بازخورد</title>
-  <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
 </head>
 <body>
   <header class="hero"><div class="page">
@@ -125,7 +125,7 @@
         speaking: "فرض کن در جلسه، PR هم‌تیمی‌ات را بررسی می‌کنی. در ۶۰ ثانیه، با صدای بلند: اول یک نکتهٔ مثبت بگو، بعد یک پیشنهاد با What do you think about… بده، یک تغییر الزامی را با دلیل فنی توضیح بده، و یک سؤال با Could you help me understand… بپرس. سپس نقش را عوض کن و به همین بازخورد یک بار موافق (That's a fair point) و یک بار مخالف ولی محترمانه (I see your point, but…) جواب بده.",
         production: {
           task: "در تمرین فنی این هفته (درس ۹ Quant) تابع rolling_mean_fast را می‌نویسی. یک توضیح PR کوتاه (۴ تا ۶ جمله) بنویس: چه چیزی عوض شد، چرا، چطور درستی آن را آزمودی و benchmark روی چه ورودی‌ای و چه دستگاهی اجرا شد. سپس یک کامنت review برای همین PR بنویس که یک پیشنهاد غیرالزامی (nit) دارد.",
-          link: "../../quant-developer/lessons/09-performance/README.md",
+          link: "../../quant-developer/lessons/09-performance/index.html",
           linkLabel: "درس ۹ مسیر Quant: کارایی و مقیاس‌پذیری",
           model: "This PR adds rolling_mean_fast, an O(n) version of the rolling mean that uses a running sum instead of re-summing each window. The naive version is unchanged and stays as the reference. Tests compare both outputs with a small tolerance, including the cases window == len(values) and invalid windows. I ran python3 -m exercises.week09_performance (size=20,000, window=50) on my laptop; the output is pasted below, and timings will vary by machine. Review comment: nit: could we rename acc to window_sum for readability? Not blocking. LGTM otherwise."
         }

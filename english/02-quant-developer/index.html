@@ -3,322 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="درس انگلیسی کاری برای Quant Developer؛ معرفی نقش، واژگان فنی و عبارت‌های کاربردی با تمرین.">
-  <title>انگلیسی کاری برای Quant Developer | مسیر انگلیسی، درس ۲</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #17233b;
-      --muted: #64708a;
-      --paper: #f5f7fb;
-      --line: #e2e8f2;
-      --primary: #3659d9;
-      --primary-dark: #2845b5;
-      --mint: #e7f7f1;
-      --mint-ink: #167354;
-      --shadow: 0 14px 40px rgb(34 53 94 / 8%);
-    }
-
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Tahoma, Arial, sans-serif; line-height: 1.8; }
-    button, select { font: inherit; }
-    button { cursor: pointer; }
-    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
-    .hero { position: relative; overflow: hidden; padding: 46px 0 42px; background: #101b35; color: white; }
-    .hero::after { position: absolute; top: -110px; left: -60px; width: 340px; height: 340px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; box-shadow: 0 0 0 38px rgb(255 255 255 / 3%), 0 0 0 78px rgb(255 255 255 / 3%); content: ""; pointer-events: none; }
-    .hero-content { position: relative; z-index: 1; }
-    .eyebrow { color: #b7c5ff; font-size: .9rem; font-weight: 700; }
-    h1 { max-width: 760px; margin: 10px 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.35; }
-    .hero p { max-width: 720px; margin: 0; color: #d3dcf4; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .pill { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; color: #e6ebff; font-size: .85rem; }
-    main { padding: 30px 0 60px; }
-    h2 { margin: 0; font-size: 1.4rem; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 16px; }
-    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
-    .intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-bottom: 32px; }
-    .intro-card, .role-card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
-    .intro-card { border-color: #d5e9e1; background: var(--mint); color: var(--mint-ink); }
-    .intro-card strong, .role-card strong { display: block; margin-bottom: 6px; }
-    .intro-card p, .role-card p { margin: 0; }
-    .role-card p { color: var(--muted); }
-    .term-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .term { padding: 4px 10px; border-radius: 999px; background: #edf1ff; color: #354fad; font-size: .83rem; }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .toolbar label { color: var(--muted); font-size: .9rem; }
-    select, .secondary-button { min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); }
-    .secondary-button:hover { border-color: #b7c5ff; }
-    .count { margin-inline-start: auto; color: var(--muted); font-size: .88rem; }
-    .phrase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .phrase-card { display: flex; min-height: 225px; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 4px 14px rgb(34 53 94 / 3%); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .category { padding: 3px 9px; border-radius: 999px; background: #edf1ff; color: #354fad; font-size: .77rem; }
-    .number { color: #9aa4b6; font-size: .82rem; }
-    .english { margin: 15px 0 8px; color: #182b55; direction: ltr; font-family: Arial, sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1.55; text-align: left; }
-    .pronunciation { margin: 0; color: #73809a; direction: ltr; font-size: .85rem; text-align: left; }
-    .translation { margin: 11px 0 0; color: var(--ink); }
-    .usage { margin: 8px 0 0; color: var(--muted); font-size: .87rem; }
-    .card-actions { margin-top: auto; padding-top: 12px; }
-    .reveal-button { padding: 0; border: 0; background: none; color: var(--primary); font-weight: 700; }
-    .reveal-button:hover { color: var(--primary-dark); }
-    [hidden] { display: none !important; }
-    .dialogue { margin-top: 38px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: white; }
-    .dialogue-lines { display: grid; gap: 10px; margin-top: 14px; }
-    .dialogue-line { padding: 12px 15px; border-radius: 12px; background: #f6f8ff; }
-    .dialogue-line strong { color: var(--primary-dark); }
-    .dialogue-line p { margin: 4px 0 0; }
-    .dialogue-line .english { display: block; margin: 0; font-size: 1rem; }
-    .practice { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; margin-top: 34px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow); }
-    .practice-intro p { margin: 5px 0 0; color: var(--muted); }
-    .quiz-box { padding: 18px; border-radius: 14px; background: #f6f8ff; }
-    .quiz-label { color: var(--muted); font-size: .86rem; }
-    .question { margin: 8px 0 14px; font-size: 1.08rem; font-weight: 700; }
-    .question .english { display: block; }
-    .choices { display: grid; gap: 8px; }
-    .choice { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); text-align: right; }
-    .choice:hover:not(:disabled) { border-color: #9baeff; }
-    .choice:disabled { cursor: default; opacity: 1; }
-    .choice.correct { border-color: #8bcdb1; background: #e9f8f0; }
-    .choice.incorrect { border-color: #efb4b4; background: #fff0f0; }
-    .feedback { min-height: 28px; margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
-    .primary-button { padding: 9px 16px; border: 0; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; }
-    .primary-button:hover { background: var(--primary-dark); }
-    .primary-button:disabled { cursor: default; opacity: .5; }
-    .back-link { display: inline-block; margin-top: 28px; color: var(--primary); font-weight: 700; text-decoration: none; }
-    .back-link:hover { text-decoration: underline; }
-    footer { padding: 18px 0 30px; color: var(--muted); font-size: .85rem; text-align: center; }
-    @media (max-width: 850px) { .phrase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 650px) {
-      .page { width: min(100% - 24px, 1120px); }
-      .hero { padding: 36px 0; }
-      .intro-grid, .phrase-grid, .practice { grid-template-columns: 1fr; }
-      .practice { padding: 16px; }
-      .phrase-card { min-height: 205px; }
-      .count { width: 100%; margin-inline-start: 0; }
-    }
-  </style>
+  <meta name="description" content="درس ۲ انگلیسی کاری: توضیح نقش Quant Developer و عبارت‌های کاربردی برای صحبت دربارهٔ داده، بک‌تست، کد و همکاری با تیم.">
+  <title>درس ۲ انگلیسی کاری | انگلیسی برای Quant Developer</title>
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="page hero-content">
-      <div class="eyebrow">انگلیسی برای موقعیت‌های واقعی کار</div>
-      <h1>با تیم کوانت، شفاف و حرفه‌ای صحبت کن</h1>
-      <p>درس دوم: معرفی نقش Quant Developer و جمله‌های کاربردی برای گفت‌وگو دربارهٔ داده، بک‌تست، کد و همکاری با تیم.</p>
-      <div class="hero-meta">
-        <span class="pill">سطح: مقدماتی تا متوسط</span>
-        <span class="pill">زمان پیشنهادی: ۲۰ دقیقه</span>
-        <span class="pill">۱۲ جمله + واژگان + تمرین</span>
-      </div>
+  <header class="hero"><div class="page">
+    <div class="eyebrow">انگلیسی کاری · درس ۲ · هفتهٔ ۲</div>
+    <h1>با تیم کوانت، شفاف و حرفه‌ای صحبت کن</h1>
+    <p>یاد می‌گیری نقش Quant Developer را در چند جمله توضیح بدهی و دربارهٔ داده، بک‌تست، کارایی کد و همکاری با پژوهشگران دقیق صحبت کنی.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: مقدماتی تا متوسط</span>
+      <span class="pill">زمان: ۴۵ دقیقه</span>
+      <span class="pill">۱۵ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-  </header>
+  </div></header>
 
   <main class="page">
-    <section class="intro-grid" aria-label="معرفی نقش">
-      <article class="intro-card">
-        <strong>Quant Developer یعنی چه؟</strong>
-        <p>Quant Developer نرم‌افزار و ابزارهایی می‌سازد که به پژوهش کمی، تحلیل داده‌های بازار و اجرای سیستم‌های معاملاتی کمک می‌کنند. این نقش معمولاً با پژوهشگران کوانت، مهندسان و گاهی معامله‌گران همکاری می‌کند.</p>
-      </article>
-      <article class="role-card">
-        <strong>واژگان کلیدی این درس</strong>
-        <p>چند اصطلاح را پیش از تمرین جمله‌ها بشناس:</p>
-        <div class="term-list">
-          <span class="term"><span lang="en">backtest</span> · بک‌تست</span>
-          <span class="term"><span lang="en">market data</span> · دادهٔ بازار</span>
-          <span class="term"><span lang="en">latency</span> · تأخیر</span>
-          <span class="term"><span lang="en">slippage</span> · اختلاف قیمت اجرا</span>
-          <span class="term"><span lang="en">data pipeline</span> · جریان پردازش داده</span>
-          <span class="term"><span lang="en">bottleneck</span> · گلوگاه عملکرد</span>
-        </div>
-      </article>
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>نقش Quant Developer را ساده توضیح بدهی: نرم‌افزاری می‌سازد که پژوهش کمی را قابل‌اعتماد و تکرارپذیر می‌کند.</li>
+        <li>دربارهٔ کیفیت داده، فرض‌های بک‌تست و هزینهٔ معامله سؤال دقیق بپرسی.</li>
+        <li>مشکل کارایی یا باگ را گزارش کنی و گام بعدی‌ات (تست، PR، بازبینی) را در جلسه و Slack بگویی.</li>
+      </ul>
     </section>
 
-    <section aria-labelledby="phrases-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="phrases-title">جمله‌های کاربردی</h2>
-          <p>برای دیدن معنی و موقعیت استفاده، دکمهٔ هر کارت را بزن.</p>
-        </div>
-      </div>
-      <div class="toolbar">
-        <label for="category-filter">دسته‌بندی:</label>
-        <select id="category-filter">
-          <option value="all">همهٔ جمله‌ها</option>
-          <option value="معرفی نقش">معرفی نقش</option>
-          <option value="داده و بک‌تست">داده و بک‌تست</option>
-          <option value="کدنویسی و عملکرد">کدنویسی و عملکرد</option>
-          <option value="همکاری تیمی">همکاری تیمی</option>
-        </select>
-        <button class="secondary-button" id="toggle-all" type="button">نمایش ترجمه‌ها</button>
-        <span class="count" id="phrase-count" aria-live="polite"></span>
-      </div>
-      <div class="phrase-grid" id="phrase-grid"></div>
-    </section>
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
 
-    <section class="dialogue" aria-labelledby="dialogue-title">
-      <h2 id="dialogue-title">گفت‌وگوی نمونه: بررسی نتیجهٔ بک‌تست</h2>
-      <div class="dialogue-lines">
-        <div class="dialogue-line">
-          <strong>Researcher</strong>
-          <span class="english" lang="en">The backtest looks promising. Did you include transaction costs?</span>
-          <p>نتیجهٔ بک‌تست امیدوارکننده به نظر می‌رسد. هزینه‌های معامله را هم لحاظ کردی؟</p>
-        </div>
-        <div class="dialogue-line">
-          <strong>Quant Developer</strong>
-          <span class="english" lang="en">Not yet. I'll add them and rerun the tests.</span>
-          <p>هنوز نه. اضافه‌شان می‌کنم و آزمون‌ها را دوباره اجرا می‌کنم.</p>
-        </div>
-        <div class="dialogue-line">
-          <strong>Researcher</strong>
-          <span class="english" lang="en">Great. Please also check for missing market data.</span>
-          <p>عالیه. لطفاً داده‌های بازارِ ازدست‌رفته را هم بررسی کن.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="practice" aria-labelledby="practice-title">
-      <div class="practice-intro">
-        <h2 id="practice-title">تمرین کوتاه</h2>
-        <p>معنی عبارت انگلیسی را انتخاب کن. پس از پاسخ، نکتهٔ کاربردی را می‌بینی.</p>
-      </div>
-      <div class="quiz-box" aria-live="polite">
-        <div class="quiz-label" id="quiz-label">سؤال ۱ از ۵</div>
-        <div class="question" id="quiz-question"></div>
-        <div class="choices" id="quiz-choices"></div>
-        <p class="feedback" id="quiz-feedback"></p>
-        <button class="primary-button" id="next-question" type="button" disabled>سؤال بعدی</button>
-      </div>
-    </section>
-
-    <a class="back-link" href="../01-workplace-english/index.html">← بازگشت به درس اول: انگلیسی محاوره‌ای در محیط کار</a>
+    <nav class="nav">
+      <a href="../01-workplace-english/index.html">→ درس قبل: محاورهٔ کاری</a>
+      <a href="../03-clarifying-requirements/index.html">درس بعد: روشن‌کردن نیازمندی ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">این درس برای تمرین زبان تخصصی محیط کار است و توصیهٔ سرمایه‌گذاری ارائه نمی‌کند.</footer>
+  <footer class="page">این درس برای تمرین زبان تخصصی محیط کار است و توصیهٔ سرمایه‌گذاری ارائه نمی‌کند. معرفی نقش خودت را سه بار بلند بگو تا بدون مکث جا بیفتد.</footer>
 
   <script>
-    const phrases = [
-      { category: "معرفی نقش", english: "I build software for quantitative research.", pronunciation: "آی بیلد سافت‌وِر فور کوانتیتِیتیو ری‌سِرچ.", translation: "من برای پژوهش کمی نرم‌افزار می‌سازم.", usage: "معرفی سادهٔ بخشی از مسئولیت شغلی." },
-      { category: "معرفی نقش", english: "I work closely with quantitative researchers.", pronunciation: "آی وِرک کلوسلی ویت کوانتیتِیتیو ری‌سِرچِرز.", translation: "من از نزدیک با پژوهشگران کوانت همکاری می‌کنم.", usage: "توضیح همکاری روزمره با اعضای تیم پژوهش." },
-      { category: "معرفی نقش", english: "I help turn research ideas into production code.", pronunciation: "آی هِلپ تِرن ری‌سِرچ آیدیاز اینتو پروداکشن کود.", translation: "کمک می‌کنم ایده‌های پژوهشی به کد آمادهٔ استفاده تبدیل شوند.", usage: "توضیح پل میان پژوهش و نرم‌افزار قابل‌استفاده." },
-      { category: "داده و بک‌تست", english: "The market data has a gap around 10 a.m.", pronunciation: "دِ مارکِت دِیتا هَز اَ گَپ اَراوند تِن اِی‌اِم.", translation: "در داده‌های بازار حوالی ساعت ۱۰ یک فاصله وجود دارد.", usage: "گزارش‌دادن دادهٔ ناقص یا بازهٔ ازدست‌رفته." },
-      { category: "داده و بک‌تست", english: "Let's validate the data before running the backtest.", pronunciation: "لِتس وَلیدِیت دِ دِیتا بیفور رانینگ دِ بَک‌تِست.", translation: "قبل از اجرای بک‌تست، داده‌ها را اعتبارسنجی کنیم.", usage: "پیشنهاد بررسی کیفیت داده پیش از آزمون." },
-      { category: "داده و بک‌تست", english: "Did you account for transaction costs and slippage?", pronunciation: "دید یو اَکاونت فور تِرَنزَکشن کاستس اَند اِسلیپیج؟", translation: "هزینه‌های معامله و اختلاف قیمت اجرا را در نظر گرفتی؟", usage: "پرسش دربارهٔ فرض‌های هزینه‌ای یک بک‌تست." },
-      { category: "داده و بک‌تست", english: "The results change when we use out-of-sample data.", pronunciation: "دِ ریزالتس چِینج وِن وی یوز آوت آو سَمپِل دِیتا.", translation: "وقتی از دادهٔ خارج از نمونه استفاده می‌کنیم، نتایج تغییر می‌کنند.", usage: "بیان تغییر نتیجه با داده‌ای که در ساخت یا تنظیم مدل استفاده نشده." },
-      { category: "کدنویسی و عملکرد", english: "I found a bug in the order-book update logic.", pronunciation: "آی فاوند اَ باگ این دی اُردِر بوک آپدِیت لاجیک.", translation: "یک باگ در منطق به‌روزرسانی دفتر سفارش پیدا کردم.", usage: "گزارش مشخص محل یک خطا در کد." },
-      { category: "کدنویسی و عملکرد", english: "This function is a bottleneck in the data pipeline.", pronunciation: "دیس فانکشن ایز اَ باتِل‌نِک این دِ دِیتا پایپ‌لاین.", translation: "این تابع در جریان پردازش داده گلوگاه عملکرد است.", usage: "توضیح بخشی از برنامه که سرعت کل فرایند را محدود می‌کند." },
-      { category: "کدنویسی و عملکرد", english: "Let's profile the code to find where the time goes.", pronunciation: "لِتس پروفایل دِ کود تو فایند وِر دِ تایم گوز.", translation: "بیایید کد را پروفایل کنیم تا ببینیم زمان کجا صرف می‌شود.", usage: "پیشنهاد اندازه‌گیری عملکرد برای پیدا کردن بخش کند." },
-      { category: "همکاری تیمی", english: "Could you clarify the assumptions behind this model?", pronunciation: "کود یو کِلَریفای دی اَسامپشنز بیهایند دیس مادِل؟", translation: "ممکنه فرض‌های پشت این مدل را روشن کنی؟", usage: "درخواست توضیح دربارهٔ فرض‌های مدل، با لحنی مؤدبانه." },
-      { category: "همکاری تیمی", english: "I'll add tests and open a pull request.", pronunciation: "آیل اَد تِستس اَند اوپِن اَ پول ریکوئِست.", translation: "آزمون‌ها را اضافه می‌کنم و یک درخواست ادغام ثبت می‌کنم.", usage: "گفتن گام‌های بعدی برای آماده‌کردن تغییر کد جهت بازبینی." }
-    ];
-
-    const grid = document.getElementById("phrase-grid");
-    const filter = document.getElementById("category-filter");
-    const count = document.getElementById("phrase-count");
-    const toggleAll = document.getElementById("toggle-all");
-    let allVisible = false;
-
-    function renderPhrases() {
-      const selected = filter.value;
-      const shown = phrases.filter((phrase) => selected === "all" || phrase.category === selected);
-      grid.innerHTML = shown.map((phrase) => {
-        const index = phrases.indexOf(phrase) + 1;
-        return `
-          <article class="phrase-card">
-            <div class="card-top"><span class="category">${phrase.category}</span><span class="number">${String(index).padStart(2, "0")}</span></div>
-            <p class="english" lang="en">${phrase.english}</p>
-            <p class="pronunciation" lang="fa">${phrase.pronunciation}</p>
-            <div class="translation" hidden><strong>معنی:</strong> ${phrase.translation}<p class="usage">${phrase.usage}</p></div>
-            <div class="card-actions"><button class="reveal-button" type="button" aria-expanded="false">نمایش معنی و کاربرد</button></div>
-          </article>`;
-      }).join("");
-      count.textContent = `${shown.length} جمله`;
-      grid.querySelectorAll(".reveal-button").forEach((button) => {
-        button.addEventListener("click", () => {
-          const translation = button.closest(".phrase-card").querySelector(".translation");
-          translation.hidden = !translation.hidden;
-          button.setAttribute("aria-expanded", String(!translation.hidden));
-          button.textContent = translation.hidden ? "نمایش معنی و کاربرد" : "پنهان‌کردن معنی";
-        });
-      });
-      syncToggleLabel();
-    }
-
-    function syncToggleLabel() {
-      const translations = [...grid.querySelectorAll(".translation")];
-      allVisible = translations.length > 0 && translations.every((item) => !item.hidden);
-      toggleAll.textContent = allVisible ? "پنهان‌کردن ترجمه‌ها" : "نمایش ترجمه‌ها";
-    }
-
-    filter.addEventListener("change", renderPhrases);
-    toggleAll.addEventListener("click", () => {
-      const reveal = !allVisible;
-      grid.querySelectorAll(".translation").forEach((translation) => {
-        translation.hidden = !reveal;
-        const button = translation.closest(".phrase-card").querySelector(".reveal-button");
-        button.setAttribute("aria-expanded", String(reveal));
-        button.textContent = reveal ? "پنهان‌کردن معنی" : "نمایش معنی و کاربرد";
-      });
-      syncToggleLabel();
-    });
-
-    const quizQuestions = [
-      { phrase: 4, distractors: [1, 7, 10] },
-      { phrase: 8, distractors: [0, 3, 11] },
-      { phrase: 5, distractors: [2, 6, 9] },
-      { phrase: 10, distractors: [1, 4, 7] },
-      { phrase: 11, distractors: [0, 5, 8] }
-    ];
-    let questionIndex = 0;
-    let answered = false;
-    const questionText = document.getElementById("quiz-question");
-    const choicesBox = document.getElementById("quiz-choices");
-    const feedback = document.getElementById("quiz-feedback");
-    const nextButton = document.getElementById("next-question");
-    const quizLabel = document.getElementById("quiz-label");
-
-    function renderQuestion() {
-      const item = quizQuestions[questionIndex];
-      const answer = phrases[item.phrase];
-      const options = [item.phrase, ...item.distractors].sort(() => Math.random() - 0.5);
-      answered = false;
-      quizLabel.textContent = `سؤال ${questionIndex + 1} از ${quizQuestions.length}`;
-      questionText.innerHTML = `معنی این عبارت چیست؟<span class="english" lang="en">${answer.english}</span>`;
-      feedback.textContent = "";
-      nextButton.disabled = true;
-      nextButton.textContent = questionIndex === quizQuestions.length - 1 ? "تمرین را دوباره شروع کن" : "سؤال بعدی";
-      choicesBox.innerHTML = "";
-      options.forEach((optionIndex) => {
-        const button = document.createElement("button");
-        button.className = "choice";
-        button.type = "button";
-        button.textContent = phrases[optionIndex].translation;
-        button.addEventListener("click", () => checkAnswer(button, optionIndex === item.phrase, answer));
-        choicesBox.append(button);
-      });
-    }
-
-    function checkAnswer(selectedButton, isCorrect, answer) {
-      if (answered) return;
-      answered = true;
-      choicesBox.querySelectorAll(".choice").forEach((button) => { button.disabled = true; });
-      if (isCorrect) {
-        selectedButton.classList.add("correct");
-        feedback.textContent = "درسته! " + answer.usage;
-      } else {
-        selectedButton.classList.add("incorrect");
-        const correctButton = [...choicesBox.children].find((button) => button.textContent === answer.translation);
-        correctButton.classList.add("correct");
-        feedback.textContent = `پاسخ درست: ${answer.translation} — ${answer.usage}`;
+    window.LESSON = {
+      number: 2,
+      vocabulary: [
+        { en: "backtest", fa: "بک‌تست (آزمون روی دادهٔ تاریخی)" },
+        { en: "market data", fa: "دادهٔ بازار" },
+        { en: "transaction costs", fa: "هزینه‌های معامله" },
+        { en: "slippage", fa: "اختلاف قیمت اجرا" },
+        { en: "out-of-sample data", fa: "دادهٔ خارج از نمونه" },
+        { en: "data pipeline", fa: "جریان پردازش داده" },
+        { en: "bottleneck", fa: "گلوگاه عملکرد" }
+      ],
+      phrases: [
+        { category: "معرفی نقش", register: "formal", english: "I build software for quantitative research.", pronunciation: "آی بیلد سافت‌وِر فور کوانتیتِیتیو ری‌سِرچ.", translation: "من برای پژوهش کمی نرم‌افزار می‌سازم.", usage: "جملهٔ اول معرفی شغلی در مصاحبه یا جلسهٔ آشنایی؛ کوتاه و بدون اغراق." },
+        { category: "معرفی نقش", register: "formal", english: "I work closely with quantitative researchers.", pronunciation: "آی وِرک کلوسلی ویت کوانتیتِیتیو ری‌سِرچِرز.", translation: "از نزدیک با پژوهشگران کوانت همکاری می‌کنم.", usage: "بعد از جملهٔ اول معرفی، تا نشان دهی با چه کسانی کار می‌کنی؛ closely یعنی همکاری روزمره، نه گاه‌به‌گاه." },
+        { category: "معرفی نقش", register: "formal", english: "I help turn research ideas into production code.", pronunciation: "آی هِلپ تِرن ری‌سِرچ آیدیاز اینتو پروداکشن کود.", translation: "کمک می‌کنم ایده‌های پژوهشی به کد قابل‌استفاده در محیط واقعی تبدیل شوند.", usage: "وقتی می‌خواهی تفاوت نقشت با پژوهشگر را روشن کنی؛ turn A into B یعنی A را به B تبدیل کردن." },
+        { category: "معرفی نقش", register: "casual", english: "In short, I'm the bridge between research and engineering.", pronunciation: "این شورت، آیم دِ بریج بیتوین ری‌سِرچ اَند اِنجینیرینگ.", translation: "خلاصه‌اش، من پل میان پژوهش و مهندسی‌ام.", usage: "در گپ کوتاه، وقتی کسی بیرون از حوزهٔ مالی می‌پرسد چه کار می‌کنی و جواب یک‌جمله‌ای می‌خواهد." },
+        { category: "داده و بک‌تست", register: "casual", english: "The market data has a gap around 10 a.m.", pronunciation: "دِ مارکِت دِیتا هَز اَ گَپ اَراوند تِن اِی‌اِم.", translation: "در دادهٔ بازار حوالی ساعت ۱۰ صبح یک فاصله هست.", usage: "خبر سریع دربارهٔ دادهٔ ناقص به هم‌تیمی؛ around یعنی زمان دقیق را هنوز بررسی نکرده‌ای." },
+        { category: "داده و بک‌تست", register: "formal", english: "Let's validate the data before running the backtest.", pronunciation: "لِتس وَلیدِیت دِ دِیتا بیفور رانینگ دِ بَک‌تِست.", translation: "قبل از اجرای بک‌تست، داده را اعتبارسنجی کنیم.", usage: "پیشنهاد ترتیب درست کار در جلسه؛ با Let's پیشنهاد جمعی می‌دهی، نه دستور." },
+        { category: "داده و بک‌تست", register: "formal", english: "Did you account for transaction costs and slippage?", pronunciation: "دید یو اَکاونت فور تِرَنزَکشن کاستس اَند اِسلیپیج؟", translation: "هزینه‌های معامله و اختلاف قیمت اجرا را در نظر گرفتی؟", usage: "یکی از اولین سؤال‌ها دربارهٔ هر نتیجهٔ بک‌تست؛ account for یعنی «در محاسبه لحاظ کردن»." },
+        { category: "داده و بک‌تست", register: "formal", english: "The results change when we use out-of-sample data.", pronunciation: "دِ ریزالتس چِینج وِن وی یوز آوت‌آو‌سَمپِل دِیتا.", translation: "وقتی از دادهٔ خارج از نمونه استفاده می‌کنیم، نتایج تغییر می‌کنند.", usage: "هشدار محتاطانه که نتیجه شاید فقط روی دادهٔ آموزشی خوب بوده؛ لحنش گزارشی است، نه قضاوتی." },
+        { category: "کدنویسی و عملکرد", register: "casual", english: "I found a bug in the order-book update logic.", pronunciation: "آی فاوند اَ باگ این دی اُردِر‌بوک آپدِیت لاجیک.", translation: "یک باگ در منطق به‌روزرسانی دفتر سفارش پیدا کردم.", usage: "گزارش اولیه به هم‌تیمی؛ محل دقیق باگ را بگو تا بقیه بدانند کدام بخش را فعلاً دست نزنند." },
+        { category: "کدنویسی و عملکرد", register: "formal", english: "This function is a bottleneck in the data pipeline.", pronunciation: "دیس فانکشن ایز اَ باتِل‌نِک این دِ دِیتا پایپ‌لاین.", translation: "این تابع گلوگاه جریان پردازش داده است.", usage: "وقتی اندازه گرفته‌ای و می‌دانی کدام بخش سرعت کل فرایند را محدود می‌کند؛ بدون اندازه‌گیری این ادعا را نکن." },
+        { category: "کدنویسی و عملکرد", register: "casual", english: "Let's profile the code to find where the time goes.", pronunciation: "لِتس پروفایل دِ کود تو فایند وِر دِ تایم گوز.", translation: "بیا کد را پروفایل کنیم تا ببینیم زمان کجا صرف می‌شود.", usage: "پیشنهاد اندازه‌گیری به‌جای حدس زدن، وقتی بحث دربارهٔ کندی کد بالا گرفته است." },
+        { category: "همکاری تیمی", register: "formal", english: "Could you clarify the assumptions behind this model?", pronunciation: "کود یو کِلَریفای دی اَسامپشنز بیهایند دیس مادِل؟", translation: "ممکن است فرض‌های پشت این مدل را روشن کنید؟", usage: "پیش از پیاده‌سازی مدل یک پژوهشگر؛ سؤال را دربارهٔ فرض‌ها می‌پرسی، نه دربارهٔ درست یا غلط بودن کار او." },
+        { category: "همکاری تیمی", register: "written", english: "I'll add tests and open a pull request.", pronunciation: "آیل اَد تِستس اَند اوپِن اَ پول ریکوئِست.", translation: "تست اضافه می‌کنم و یک درخواست ادغام (PR) باز می‌کنم.", usage: "پایان پیام وضعیت در Slack؛ گام بعدی را مشخص می‌کند تا کسی نپرسد «بعدش چی؟»." },
+        { category: "همکاری تیمی", register: "written", english: "Heads-up: the backtest numbers in the doc don't include costs yet.", pronunciation: "هِدز‌آپ: دِ بَک‌تِست نامبِرز این دِ داک دونت اینکلود کاستس یِت.", translation: "اطلاع: عددهای بک‌تست در سند هنوز هزینه‌ها را لحاظ نکرده‌اند.", usage: "Heads-up برای هشدار کوتاه پیش از آن‌که کسی از عددی اشتباه استفاده کند؛ در کانال تیم رایج است." },
+        { category: "همکاری تیمی", register: "written", english: "The PR is ready for review. The main change is in the data loader.", pronunciation: "دِ پی‌آر ایز رِدی فور ریویو. دِ مِین چِینج ایز این دِ دِیتا لودِر.", translation: "PR آمادهٔ بازبینی است. تغییر اصلی در بارگذار داده است.", usage: "وقتی بازبینی می‌خواهی، بگو از کجا شروع کنند؛ وقت بازبین را صرفه‌جویی می‌کند." }
+      ],
+      mistakes: [
+        { wrong: "I work as Quant Developer.", right: "I work as a Quant Developer.", note: "برای نام شغل در حالت مفرد حرف تعریف a/an لازم است: I'm a developer / I work as an engineer." },
+        { wrong: "I graduated from computer engineering.", right: "I have a degree in computer engineering.", note: "graduate from فقط برای نام دانشگاه یا مدرسه است (graduated from Tehran University). برای رشته بگو I have a degree in … یا I studied …." },
+        { wrong: "I have three years experience in Python.", right: "I have three years of experience with Python.", note: "بعد از مدت زمان، of لازم است: three years of experience. برای ابزار و زبان معمولاً with یا in به‌کار می‌رود؛ with رایج‌تر است." },
+        { wrong: "The backtest runs very slowly than before.", right: "The backtest runs much more slowly than before.", note: "very با صفت یا قید تفضیلی (با than) نمی‌آید؛ برای تأکید روی مقایسه از much یا a lot استفاده کن: much slower / much more slowly." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: بررسی نتیجهٔ بک‌تست",
+          kind: "meeting",
+          lines: [
+            { speaker: "Researcher", english: "The backtest looks promising. Did you include transaction costs?", persian: "نتیجهٔ بک‌تست امیدوارکننده به نظر می‌رسد. هزینه‌های معامله را هم لحاظ کردی؟" },
+            { speaker: "Quant Developer", english: "Not yet. I'll add them and rerun the tests.", persian: "هنوز نه. اضافه‌شان می‌کنم و آزمون‌ها را دوباره اجرا می‌کنم." },
+            { speaker: "Researcher", english: "Great. Please also check for missing market data.", persian: "عالی. لطفاً دادهٔ ازدست‌رفتهٔ بازار را هم بررسی کن." },
+            { speaker: "Quant Developer", english: "Good point. The market data has a gap around 10 a.m. on two days. Let's validate the data before running the backtest again.", persian: "نکتهٔ خوبی است. در دادهٔ بازار، در دو روز حوالی ساعت ۱۰ صبح یک فاصله هست. قبل از اجرای دوبارهٔ بک‌تست، داده را اعتبارسنجی کنیم." },
+            { speaker: "Researcher", english: "Agreed. Could you also run it on out-of-sample data?", persian: "موافقم. می‌توانی روی دادهٔ خارج از نمونه هم اجرایش کنی؟" },
+            { speaker: "Quant Developer", english: "Sure. Until then, I'd treat these numbers as preliminary. I'll share the updated results on Thursday.", persian: "حتماً. تا آن موقع، این عددها را مقدماتی در نظر می‌گیرم. نتیجهٔ به‌روزشده را پنج‌شنبه به اشتراک می‌گذارم." }
+          ]
+        },
+        {
+          title: "پیام Slack: هشدار و درخواست بازبینی",
+          kind: "message",
+          lines: [
+            { speaker: "Quant Developer", english: "Heads-up: the backtest numbers in the doc don't include costs yet. I've added transaction costs and slippage, and the PR is ready for review. The main change is in the cost model.", persian: "اطلاع: عددهای بک‌تست در سند هنوز هزینه‌ها را لحاظ نکرده‌اند. هزینهٔ معامله و اختلاف قیمت اجرا را اضافه کرده‌ام و PR آمادهٔ بازبینی است. تغییر اصلی در مدل هزینه است." },
+            { speaker: "Researcher", english: "Thanks for flagging that. I'll review it this afternoon.", persian: "ممنون که اطلاع دادی. امروز بعدازظهر بازبینی‌اش می‌کنم." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [2, 6, 9, 11, 13],
+        fillBlanks: [
+          { sentence: "Did you account ___ transaction costs?", options: ["for", "to", "with"], answer: "for", note: "account for something: چیزی را در محاسبه لحاظ کردن." },
+          { sentence: "I have three years ___ experience with Python.", options: ["of", "in", "with"], answer: "of", note: "بعد از مدت زمان: three years of experience." },
+          { sentence: "I work ___ a Quant Developer.", options: ["as", "like", "in"], answer: "as", note: "برای نقش و سمت از as استفاده می‌شود؛ like یعنی «شبیه»." },
+          { sentence: "Let's validate the data before ___ the backtest.", options: ["running", "run", "to run"], answer: "running", note: "بعد از before به‌عنوان حرف اضافه، فعل -ing می‌گیرد." }
+        ],
+        rewrite: [
+          { prompt: "این سؤال از یک پژوهشگر را مؤدبانه و دقیق کن:", source: "Your model is wrong. What did you assume?", model: "Could you clarify the assumptions behind this model? I'm getting different numbers on my side." },
+          { prompt: "این پیام Slack را حرفه‌ای‌تر و مشخص‌تر کن:", source: "Code slow. Will fix later.", model: "This function is a bottleneck in the data pipeline. I'll profile it today and share what I find." }
+        ],
+        translate: [
+          { persian: "قبل از اجرای بک‌تست، داده را اعتبارسنجی می‌کنم.", model: "I'll validate the data before running the backtest." },
+          { persian: "سه سال سابقهٔ کار با Python دارم.", model: "I have three years of experience with Python." },
+          { persian: "یک باگ در تابع بازده پیدا کردم؛ تست اضافه می‌کنم و PR باز می‌کنم.", model: "I found a bug in the returns function. I'll add a test and open a pull request." }
+        ],
+        speaking: "فرض کن در مصاحبهٔ شغلی از تو می‌پرسند «What does a Quant Developer do?». در ۴۵ تا ۶۰ ثانیه، با صدای بلند جواب بده: (۱) نقش را در یک جمله تعریف کن، (۲) بگو با چه کسانی کار می‌کنی، (۳) یک نمونهٔ کار با داده یا بک‌تست را توضیح بده، و (۴) بگو قبل از اعتماد به یک نتیجه چه چیزی را بررسی می‌کنی (مثلاً transaction costs یا out-of-sample data).",
+        production: {
+          task: "در درس ۲ مسیر Quant، تابع simple_returns را با اعتبارسنجی ورودی و تست می‌نویسی. توضیح یک PR (۳ تا ۵ جمله) به انگلیسی بنویس: تابع چه می‌کند، با ورودی نامعتبر (کمتر از دو قیمت، صفر، منفی، NaN) چه رفتاری دارد، چه تست‌هایی اضافه کردی، و از بازبین بخواه از کجا شروع کند.",
+          link: "../../quant-developer/lessons/02-python-basics/index.html",
+          linkLabel: "درس ۲ مسیر Quant: پایه‌های Python",
+          model: "This PR adds simple_returns, which computes consecutive simple returns from a list of prices. It raises a ValueError if there are fewer than two prices or if any price is non-numeric, zero, negative, or NaN. I added unit tests for a normal series and for each invalid case. The main change is in week02_returns.py, so that's the best place to start the review."
+        }
       }
-      nextButton.disabled = false;
-    }
-
-    nextButton.addEventListener("click", () => {
-      questionIndex = (questionIndex + 1) % quizQuestions.length;
-      renderQuestion();
-    });
-
-    renderPhrases();
-    renderQuestion();
+    };
   </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>

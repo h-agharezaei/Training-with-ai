@@ -23,6 +23,7 @@
 Training with AI/
 ├── README.md
 ├── study-plan.md
+├── assets/            طراحی مشترک و فونت (راهنما: assets/README.md)
 ├── english/
 │   ├── README.md
 │   ├── assets/

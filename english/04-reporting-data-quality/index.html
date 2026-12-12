@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="درس ۴ انگلیسی کاری: گزارش دقیق مشکل‌های کیفیت داده (فاصله، تکراری، مقدار نامعتبر، منطقهٔ زمانی) بدون حدس‌زدن دربارهٔ علت.">
   <title>درس ۴ انگلیسی کاری | گزارش کیفیت داده</title>
-  <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
 </head>
 <body>
   <header class="hero"><div class="page">
@@ -124,7 +124,7 @@
         speaking: "فرض کن در stand-up روزانه هستی و اعتبارسنج تو در فایل قیمت یک timestamp تکراری و یک فاصلهٔ دوروزه پیدا کرده است. در ۴۵ تا ۶۰ ثانیه، با صدای بلند، گزارش بده: چه چیزی پیدا شد، کجا (شمارهٔ ردیف یا بازهٔ زمانی)، چه اثری روی محاسبه‌ها دارد، و گام بعدی چیست. دست‌کم یک بار از We haven't confirmed the cause yet و یک بار از So far استفاده کن و علت را حدس نزن.",
         production: {
           task: "در تمرین اجرایی این هفته (درس ۳ Quant) اعتبارسنجی می‌نویسی که مشکل‌های فایل prices_dirty.csv را با شمارهٔ ردیف گزارش می‌کند. خروجی اعتبارسنج خودت را به یک پیام Slack کوتاه (۴ تا ۵ جمله) برای پژوهشگر تیم تبدیل کن: دست‌کم سه مشکل را با شمارهٔ ردیف بگو، دامنهٔ اثر را مشخص کن، علت را حدس نزن، و گام بعدی را بنویس.",
-          link: "../../quant-developer/lessons/03-market-data/README.md",
+          link: "../../quant-developer/lessons/03-market-data/index.html",
           linkLabel: "درس ۳ مسیر Quant: دادهٔ بازار و سری زمانی",
           model: "Hi Sara, the validator found issues in 7 of the 17 rows in prices_dirty.csv. Row 4 has no timezone offset, row 8 has a negative volume, row 12 is missing the closing price, and row 14 duplicates the timestamp on row 13. We haven't confirmed the cause yet, so I've flagged these rows instead of dropping them. Next step: agree on a policy for duplicates and missing values before we compute returns."
         }

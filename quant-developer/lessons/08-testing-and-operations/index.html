@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="درس ۸: آزمون‌پذیری و عملیات — تست، logging، مدیریت خطا و بازتولید.">
+  <title>درس ۸: آزمون‌پذیری و عملیات | Quant Developer</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/lesson.css">
+</head>
+<body>
+  <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
+  <header class="hero">
+    <div class="page">
+      <div class="eyebrow">مسیر فنی Quant Developer · درس ۸ · هفتهٔ ۸</div>
+      <h1>آزمون‌پذیری و عملیات</h1>
+      <p>تست، logging، مدیریت خطا و بازتولید.</p>
+      <a class="hero-link" href="../../README.md">← نقشهٔ راه Quant Developer</a>
+    </div>
+  </header>
+
+  <main class="page prose">
+<section class="goals">
+<h2>هدف‌ها</h2>
+<ul><li>تفاوت تست واحد، یکپارچه‌سازی و end-to-end</li><li>ساخت ورودی‌های مرزی برای کشف خطا</li><li>ثبت اطلاعات مفید بدون پنهان‌کردن خطا</li></ul>
+</section>
+<section>
+<h2>لایه‌های تست</h2>
+<ul><li><strong>Unit test:</strong> یک تابع یا جزء کوچک را با ورودی کنترل‌شده می‌آزماید.</li><li><strong>Integration test:</strong> تعامل چند جزء و قرارداد بین آن‌ها را بررسی می‌کند.</li><li><strong>End-to-end test:</strong> یک جریان بزرگ‌تر را از ورودی تا خروجی می‌سنجد؛ کندتر و حساس‌تر به محیط است.</li><li><strong>Regression test:</strong> نمونهٔ خطای قبلی را نگه می‌دارد تا همان مشکل دوباره دیده شود.</li></ul>
+<p>برای دادهٔ زمانی، فقط حالت عادی را تست نکن؛ دادهٔ خالی، مقدار مرزی، timestamp تکراری، مقدار غیرمتناهی و ترتیب نامعتبر را نیز در نظر بگیر.</p>
+</section>
+<section>
+<h2>مثال با کتابخانهٔ استاندارد</h2>
+<p>فرض کن <code>simple_returns</code> درس Python را داری:</p>
+<pre><code class="language-python">import unittest
+
+class ReturnsTests(unittest.TestCase):
+    def test_known_values(self):
+        result = simple_returns([100, 110])
+        self.assertAlmostEqual(result[0], 0.1)
+
+    def test_rejects_zero_price(self):
+        with self.assertRaises(ValueError):
+            simple_returns([100, 0])
+
+    def test_rejects_single_price(self):
+        with self.assertRaises(ValueError):
+            simple_returns([100])</code></pre>
+<p>هر تست باید مستقل و قابل‌تکرار باشد؛ از قیمت یا پاسخ زندهٔ سرویس بیرونی به‌عنوان oracle استفاده نکن.</p>
+</section>
+<section>
+<h2>Logging و پیکربندی</h2>
+<ul><li>پیام خطا باید بگوید کدام اجرا، فایل یا رکورد مشکل داشته است.</li><li>اطلاعات حساس و credential را وارد log نکن.</li><li>تنظیمات را از کد محاسبه جدا نگه دار و همراه نتیجه نسخهٔ آن‌ها را ثبت کن.</li><li>خطای غیرمنتظره را پنهان نکن؛ آن را با زمینهٔ کافی گزارش بده و اجرای نامعتبر را موفق جلوه نده.</li></ul>
+</section>
+<section>
+<h2>تمرین</h2>
+<ol><li>برای اعتبارسنجی timestamp یک تست عادی و دو تست مرزی تعریف کن.</li><li>یک پیام log بنویس که شناسهٔ اجرا و شمارهٔ ردیف را داشته باشد، اما دادهٔ حساس را ثبت نکند.</li><li>توضیح بده چرا mock کردن سرویس بیرونی در تست واحد مفید است.</li></ol>
+<details><summary>پاسخ پیشنهادی</summary>
+<ol><li>زمان معتبر، timestamp گمشده، و timestamp تکراری یا نامرتب.</li><li>نمونه: <code>run_id=... row_number=... validation_failed=missing_timestamp</code>.</li><li>تست را مستقل، سریع و قابل‌تکرار می‌کند و رفتار جزء خودمان را می‌سنجد.</li></ol>
+</details>
+</section>
+<section class="hands-on">
+<h2>تمرین اجرایی</h2>
+<p>این هفته خودِ تست را می‌نویسی: سه تست <code>skip</code>شده در <code>tests/test_week08_your_tests.py</code> را با تست واقعی جایگزین کن.</p>
+<ul><li>اجرای تست از پوشهٔ <code>quant-developer/code</code>: <code>python3 -m unittest tests.test_week08_your_tests -v</code></li><li>راهنمای کامل: <a href="../../code/README.md">پوشهٔ کد</a></li></ul>
+</section>
+    <nav class="lesson-nav" aria-label="پیمایش درس‌ها">
+      <a href="../07-system-design/index.html">→ درس قبل: طراحی سیستم‌های پژوهشی و اجرایی</a>
+      <a href="../../../study-plan.html">برنامهٔ مطالعاتی</a>
+      <a href="../09-performance/index.html">درس بعد: کارایی و مقیاس‌پذیری ←</a>
+    </nav>
+  </main>
+  <footer class="page">مثال‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری یا سیگنال معاملاتی نیستند.</footer>
+</body>
+</html>

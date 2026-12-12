@@ -35,15 +35,15 @@ QUANT_TARGET=solutions python3 -m unittest
 
 | هفته | درس | فایل تمرین | تست |
 |---|---|---|---|
-| ۲ | [پایه‌های Python](../lessons/02-python-basics/README.md) | `exercises/week02_returns.py` | `tests.test_week02_returns` |
-| ۳ | [دادهٔ بازار](../lessons/03-market-data/README.md) | `exercises/week03_market_data.py` | `tests.test_week03_market_data` |
-| ۴ | [آمار و بازده](../lessons/04-statistics-and-returns/README.md) | `exercises/week04_statistics.py` | `tests.test_week04_statistics` |
-| ۵ | [بک‌تست](../lessons/05-backtesting/README.md) | `exercises/week05_backtest.py` | `tests.test_week05_backtest` |
-| ۶ | [ریسک](../lessons/06-risk-and-evaluation/README.md) | `exercises/week06_risk.py` | `tests.test_week06_risk` |
-| ۷ | [طراحی سیستم](../lessons/07-system-design/README.md) | تمرین کتبی؛ ساختار pipeline هفتهٔ ۱۰ را از پیش طراحی کن | — |
-| ۸ | [آزمون‌پذیری](../lessons/08-testing-and-operations/README.md) | `tests/test_week08_your_tests.py` — این بار خودِ تست را می‌نویسی | `tests.test_week08_your_tests` |
-| ۹ | [کارایی](../lessons/09-performance/README.md) | `exercises/week09_performance.py` | `tests.test_week09_performance` |
-| ۱۰ | [پروژهٔ پایانی](../lessons/10-capstone/README.md) | `exercises/week10_pipeline.py` | `tests.test_week10_pipeline` |
+| ۲ | [پایه‌های Python](../lessons/02-python-basics/index.html) | `exercises/week02_returns.py` | `tests.test_week02_returns` |
+| ۳ | [دادهٔ بازار](../lessons/03-market-data/index.html) | `exercises/week03_market_data.py` | `tests.test_week03_market_data` |
+| ۴ | [آمار و بازده](../lessons/04-statistics-and-returns/index.html) | `exercises/week04_statistics.py` | `tests.test_week04_statistics` |
+| ۵ | [بک‌تست](../lessons/05-backtesting/index.html) | `exercises/week05_backtest.py` | `tests.test_week05_backtest` |
+| ۶ | [ریسک](../lessons/06-risk-and-evaluation/index.html) | `exercises/week06_risk.py` | `tests.test_week06_risk` |
+| ۷ | [طراحی سیستم](../lessons/07-system-design/index.html) | تمرین کتبی؛ ساختار pipeline هفتهٔ ۱۰ را از پیش طراحی کن | — |
+| ۸ | [آزمون‌پذیری](../lessons/08-testing-and-operations/index.html) | `tests/test_week08_your_tests.py` — این بار خودِ تست را می‌نویسی | `tests.test_week08_your_tests` |
+| ۹ | [کارایی](../lessons/09-performance/index.html) | `exercises/week09_performance.py` | `tests.test_week09_performance` |
+| ۱۰ | [پروژهٔ پایانی](../lessons/10-capstone/index.html) | `exercises/week10_pipeline.py` | `tests.test_week10_pipeline` |
 
 هفته‌های ۴ و ۵ از تابع‌های هفتهٔ ۲ استفاده می‌کنند و هفتهٔ ۱۰ از همهٔ هفته‌ها. پس به‌ترتیب جلو برو.
 

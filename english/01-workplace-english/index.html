@@ -3,395 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="درس اول انگلیسی محاوره‌ای برای محیط کار؛ عبارت‌های کاربردی، ترجمه، تلفظ و تمرین.">
-  <title>انگلیسی محاوره‌ای در محیط کار | مسیر انگلیسی، درس ۱</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #17233b;
-      --muted: #64708a;
-      --paper: #f5f7fb;
-      --card: #fff;
-      --line: #e2e8f2;
-      --primary: #3659d9;
-      --primary-dark: #2845b5;
-      --mint: #e7f7f1;
-      --mint-ink: #167354;
-      --gold: #fff3d8;
-      --shadow: 0 14px 40px rgb(34 53 94 / 8%);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Tahoma, Arial, sans-serif;
-      line-height: 1.8;
-    }
-
-    button, select { font: inherit; }
-    button { cursor: pointer; }
-
-    .page { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 48px 0 44px;
-      background: #101b35;
-      color: white;
-    }
-
-    .hero::after {
-      position: absolute;
-      top: -110px;
-      left: -60px;
-      width: 340px;
-      height: 340px;
-      border: 1px solid rgb(255 255 255 / 12%);
-      border-radius: 50%;
-      box-shadow: 0 0 0 38px rgb(255 255 255 / 3%), 0 0 0 78px rgb(255 255 255 / 3%);
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero-content { position: relative; z-index: 1; }
-    .eyebrow { color: #b7c5ff; font-size: .9rem; font-weight: 700; }
-    h1 { max-width: 720px; margin: 10px 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.35; }
-    .hero p { max-width: 680px; margin: 0; color: #d3dcf4; }
-
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .pill { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; color: #e6ebff; font-size: .85rem; }
-
-    main { padding: 32px 0 64px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
-    h2 { margin: 0; font-size: 1.45rem; }
-    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
-
-    .callout {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 30px;
-      padding: 17px 20px;
-      border: 1px solid #d5e9e1;
-      border-radius: 16px;
-      background: var(--mint);
-      color: var(--mint-ink);
-    }
-    .callout strong { display: block; color: #115c44; }
-    .callout p { margin: 3px 0 0; }
-
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .toolbar label { color: var(--muted); font-size: .9rem; }
-    select, .secondary-button {
-      min-height: 42px;
-      padding: 8px 13px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-      color: var(--ink);
-    }
-    .secondary-button:hover { border-color: #b7c5ff; }
-    .count { margin-inline-start: auto; color: var(--muted); font-size: .88rem; }
-
-    .phrase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .phrase-card {
-      display: flex;
-      min-height: 220px;
-      flex-direction: column;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--card);
-      box-shadow: 0 4px 14px rgb(34 53 94 / 3%);
-    }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .category { padding: 3px 9px; border-radius: 999px; background: #edf1ff; color: #354fad; font-size: .77rem; }
-    .number { color: #9aa4b6; font-size: .82rem; }
-    .english {
-      margin: 15px 0 8px;
-      color: #182b55;
-      direction: ltr;
-      font-family: Arial, sans-serif;
-      font-size: 1.13rem;
-      font-weight: 700;
-      line-height: 1.55;
-      text-align: left;
-    }
-    .pronunciation { margin: 0; color: #73809a; direction: ltr; font-size: .85rem; text-align: left; }
-    .translation { margin: 11px 0 0; color: var(--ink); }
-    .usage { margin: 8px 0 0; color: var(--muted); font-size: .87rem; }
-    .card-actions { margin-top: auto; padding-top: 12px; }
-    .reveal-button { padding: 0; border: 0; background: none; color: var(--primary); font-weight: 700; }
-    .reveal-button:hover { color: var(--primary-dark); }
-    [hidden] { display: none !important; }
-
-    .practice {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 22px;
-      margin-top: 42px;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: white;
-      box-shadow: var(--shadow);
-    }
-    .practice h2 { margin-bottom: 6px; }
-    .practice-intro p { margin: 0; color: var(--muted); }
-    .quiz-box { padding: 18px; border-radius: 14px; background: #f6f8ff; }
-    .quiz-label { color: var(--muted); font-size: .86rem; }
-    .question { margin: 8px 0 14px; font-size: 1.08rem; font-weight: 700; }
-    .choices { display: grid; gap: 8px; }
-    .choice {
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-      color: var(--ink);
-      text-align: right;
-    }
-    .choice:hover:not(:disabled) { border-color: #9baeff; }
-    .choice:disabled { cursor: default; opacity: 1; }
-    .choice.correct { border-color: #8bcdb1; background: #e9f8f0; }
-    .choice.incorrect { border-color: #efb4b4; background: #fff0f0; }
-    .feedback { min-height: 28px; margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
-    .primary-button { padding: 9px 16px; border: 0; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; }
-    .primary-button:hover { background: var(--primary-dark); }
-    .primary-button:disabled { cursor: default; opacity: .5; }
-
-    .roadmap { margin-top: 42px; }
-    .roadmap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-    .roadmap-item { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: white; }
-    .roadmap-item span { display: inline-block; margin-bottom: 7px; color: var(--primary); font-size: .82rem; font-weight: 700; }
-    .roadmap-item strong { display: block; }
-    .roadmap-item p { margin: 5px 0 0; color: var(--muted); font-size: .86rem; }
-    .roadmap-item a { display: inline-block; margin-top: 8px; color: var(--primary); font-size: .88rem; font-weight: 700; text-decoration: none; }
-    .roadmap-item a:hover { text-decoration: underline; }
-    footer { padding: 20px 0 32px; color: var(--muted); font-size: .85rem; text-align: center; }
-
-    @media (max-width: 850px) {
-      .phrase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      .page { width: min(100% - 24px, 1120px); }
-      .hero { padding: 36px 0; }
-      main { padding-top: 24px; }
-      .section-heading { align-items: flex-start; }
-      .phrase-grid, .practice, .roadmap-grid { grid-template-columns: 1fr; }
-      .practice { padding: 16px; }
-      .phrase-card { min-height: 205px; }
-      .count { width: 100%; margin-inline-start: 0; }
-    }
-  </style>
+  <meta name="description" content="درس ۱ انگلیسی کاری: سلام‌واحوال‌پرسی، معرفی خود، گزارش در stand-up، درخواست کمک و هماهنگی مؤدبانه با همکاران.">
+  <title>درس ۱ انگلیسی کاری | محاورهٔ کاری</title>
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="page hero-content">
-      <div class="eyebrow">مجموعهٔ آموزش انگلیسی برای کار</div>
-      <h1>محاورهٔ کاری را ساده و طبیعی شروع کن</h1>
-      <p>درس اول: عبارت‌های کوتاه و پرکاربرد برای شروع گفت‌وگو، جلسه، درخواست کمک و هماهنگی کارها.</p>
-      <div class="hero-meta">
-        <span class="pill">سطح: مقدماتی تا متوسط</span>
-        <span class="pill">زمان پیشنهادی: ۱۵ دقیقه</span>
-        <span class="pill">۱۲ عبارت کاربردی + تمرین</span>
-      </div>
+  <header class="hero"><div class="page">
+    <div class="eyebrow">انگلیسی کاری · درس ۱ · هفتهٔ ۱</div>
+    <h1>محاورهٔ کاری را ساده و طبیعی شروع کن</h1>
+    <p>عبارت‌های کوتاه و پرکاربرد برای احوال‌پرسی، معرفی خودت به تیم، گزارش در stand-up، درخواست کمک و هماهنگی کارها.</p>
+    <div class="hero-meta">
+      <span class="pill">سطح: مقدماتی</span>
+      <span class="pill">زمان: ۴۰ دقیقه</span>
+      <span class="pill">۱۵ عبارت · ۲ گفت‌وگو · ۶ تمرین</span>
     </div>
-  </header>
+  </div></header>
 
   <main class="page">
-    <div class="callout">
-      <span aria-hidden="true">✦</span>
-      <div>
-        <strong>روش پیشنهادی من</strong>
-        <p>هر بار ۵ تا ۷ جمله یاد بگیر؛ آن‌ها را با صدای بلند تکرار کن و برای هر جمله یک مثال از شغل خودت بساز. هدف، استفادهٔ طبیعی است نه حفظ کردن ترجمهٔ کلمه‌به‌کلمه.</p>
-      </div>
-    </div>
-
-    <section aria-labelledby="phrases-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="phrases-title">عبارت‌های درس اول</h2>
-          <p>ترجمه و موقعیت استفاده را با دکمهٔ هر کارت ببین.</p>
-        </div>
-      </div>
-      <div class="toolbar">
-        <label for="category-filter">دسته‌بندی:</label>
-        <select id="category-filter">
-          <option value="all">همهٔ عبارت‌ها</option>
-          <option value="شروع گفتگو">شروع گفتگو</option>
-          <option value="جلسه">جلسه</option>
-          <option value="درخواست و همکاری">درخواست و همکاری</option>
-          <option value="هماهنگی">هماهنگی</option>
-        </select>
-        <button class="secondary-button" id="toggle-all" type="button">نمایش ترجمه‌ها</button>
-        <span class="count" id="phrase-count" aria-live="polite"></span>
-      </div>
-      <div class="phrase-grid" id="phrase-grid"></div>
+    <section class="intro lesson-section">
+      <strong>بعد از این درس می‌توانی:</strong>
+      <ul class="goals">
+        <li>با همکاران احوال‌پرسی کنی و خودت را در یکی دو جمله به تیم تازه معرفی کنی.</li>
+        <li>در stand-up روزانه بگویی دیروز چه کردی، امروز چه می‌کنی و کجا گیر کرده‌ای.</li>
+        <li>مؤدبانه کمک یا بازبینی بخواهی، مسئولیت کاری را بپذیری و زمان جلسه را هماهنگ کنی.</li>
+      </ul>
     </section>
 
-    <section class="practice" aria-labelledby="practice-title">
-      <div class="practice-intro">
-        <h2 id="practice-title">تمرین کوتاه</h2>
-        <p>معنی جمله را انتخاب کن. بعد از پاسخ، توضیح را می‌بینی و می‌توانی سؤال بعدی را شروع کنی.</p>
-      </div>
-      <div class="quiz-box" id="quiz-box" aria-live="polite">
-        <div class="quiz-label" id="quiz-label">سؤال ۱ از ۵</div>
-        <div class="question" id="quiz-question"></div>
-        <div class="choices" id="quiz-choices"></div>
-        <p class="feedback" id="quiz-feedback"></p>
-        <button class="primary-button" id="next-question" type="button" disabled>سؤال بعدی</button>
-      </div>
-    </section>
+    <section class="lesson-section" id="vocabulary"></section>
+    <section class="lesson-section" id="phrases"></section>
+    <section class="lesson-section" id="mistakes"></section>
+    <section class="lesson-section" id="dialogues"></section>
+    <section class="lesson-section" id="exercises"></section>
 
-    <section class="roadmap" aria-labelledby="roadmap-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="roadmap-title">پیشنهاد برای ادامهٔ آموزش</h2>
-          <p>درس‌های بعدی بر اساس نیاز کاری شما تنظیم می‌شوند:</p>
-        </div>
-      </div>
-      <div class="roadmap-grid">
-        <article class="roadmap-item"><span>درس ۱ · امروز</span><strong>شروع و هماهنگی</strong><p>سلام‌و‌احوال‌پرسی، جلسه و درخواست‌های ساده.</p></article>
-        <article class="roadmap-item"><span>درس ۲ · موضوع انتخابی شما</span><strong>انگلیسی کاری برای Quant Developer</strong><p>واژگان و گفت‌وگو دربارهٔ دادهٔ بازار، بک‌تست، کدنویسی و همکاری با تیم کوانت.</p><a href="../02-quant-developer/index.html">رفتن به درس دوم ←</a></article>
-        <article class="roadmap-item"><span>درس ۳</span><strong>ایمیل و پیگیری</strong><p>درخواست به‌روزرسانی، یادآوری و تعیین مهلت.</p></article>
-        <article class="roadmap-item"><span>درس ۴</span><strong>مکالمهٔ تلفنی</strong><p>شروع تماس، شفاف‌سازی و جمع‌بندی توافق‌ها.</p></article>
-      </div>
-    </section>
+    <nav class="nav">
+      <a href="../README.md">فهرست درس‌ها</a>
+      <a href="../02-quant-developer/index.html">درس بعد: انگلیسی برای Quant Developer ←</a>
+      <a href="../../study-plan.html">برنامهٔ مطالعاتی</a>
+    </nav>
   </main>
-  <footer class="page">برای بهترین نتیجه، جمله‌ها را با صدای بلند تمرین کن و در گفت‌وگوی واقعی به کار ببر.</footer>
+  <footer class="page">هر بار ۵ تا ۷ عبارت را با صدای بلند تکرار کن و برای هر کدام یک مثال از کار خودت بساز. درس بعد واژگان نقش Quant Developer است و از درس ۳ به بعد، هر درس یک موقعیت مشخص کاری را تمرین می‌کند: روشن‌کردن نیازمندی، گزارش کیفیت داده، توضیح آمار و بازبینی کد.</footer>
 
   <script>
-    const phrases = [
-      { category: "شروع گفتگو", english: "How's your day going?", pronunciation: "هاوز یور دِی گوئینگ؟", translation: "روزت چطور پیش می‌ره؟", usage: "برای شروع یک گفت‌وگوی دوستانه با همکار." },
-      { category: "شروع گفتگو", english: "Good to see you again.", pronunciation: "گود تو سی یو اَگِن.", translation: "خوشحالم دوباره می‌بینمت.", usage: "وقتی همکارت را بعد از مدتی می‌بینی." },
-      { category: "جلسه", english: "Shall we get started?", pronunciation: "شَل وی گِت اِستارتِد؟", translation: "شروع کنیم؟", usage: "برای شروع مؤدبانهٔ جلسه یا بحث." },
-      { category: "جلسه", english: "Could you walk us through it?", pronunciation: "کود یو واک اَس ثرو ایت؟", translation: "ممکنه مرحله‌به‌مرحله توضیحش بدی؟", usage: "وقتی می‌خواهی همکارت موضوع یا روندی را توضیح دهد." },
-      { category: "جلسه", english: "That makes sense to me.", pronunciation: "ذَت مِیکس سِنس تو می.", translation: "برای من منطقیه / متوجه شدم.", usage: "برای نشان‌دادن اینکه توضیح را فهمیده‌ای." },
-      { category: "درخواست و همکاری", english: "Could you give me a hand with this?", pronunciation: "کود یو گیو می اَ هَند ویت دیس؟", translation: "ممکنه توی این کار کمکم کنی؟", usage: "درخواست کمک دوستانه و مؤدبانه." },
-      { category: "درخواست و همکاری", english: "Would you mind taking a look?", pronunciation: "وود یو مایند تِیکینگ اَ لوک؟", translation: "ممکنه یک نگاهی بهش بندازی؟", usage: "برای درخواست بررسی یک فایل، متن یا کار." },
-      { category: "درخواست و همکاری", english: "I'll take care of it.", pronunciation: "آیل تِیک کِر آو ایت.", translation: "من انجامش می‌دم / رسیدگیش با من.", usage: "وقتی مسئولیت انجام کاری را می‌پذیری." },
-      { category: "هماهنگی", english: "Does that work for you?", pronunciation: "داز ذَت وِرک فور یو؟", translation: "این زمان / برنامه برات مناسبه؟", usage: "برای هماهنگ‌کردن زمان یا پیشنهاد یک برنامه." },
-      { category: "هماهنگی", english: "I'll get back to you by tomorrow.", pronunciation: "آیل گِت بَک تو یو بای تومارو.", translation: "تا فردا بهت خبر می‌دم.", usage: "وقتی برای بررسی موضوعی به زمان نیاز داری." },
-      { category: "هماهنگی", english: "Just to clarify, we're meeting at two, right?", pronunciation: "جاست تو کِلَریفای، ویر میتینگ اَت تو، رایت؟", translation: "فقط برای اطمینان، ساعت دو جلسه داریم، درسته؟", usage: "برای مطمئن‌شدن از جزئیات قرار یا توافق." },
-      { category: "هماهنگی", english: "Thanks for the update.", pronunciation: "ثَنکس فور دی آپدِیت.", translation: "ممنون که خبر دادی / به‌روزرسانی را فرستادی.", usage: "پاسخ کوتاه و حرفه‌ای پس از دریافت خبر یا وضعیت کار." }
-    ];
-
-    const grid = document.getElementById("phrase-grid");
-    const filter = document.getElementById("category-filter");
-    const count = document.getElementById("phrase-count");
-    const toggleAll = document.getElementById("toggle-all");
-    let allVisible = false;
-
-    function renderPhrases() {
-      const selected = filter.value;
-      const shown = phrases.filter((phrase) => selected === "all" || phrase.category === selected);
-      grid.innerHTML = shown.map((phrase) => {
-        const index = phrases.indexOf(phrase) + 1;
-        return `
-          <article class="phrase-card">
-            <div class="card-top"><span class="category">${phrase.category}</span><span class="number">${String(index).padStart(2, "0")}</span></div>
-            <p class="english" lang="en">${phrase.english}</p>
-            <p class="pronunciation" lang="fa">${phrase.pronunciation}</p>
-            <div class="translation" hidden><strong>معنی:</strong> ${phrase.translation}<p class="usage">${phrase.usage}</p></div>
-            <div class="card-actions"><button class="reveal-button" type="button" aria-expanded="false">نمایش معنی و کاربرد</button></div>
-          </article>`;
-      }).join("");
-      count.textContent = `${shown.length} عبارت`;
-      grid.querySelectorAll(".reveal-button").forEach((button) => {
-        button.addEventListener("click", () => {
-          const card = button.closest(".phrase-card");
-          const translation = card.querySelector(".translation");
-          translation.hidden = !translation.hidden;
-          button.setAttribute("aria-expanded", String(!translation.hidden));
-          button.textContent = translation.hidden ? "نمایش معنی و کاربرد" : "پنهان‌کردن معنی";
-        });
-      });
-      syncToggleLabel();
-    }
-
-    function syncToggleLabel() {
-      const cards = [...grid.querySelectorAll(".translation")];
-      allVisible = cards.length > 0 && cards.every((item) => !item.hidden);
-      toggleAll.textContent = allVisible ? "پنهان‌کردن ترجمه‌ها" : "نمایش ترجمه‌ها";
-    }
-
-    filter.addEventListener("change", renderPhrases);
-    toggleAll.addEventListener("click", () => {
-      const reveal = !allVisible;
-      grid.querySelectorAll(".translation").forEach((translation) => {
-        translation.hidden = !reveal;
-        const button = translation.closest(".phrase-card").querySelector(".reveal-button");
-        button.setAttribute("aria-expanded", String(reveal));
-        button.textContent = reveal ? "پنهان‌کردن معنی" : "نمایش معنی و کاربرد";
-      });
-      syncToggleLabel();
-    });
-
-    const quizQuestions = [
-      { phrase: 2, distractors: [0, 6, 9] },
-      { phrase: 5, distractors: [1, 4, 10] },
-      { phrase: 8, distractors: [3, 7, 11] },
-      { phrase: 3, distractors: [0, 5, 9] },
-      { phrase: 10, distractors: [1, 6, 8] }
-    ];
-    let questionIndex = 0;
-    let answered = false;
-    const questionText = document.getElementById("quiz-question");
-    const choicesBox = document.getElementById("quiz-choices");
-    const feedback = document.getElementById("quiz-feedback");
-    const nextButton = document.getElementById("next-question");
-    const quizLabel = document.getElementById("quiz-label");
-
-    function renderQuestion() {
-      const item = quizQuestions[questionIndex];
-      const answer = phrases[item.phrase];
-      const options = [item.phrase, ...item.distractors].sort(() => Math.random() - 0.5);
-      answered = false;
-      quizLabel.textContent = `سؤال ${questionIndex + 1} از ${quizQuestions.length}`;
-      questionText.innerHTML = `معنی این عبارت چیست؟ <span class="english" lang="en">${answer.english}</span>`;
-      feedback.textContent = "";
-      nextButton.disabled = true;
-      nextButton.textContent = questionIndex === quizQuestions.length - 1 ? "تمرین را دوباره شروع کن" : "سؤال بعدی";
-      choicesBox.innerHTML = "";
-      options.forEach((optionIndex) => {
-        const button = document.createElement("button");
-        button.className = "choice";
-        button.type = "button";
-        button.textContent = phrases[optionIndex].translation;
-        button.addEventListener("click", () => checkAnswer(button, optionIndex === item.phrase, answer));
-        choicesBox.append(button);
-      });
-    }
-
-    function checkAnswer(selectedButton, isCorrect, answer) {
-      if (answered) return;
-      answered = true;
-      choicesBox.querySelectorAll(".choice").forEach((button) => { button.disabled = true; });
-      if (isCorrect) {
-        selectedButton.classList.add("correct");
-        feedback.textContent = "درسته! " + answer.usage;
-      } else {
-        selectedButton.classList.add("incorrect");
-        const correctButton = [...choicesBox.children].find((button) => button.textContent === answer.translation);
-        correctButton.classList.add("correct");
-        feedback.textContent = `پاسخ درست: ${answer.translation} — ${answer.usage}`;
+    window.LESSON = {
+      number: 1,
+      vocabulary: [
+        { en: "small talk", fa: "گپ کوتاه و دوستانه" },
+        { en: "teammate", fa: "هم‌تیمی" },
+        { en: "stand-up", fa: "جلسهٔ کوتاه روزانهٔ تیم" },
+        { en: "blocker", fa: "مانعی که کار را متوقف کرده" },
+        { en: "update", fa: "گزارش وضعیت" },
+        { en: "follow-up", fa: "پیگیری" },
+        { en: "onboarding", fa: "دورهٔ آشنایی عضو تازه" }
+      ],
+      phrases: [
+        { category: "احوال‌پرسی و معرفی", register: "casual", english: "How's your day going?", pronunciation: "هاوز یور دِی گوئینگ؟", translation: "روزت چطور پیش می‌ره؟", usage: "شروع دوستانهٔ گپ کوتاه با همکار، مثلاً کنار قهوه یا اول تماس. جواب کوتاه کافی است: Pretty good, thanks. You?" },
+        { category: "احوال‌پرسی و معرفی", register: "casual", english: "Good to see you again.", pronunciation: "گود تو سی یو اَگِن.", translation: "خوشحالم دوباره می‌بینمت.", usage: "برای کسی که قبلاً دیده‌ای؛ برای بار اول Nice to meet you به‌کار می‌رود، نه see." },
+        { category: "احوال‌پرسی و معرفی", register: "formal", english: "Hi, I don't think we've met. I'm Ali, the new developer on the data team.", pronunciation: "های، آی دونت ثینک ویو مِت. آیم عَلی، دِ نیو دِوِلوپِر آن دِ دِیتا تیم.", translation: "سلام، فکر نکنم هم را دیده باشیم. من علی هستم، برنامه‌نویس تازهٔ تیم داده.", usage: "در هفتهٔ اول کار یا اول جلسه با آدم‌های تازه؛ اسم، نقش و تیمت را در یک جمله بگو و منتظر معرفی طرف بمان." },
+        { category: "جلسه و stand-up", register: "formal", english: "Shall we get started?", pronunciation: "شَل وی گِت اِستارتِد؟", translation: "شروع کنیم؟", usage: "وقتی برگزارکنندهٔ جلسه‌ای و همه رسیده‌اند؛ از Let's start نرم‌تر است، چون شکل سؤال دارد." },
+        { category: "جلسه و stand-up", register: "formal", english: "Could you walk us through it?", pronunciation: "کود یو واک اَس ثرو ایت؟", translation: "ممکنه مرحله‌به‌مرحله توضیحش بدی؟", usage: "وقتی کسی نتیجه یا فرایندی را خیلی سریع گفت و می‌خواهی با جزئیات و به ترتیب توضیح دهد." },
+        { category: "جلسه و stand-up", register: "casual", english: "That makes sense to me.", pronunciation: "ذَت مِیکس سِنس تو می.", translation: "برای من منطقیه.", usage: "نشان می‌دهد توضیح را فهمیدی و قبول داری؛ بهتر از سکوت یا فقط OK در جلسه است." },
+        { category: "جلسه و stand-up", register: "formal", english: "Yesterday I finished the CSV loader. Today I'm writing tests for it.", pronunciation: "یِستِرِدِی آی فینیشت دِ سی‌اِس‌وی لودِر. تودِی آیم رایتینگ تِستس فور ایت.", translation: "دیروز بارگذار CSV را تمام کردم. امروز برایش تست می‌نویسم.", usage: "الگوی دوجمله‌ای stand-up: دیروز با گذشتهٔ ساده، امروز با حال استمراری. کوتاه بگو و وارد جزئیات فنی نشو." },
+        { category: "جلسه و stand-up", register: "formal", english: "I'm blocked on database access. Could someone help me after the stand-up?", pronunciation: "آیم بلاکت آن دِیتابِیس اَکسِس. کود سام‌وان هِلپ می آفتِر دِ اِستَند‌آپ؟", translation: "به‌خاطر دسترسی به پایگاه داده کارم متوقف شده. کسی می‌تواند بعد از stand-up کمکم کند؟", usage: "مانع را صریح در stand-up بگو و حلش را به بعد از جلسه موکول کن تا وقت بقیه گرفته نشود." },
+        { category: "درخواست و همکاری", register: "casual", english: "Could you give me a hand with this?", pronunciation: "کود یو گیو می اَ هَند ویت دیس؟", translation: "ممکنه توی این کار کمکم کنی؟", usage: "درخواست کمک دوستانه از هم‌تیمی؛ give someone a hand یعنی کمک عملی و کوتاه، نه واگذاری کل کار." },
+        { category: "درخواست و همکاری", register: "written", english: "Would you mind taking a look at my PR?", pronunciation: "وود یو مایند تِیکینگ اَ لوک اَت مای پی‌آر؟", translation: "ممکنه یک نگاهی به PR من بندازی؟", usage: "در Slack همراه لینک؛ Would you mind مؤدبانه است. جواب مثبتش Not at all یا Sure است، چون معنای سؤال «ناراحت می‌شوی؟» است." },
+        { category: "درخواست و همکاری", register: "casual", english: "I'll take care of it.", pronunciation: "آیل تِیک کِر آو ایت.", translation: "رسیدگی‌اش با من.", usage: "وقتی کاری را به عهده می‌گیری؛ بعدش اگر می‌توانی زمان هم بده: I'll take care of it today." },
+        { category: "هماهنگی و پیگیری", register: "formal", english: "Does that work for you?", pronunciation: "دَز ذَت وِرک فور یو؟", translation: "این زمان یا برنامه برایت مناسب است؟", usage: "بعد از پیشنهاد زمان یا راه‌حل، تا طرف مقابل بتواند راحت مخالفت یا پیشنهاد دیگری بدهد." },
+        { category: "هماهنگی و پیگیری", register: "written", english: "I'll get back to you by tomorrow.", pronunciation: "آیل گِت بَک تو یو بای تومارو.", translation: "تا فردا بهت خبر می‌دم.", usage: "وقتی جواب را همین الان نمی‌دانی؛ به‌جای سکوت، یک مهلت مشخص بده و سر قولت بمان." },
+        { category: "هماهنگی و پیگیری", register: "formal", english: "Just to clarify, we're meeting at two, right?", pronunciation: "جاست تو کِلَریفای، ویر میتینگ اَت تو، رایت؟", translation: "فقط برای اطمینان، ساعت دو جلسه داریم، درسته؟", usage: "پایان جلسه یا تماس، برای تکرار جزئیات قرار؛ مخصوصاً وقتی تیم در منطقه‌های زمانی مختلف است." },
+        { category: "هماهنگی و پیگیری", register: "written", english: "Thanks for the update.", pronunciation: "ثَنکس فور دی آپدِیت.", translation: "ممنون که خبر دادی.", usage: "جواب کوتاه و حرفه‌ای به پیام وضعیت در Slack یا ایمیل؛ نشان می‌دهد پیام را دیده‌ای." }
+      ],
+      mistakes: [
+        { wrong: "Nice to meet you again.", right: "Nice to see you again.", note: "meet برای آشنایی بار اول است (Nice to meet you). برای کسی که قبلاً دیده‌ای از see استفاده کن." },
+        { wrong: "Could you help me in this task?", right: "Could you help me with this task?", note: "ترجمهٔ «در این کار کمکم کن»؛ در انگلیسی help someone with something است، نه in." },
+        { wrong: "Yesterday I have finished the loader.", right: "Yesterday I finished the loader.", note: "وقتی زمان مشخص و تمام‌شده‌ای مثل yesterday می‌آوری، present perfect نمی‌آید؛ گذشتهٔ ساده لازم است." },
+        { wrong: "I send you the file tomorrow.", right: "I'll send you the file tomorrow.", note: "فارسی برای آینده از حال استفاده می‌کند («فردا می‌فرستم»)؛ در انگلیسی برای قول و تصمیم از will استفاده کن." }
+      ],
+      dialogues: [
+        {
+          title: "جلسه: stand-up روزانه",
+          kind: "meeting",
+          lines: [
+            { speaker: "Team lead", english: "Morning, everyone. Shall we get started? Ali, do you want to go first?", persian: "صبح بخیر همگی. شروع کنیم؟ علی، اول تو می‌گویی؟" },
+            { speaker: "Ali", english: "Sure. Yesterday I finished the CSV loader. Today I'm writing tests for it.", persian: "حتماً. دیروز بارگذار CSV را تمام کردم. امروز برایش تست می‌نویسم." },
+            { speaker: "Ali", english: "One blocker: I'm blocked on database access. Could someone help me after the stand-up?", persian: "یک مانع دارم: به‌خاطر دسترسی به پایگاه داده کارم متوقف شده. کسی می‌تواند بعد از stand-up کمکم کند؟" },
+            { speaker: "Sara", english: "I can give you a hand with that. I set up the permissions last month.", persian: "من می‌توانم در این کار کمکت کنم. ماه پیش دسترسی‌ها را خودم تنظیم کردم." },
+            { speaker: "Ali", english: "Great, thanks. Does ten thirty work for you?", persian: "عالی، ممنون. ساعت ده و نیم برایت مناسب است؟" },
+            { speaker: "Sara", english: "Ten thirty works. I'll send you a calendar invite.", persian: "ده و نیم خوب است. یک دعوت‌نامهٔ تقویم برایت می‌فرستم." }
+          ]
+        },
+        {
+          title: "پیام Slack: درخواست بازبینی",
+          kind: "message",
+          lines: [
+            { speaker: "Ali", english: "Hi Sara, would you mind taking a look at my PR for the CSV loader when you have a moment? It's small, about 80 lines. No rush, end of day is fine.", persian: "سلام سارا، وقتی فرصت داشتی ممکنه یک نگاهی به PR من برای بارگذار CSV بندازی؟ کوچک است، حدود ۸۰ خط. عجله‌ای نیست، تا آخر روز هم خوب است." },
+            { speaker: "Sara", english: "Sure, I'm in meetings until three, but I'll get back to you by four.", persian: "حتماً، تا ساعت سه جلسه دارم، ولی تا ساعت چهار بهت خبر می‌دهم." },
+            { speaker: "Ali", english: "Thanks, that works for me.", persian: "ممنون، برای من مناسب است." }
+          ]
+        }
+      ],
+      exercises: {
+        quiz: [3, 4, 7, 9, 13],
+        fillBlanks: [
+          { sentence: "Could you help me ___ this script?", options: ["with", "in", "for"], answer: "with", note: "help someone with something." },
+          { sentence: "Yesterday I ___ the CSV loader.", options: ["finished", "have finished", "finish"], answer: "finished", note: "با yesterday گذشتهٔ ساده می‌آید." },
+          { sentence: "I'm blocked ___ database access.", options: ["on", "from", "with"], answer: "on", note: "be blocked on something: کارت به‌خاطر چیزی متوقف شده است." },
+          { sentence: "Could you walk us ___ the results?", options: ["through", "across", "over"], answer: "through", note: "عبارت ثابت: walk someone through something، یعنی مرحله‌به‌مرحله توضیح دادن." }
+        ],
+        rewrite: [
+          { prompt: "این پیام Slack به هم‌تیمی را مؤدبانه‌تر کن:", source: "Help me with this. It doesn't work.", model: "Could you give me a hand with this when you have a minute? I can't get it to work." },
+          { prompt: "این جمله را برای وسط جلسه حرفه‌ای‌تر کن:", source: "I don't understand. Explain again.", model: "Sorry, I didn't quite follow. Could you walk us through it again?" }
+        ],
+        translate: [
+          { persian: "ممکنه یک نگاهی به این فایل بندازی؟", model: "Would you mind taking a look at this file?" },
+          { persian: "دیروز تست‌ها را تمام کردم و امروز روی مستندات کار می‌کنم.", model: "Yesterday I finished the tests, and today I'm working on the documentation." },
+          { persian: "ساعت سه برایت مناسب است؟", model: "Does three o'clock work for you?" }
+        ],
+        speaking: "فرض کن روز اول کارت در یک تیم کمی است و در اولین stand-up از تو می‌خواهند خودت را معرفی کنی. در ۴۵ تا ۶۰ ثانیه، با صدای بلند: (۱) اسم، نقش و تیمت را بگو، (۲) بگو این هفته روی چه کاری کار می‌کنی، (۳) یک مانع یا سؤال را مطرح کن و برای بعد از جلسه کمک بخواه. دست‌کم یک بار از I'm blocked on و یک بار از Could someone help me استفاده کن.",
+        production: {
+          task: "در درس ۱ مسیر Quant با نقش Quant Developer و جریان کاری نمونه (دریافت داده، اعتبارسنجی، پژوهش، بک‌تست) آشنا شدی. یک پیام معرفی کوتاه (۴ تا ۵ جمله) برای کانال Slack تیم بنویس: خودت را معرفی کن، بگو در کدام مرحلهٔ جریان کار می‌کنی، این هفته روی چه چیزی کار می‌کنی (مثلاً تابع validate_bars) و یک درخواست کمک مؤدبانه اضافه کن.",
+          link: "../../quant-developer/lessons/01-role-and-workflow/index.html",
+          linkLabel: "درس ۱ مسیر Quant: نقش و نقشهٔ سیستم",
+          model: "Hi everyone, I'm Ali, and I just joined the team as a Quant Developer. I'll be working mostly on data ingestion and validation. This week I'm writing a validate_bars function that checks for missing timestamps and non-positive prices. Would anyone mind walking me through how the current market data is stored? Looking forward to working with you all."
+        }
       }
-      nextButton.disabled = false;
-    }
-
-    nextButton.addEventListener("click", () => {
-      questionIndex = (questionIndex + 1) % quizQuestions.length;
-      renderQuestion();
-    });
-
-    renderPhrases();
-    renderQuestion();
+    };
   </script>
+  <script src="../assets/lesson.js"></script>
 </body>
 </html>

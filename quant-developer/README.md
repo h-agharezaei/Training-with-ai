@@ -11,15 +11,25 @@
 ## نقشهٔ راه پیشنهادی
 
 1. **نقش و نقشهٔ سیستم** — مسئولیت‌های Quant Developer و مسیر داده تا پایش سیستم. [درس ۱ را شروع کن](./lessons/01-role-and-workflow/index.html)
-2. **پایه‌های Python برای کار کمی** — توابع، ساختار داده، خطا و آزمون. [درس ۲](./lessons/02-python-basics/README.md)
-3. **دادهٔ بازار و سری زمانی** — timestamp، دادهٔ گمشده، ترتیب و کیفیت داده. [درس ۳](./lessons/03-market-data/README.md)
-4. **ریاضی و آمار کاربردی** — بازده، میانگین، واریانس و نوسان. [درس ۴](./lessons/04-statistics-and-returns/README.md)
-5. **طراحی بک‌تست قابل‌اعتماد** — جداسازی داده، سوگیری‌ها و فرض‌های اجرا. [درس ۵](./lessons/05-backtesting/README.md)
-6. **معیارهای ریسک و ارزیابی** — drawdown، exposure و محدودیت معیارها. [درس ۶](./lessons/06-risk-and-evaluation/README.md)
-7. **طراحی سیستم‌های پژوهشی و اجرایی** — اجزای pipeline و قرارداد رابط‌ها. [درس ۷](./lessons/07-system-design/README.md)
-8. **آزمون‌پذیری و عملیات** — تست، logging، مدیریت خطا و بازتولید. [درس ۸](./lessons/08-testing-and-operations/README.md)
-9. **کارایی و مقیاس‌پذیری** — profiling، bottleneck و بهینه‌سازی سنجیده. [درس ۹](./lessons/09-performance/README.md)
-10. **پروژهٔ پایانی آموزشی** — pipeline نمونه برای اعتبارسنجی و تحلیل تاریخی. [درس ۱۰](./lessons/10-capstone/README.md)
+2. **پایه‌های Python برای کار کمی** — توابع، ساختار داده، خطا و آزمون. [درس ۲](./lessons/02-python-basics/index.html)
+3. **دادهٔ بازار و سری زمانی** — timestamp، دادهٔ گمشده، ترتیب و کیفیت داده. [درس ۳](./lessons/03-market-data/index.html)
+4. **ریاضی و آمار کاربردی** — بازده، میانگین، واریانس و نوسان. [درس ۴](./lessons/04-statistics-and-returns/index.html)
+5. **طراحی بک‌تست قابل‌اعتماد** — جداسازی داده، سوگیری‌ها و فرض‌های اجرا. [درس ۵](./lessons/05-backtesting/index.html)
+6. **معیارهای ریسک و ارزیابی** — drawdown، exposure و محدودیت معیارها. [درس ۶](./lessons/06-risk-and-evaluation/index.html)
+7. **طراحی سیستم‌های پژوهشی و اجرایی** — اجزای pipeline و قرارداد رابط‌ها. [درس ۷](./lessons/07-system-design/index.html)
+8. **آزمون‌پذیری و عملیات** — تست، logging، مدیریت خطا و بازتولید. [درس ۸](./lessons/08-testing-and-operations/index.html)
+9. **کارایی و مقیاس‌پذیری** — profiling، bottleneck و بهینه‌سازی سنجیده. [درس ۹](./lessons/09-performance/index.html)
+10. **پروژهٔ پایانی آموزشی** — pipeline نمونه برای اعتبارسنجی و تحلیل تاریخی. [درس ۱۰](./lessons/10-capstone/index.html)
+
+## صفحه‌های درس
+
+متن درس‌های ۲ تا ۱۰ در `README.md` هر پوشه نوشته می‌شود و صفحهٔ `index.html` کنارش از روی آن ساخته می‌شود. بعد از ویرایش هر `README.md` این را اجرا کن:
+
+```bash
+python3 quant-developer/tools/build_lessons.py
+```
+
+`--check` بررسی می‌کند همهٔ صفحه‌ها به‌روز باشند. درس ۱ دستی نوشته شده و ساخته نمی‌شود.
 
 ## کد اجرایی
 

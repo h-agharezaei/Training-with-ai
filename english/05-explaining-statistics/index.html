@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="درس ۵ انگلیسی کاری: توضیح دقیق میانگین، نوسان، اندازهٔ نمونه و محدودیت نتیجه‌های آماری.">
   <title>درس ۵ انگلیسی کاری | توضیح آمار و معیارها</title>
-  <link rel="stylesheet" href="../assets/lessons.css">
   <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../assets/lessons.css">
 </head>
 <body>
   <header class="hero"><div class="page">
@@ -122,7 +122,7 @@
         speaking: "فرض کن مدیر تیم که پیش‌زمینهٔ آماری ندارد از تو می‌پرسد «این دارایی چقدر پرنوسان است؟». در ۴۵ تا ۶۰ ثانیه، با صدای بلند، جواب بده: میانگین و انحراف معیار بازده روزانه را همراه با دوره و اندازهٔ نمونه بگو (عددها را خودت فرض کن)، بگو عدد سالانه‌سازی شده یا نه، و دست‌کم یک محدودیت را توضیح بده. با These are descriptive statistics, not a forecast تمام کن.",
         production: {
           task: "در تمرین اجرایی این هفته (درس ۴ Quant، فایل week04_statistics.py) تابع describe را با پشتیبانی از ddof=0 و ddof=1 می‌نویسی. یک docstring یا توضیح PR کوتاه به انگلیسی (۳ تا ۴ جمله) بنویس که بگوید تابع چه چیزی برمی‌گرداند، تفاوت ddof=0 و ddof=1 چیست، در چه حالتی خطا می‌دهد، و اینکه خروجی سالانه‌سازی نمی‌شود.",
-          link: "../../quant-developer/lessons/04-statistics-and-returns/README.md",
+          link: "../../quant-developer/lessons/04-statistics-and-returns/index.html",
           linkLabel: "درس ۴ مسیر Quant: ریاضی و آمار کاربردی",
           model: "describe() returns the mean and standard deviation of the input values. Use ddof=0 for the population formula (divide by n) and ddof=1 for the sample formula (divide by n - 1). It raises a ValueError if ddof is not 0 or 1, if the input contains NaN, or if it has ddof values or fewer. The result is not annualized, because that depends on the data frequency."
         }

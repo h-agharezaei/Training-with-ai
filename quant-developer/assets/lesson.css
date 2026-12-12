@@ -1,0 +1,60 @@
+/*
+ * Quant Developer track. Load after ../../../assets/site.css.
+ * Sets the track accent and styles lesson components and the pages
+ * generated from Markdown by quant-developer/tools/build_lessons.py.
+ */
+
+:root {
+  --color-accent: #1c5d57;
+  --color-accent-strong: #134540;
+  --color-accent-soft: #e7f2f0;
+  --color-accent-ink: #123f3b;
+}
+
+.page { width: min(1050px, calc(100% - 36px)); }
+main > section + section { margin-top: 32px; }
+
+/* lesson 1 components */
+.role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.role-card { padding: 17px 18px; }
+.role-card p { margin-bottom: 0; color: var(--color-ink-muted); font-size: .92rem; }
+.pipeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+.step { min-height: 120px; padding: 14px 12px; }
+.step-number { display: block; color: var(--color-accent-ink); font-size: .8rem; font-weight: 700; }
+.step strong { display: block; margin-top: 5px; line-height: 1.5; }
+.step small { display: block; margin-top: 5px; color: var(--color-ink-muted); line-height: 1.5; }
+.exercise { padding: 20px 22px; }
+.exercise ol { margin: 9px 0 0; padding-inline-start: 22px; }
+.quiz { padding: 22px; }
+.quiz-label { color: var(--color-ink-muted); font-size: .86rem; }
+.quiz .question { margin: 8px 0 14px; font-weight: 700; }
+.choices { display: grid; gap: 8px; }
+
+/* generated lessons (Markdown → HTML) */
+.prose > section { padding: 22px 24px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow); }
+.prose > section + section { margin-top: 18px; }
+.prose > section.goals { border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-line)); background: var(--color-accent-soft); color: var(--color-accent-ink); }
+.prose > section.goals h2 { color: var(--color-accent-ink); }
+.prose > section.hands-on { border-style: dashed; border-color: var(--color-accent); }
+.prose h2 { margin-bottom: 8px; }
+.prose h3 { margin-top: 18px; }
+.prose ul, .prose ol { margin: 8px 0; padding-inline-start: 1.4rem; }
+.prose li + li { margin-top: 4px; }
+.prose pre { margin: 12px 0; }
+.prose .checklist { padding-inline-start: 0; list-style: none; }
+.prose .checklist li::before { content: "☐"; margin-inline-end: 8px; color: var(--color-ink-muted); }
+.prose details { margin-top: 16px; }
+.prose details > :not(summary):first-of-type { margin-top: 10px; }
+
+.lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--color-line); }
+.lesson-nav a { font-weight: 700; text-decoration: none; }
+.lesson-nav a:hover { text-decoration: underline; }
+
+@media (max-width: 850px) { .pipeline { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 620px) {
+  .page { width: min(100% - 24px, 1050px); }
+  .role-grid { grid-template-columns: 1fr; }
+  .pipeline { grid-template-columns: repeat(2, 1fr); }
+  .step { min-height: 105px; }
+  .prose > section { padding: 17px; }
+}
