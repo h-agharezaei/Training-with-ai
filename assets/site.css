@@ -348,6 +348,16 @@ tbody tr:last-child td { border-bottom: 0; }
 .home-card.track-quant .home-kicker { color: var(--color-track-quant-ink); }
 @media (max-width: 680px) { .home-grid { grid-template-columns: 1fr; } }
 
+/* Install box (landing page) and update toast (assets/pwa.js) */
+.install-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 16px; padding: 18px 22px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface-muted); }
+.install-box[hidden] { display: none; }
+.install-box strong { font-size: 1.05rem; }
+.install-box p { margin: 4px 0 0; color: var(--color-ink-muted); font-size: .92rem; }
+.install-button, .pwa-toast button { padding: 9px 20px; border: 0; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-on-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.install-button[hidden] { display: none; }
+.pwa-toast { position: fixed; inset-inline: 16px; bottom: 16px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; max-width: 520px; margin-inline: auto; padding: 12px 16px; border-radius: var(--radius-md); background: var(--color-ink); color: var(--color-on-accent); box-shadow: var(--shadow); }
+.pwa-toast button { background: var(--color-surface); color: var(--color-ink); }
+
 /* ---------- study plan ---------- */
 .plan-hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
 .plan-main { padding-top: 28px; }

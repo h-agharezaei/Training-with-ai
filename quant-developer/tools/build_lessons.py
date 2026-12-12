@@ -24,6 +24,7 @@ PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 REPO = QUANT.parent
 sys.path.insert(0, str(REPO / "tools"))
 from mdlite import render_sections as render_body  # noqa: E402
+from pwa import head_tags  # noqa: E402
 
 
 def roadmap_summaries() -> dict[str, str]:
@@ -44,7 +45,7 @@ PAGE = """<!doctype html>
   <title>{title} | Quant Developer</title>
   <link rel="stylesheet" href="../../../assets/site.css">
   <link rel="stylesheet" href="../../assets/lesson.css">
-</head>
+{pwa}</head>
 <body>
   <!-- Generated from README.md by quant-developer/tools/build_lessons.py — edit README.md, not this file. -->
   <header class="hero">
@@ -100,6 +101,7 @@ def build() -> dict[Path, str]:
                      if next_folder else "<span></span>")
         summary = summaries.get(number, "")
         pages[folder / "index.html"] = PAGE.format(
+            pwa=head_tags("../../../"),
             title=html.escape(title),
             description=html.escape(f"{title} — {summary}"),
             number_fa=str(int(number)).translate(PERSIAN_DIGITS),
