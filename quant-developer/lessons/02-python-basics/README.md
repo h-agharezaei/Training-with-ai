@@ -77,3 +77,11 @@ class SimpleReturnsTests(unittest.TestCase):
 ## نکتهٔ طراحی
 
 هر تابع را تا حد امکان به یک مسئولیت محدود کن. مثلاً اعتبارسنجی، محاسبه و چاپ گزارش را در سه گام جدا نگه دار؛ این کار عیب‌یابی و آزمون را آسان‌تر می‌کند.
+
+## تمرین اجرایی
+
+`simple_returns` و `cumulative_return` را با اعتبارسنجی کامل بنویس.
+
+- فایل تمرین: `exercises/week02_returns.py`
+- اجرای تست از پوشهٔ `quant-developer/code`: `python3 -m unittest tests.test_week02_returns -v`
+- راهنمای کامل: [پوشهٔ کد](../../code/README.md)

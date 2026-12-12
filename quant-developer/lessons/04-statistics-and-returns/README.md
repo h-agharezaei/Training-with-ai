@@ -57,3 +57,11 @@ print(describe([0.01, -0.02, 0.03]))
 ## تمرین کدنویسی
 
 برای تابع `describe` ورودی خالی را رد کن و دو تست بنویس: یک مورد با پاسخ شناخته‌شده و یک مورد خالی. در نام متغیرها مشخص کن که واریانس محاسبه‌شده از نوع جامعه است.
+
+## تمرین اجرایی
+
+`log_returns` و `describe` را با پشتیبانی از مخرج جامعه (`ddof=0`) و نمونه (`ddof=1`) بنویس.
+
+- فایل تمرین: `exercises/week04_statistics.py`
+- اجرای تست از پوشهٔ `quant-developer/code`: `python3 -m unittest tests.test_week04_statistics -v`
+- راهنمای کامل: [پوشهٔ کد](../../code/README.md)

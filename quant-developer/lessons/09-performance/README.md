@@ -53,3 +53,11 @@ print(f"100 runs: {elapsed:.3f} seconds")
 ### معیار قبولی
 
 بهینه‌سازی فقط زمانی پذیرفته است که تست‌ها بگذرند، خروجی مرجع حفظ شود و سنجش تکرارپذیر بهبود را نشان دهد.
+
+## تمرین اجرایی
+
+`rolling_mean_fast` را طوری بنویس که خروجی‌اش با نسخهٔ ساده یکسان و سرعتش بیشتر باشد. بعد با `python3 -m exercises.week09_performance` اندازه بگیر.
+
+- فایل تمرین: `exercises/week09_performance.py`
+- اجرای تست از پوشهٔ `quant-developer/code`: `python3 -m unittest tests.test_week09_performance -v`
+- راهنمای کامل: [پوشهٔ کد](../../code/README.md)
