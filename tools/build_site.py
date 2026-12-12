@@ -6,6 +6,10 @@
 Generates:
   * index.html for the hub READMEs listed in HUBS below
   * Quant lessons 2-10 (delegates to quant-developer/tools/build_lessons.py)
+  * sw.js, the offline service worker (see tools/pwa.py); its cache version
+    changes whenever any site file changes, so run this after every edit
+
+--check also fails if a hand-written page lacks the PWA <head> lines.
 
 README.md files stay the source of truth; edit them, then rebuild.
 The root index.html (landing page) is hand-written and not generated.
@@ -22,6 +26,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 from mdlite import render_sections  # noqa: E402
+from pwa import head_tags, service_worker  # noqa: E402
 
 # source README → (eyebrow, track stylesheet relative to repo root or None)
 HUBS = {
@@ -38,7 +43,7 @@ PAGE = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | آموزش Quant Developer</title>
   <link rel="stylesheet" href="{root}assets/site.css">
-{track_css}</head>
+{track_css}{pwa}</head>
 <body>
   <!-- Generated from README.md by tools/build_site.py — edit README.md, not this file. -->
   <header class="hero">
@@ -77,7 +82,7 @@ def build_hubs() -> dict[Path, str]:
         root = "" if root == "." else root + "/"
         css = f'  <link rel="stylesheet" href="{rel(folder, REPO / track_css)}">\n' if track_css else ""
         pages[folder / "index.html"] = PAGE.format(
-            title=html.escape(title), eyebrow=html.escape(eyebrow), root=root, track_css=css, body=body)
+            title=html.escape(title), eyebrow=html.escape(eyebrow), root=root, track_css=css, pwa=head_tags(root), body=body)
     return pages
 
 
@@ -89,9 +94,25 @@ def load_lesson_builder():
     return module
 
 
+def missing_head_tags() -> list[Path]:
+    """Every page must carry the manifest/icon/service-worker lines."""
+    missing = []
+    for page in sorted(REPO.rglob("*.html")):
+        rel_parts = page.relative_to(REPO).parts
+        if any(part.startswith(".") or part in {"tools", "__pycache__"} for part in rel_parts):
+            continue
+        root = rel(page.parent, REPO)
+        root = "" if root == "." else root + "/"
+        if head_tags(root) not in page.read_text(encoding="utf-8"):
+            missing.append(page)
+    return missing
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     pages = {**build_hubs(), **load_lesson_builder().build()}
+    # sw.js hashes every site file, so build it from the pages generated above.
+    pages[REPO / "sw.js"] = service_worker(overrides=pages)
     stale = []
     for path, content in sorted(pages.items()):
         current = path.read_text(encoding="utf-8") if path.exists() else None
@@ -102,12 +123,17 @@ def main(argv: list[str]) -> int:
         else:
             path.write_text(content, encoding="utf-8")
             print(f"wrote {path.relative_to(REPO)}")
+    missing = missing_head_tags()
+    if missing:
+        print("Missing PWA <head> lines (copy them from tools/pwa.py head_tags):",
+              *[f"  {p.relative_to(REPO)}" for p in missing], sep="\n")
     if check:
         if stale:
             print("Out of date (run python3 tools/build_site.py):", *[f"  {p.relative_to(REPO)}" for p in stale], sep="\n")
+        if stale or missing:
             return 1
-        print(f"All {len(pages)} generated pages are up to date.")
-    return 0
+        print(f"All {len(pages)} generated files are up to date; every page has the PWA <head> lines.")
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":

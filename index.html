@@ -6,6 +6,11 @@
   <meta name="description" content="برنامهٔ ۱۰ هفته‌ای برای یادگیری Quant Development و تمرین انگلیسی محیط کار: درس‌ها، تمرین کد، واژه‌نامه و پیگیری پیشرفت.">
   <title>آموزش Quant Developer و انگلیسی کاری</title>
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <script src="assets/pwa.js" defer></script>
 </head>
 <body>
   <header class="hero plan-hero">
@@ -51,6 +56,15 @@
         <span>اصطلاح‌های هر دو مسیر با معنی فارسی، تعریف، جملهٔ نمونه و لینک درس‌ها.</span>
       </a>
     </div>
+
+    <section class="install-box" id="install-box" aria-labelledby="install-title" hidden>
+      <div>
+        <strong id="install-title">نصب روی گوشی یا کامپیوتر</strong>
+        <p data-offline-status>با نصب، سایت مثل یک برنامه باز می‌شود و درس‌ها بدون اینترنت هم در دسترس‌اند.</p>
+        <p data-install-ios hidden>در iPhone یا iPad: در Safari دکمهٔ «اشتراک‌گذاری» را بزن و «Add to Home Screen» را انتخاب کن.</p>
+      </div>
+      <button type="button" class="install-button" data-install hidden>نصب برنامه</button>
+    </section>
   </main>
   <footer class="page">همهٔ مثال‌ها و داده‌ها آموزشی‌اند و توصیهٔ سرمایه‌گذاری نیستند.</footer>
 
